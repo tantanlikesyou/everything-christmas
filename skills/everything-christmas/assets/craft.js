@@ -59,6 +59,7 @@
      <div class="vc-tags" aria-label="Guests"><span>Nan</span><span>Dad</span><input placeholder="Add a name"></div>   a tag input; Enter or a comma adds, Backspace twice removes the last; fires "vc" with the list of names; el.vcSet(names), el.vcAdd(name); data-max="6"; class "dark"
      <div class="vc-swipe" data-label="Remove">Wrap the gifts</div>                         a row you swipe left to remove; a short pull or Tab shows the button instead; fires "vc" with true once it has gone; el.vcRemove(), el.vcReset(); add class "dark" on dark cards
      <ol class="vc-order" aria-label="Carol order"><li>Silent Night</li><li>Jingle Bells</li></ol>   a list you reorder: drag a row (or its grip), or focus a grip, press Space and use the arrow keys; fires "vc" with the new order as text; el.vcOrder()
+     <div class="vc-faces" data-names="Nan|Dad|Mia|Leo|Ava|Sam" data-max="4" aria-label="Who's coming"></div>   a stack of faces; a press fans them out and shows every name; fires "vc" with true or false; el.vcSet(names)
      <div class="vc-balance" data-max="50" data-value="0" data-ends="Left|Right" aria-label="Balance"></div>   a slider that rests in the middle; it catches at zero and a double click sends it back there; fires "vc" with the value, negative to the left; el.vcSet(n); data-tip shows the value above the horse while it moves; add class "dark" on dark cards
      <div class="vc-react" data-set="heart:12,star:4,mug:7,bell:2,flake:0" data-value="star" aria-label="Reactions"></div>   a row of reactions with counts (heart, star, mug, bell, flake); data-value lists the ones already yours; each thanks you in its own way; fires "vc" with the list of yours; el.vcCounts() gives the counts; add class "dark" on dark cards
      <div class="vc-time" data-value="07:30" data-step="5" aria-label="Alarm"></div>          a time picker: two number wheels (drag, scroll, arrow keys, or tap above and below) beside a cuckoo clock whose hands keep up; on the hour the robin comes out; fires "vc" with "HH:MM"; el.vcSet("HH:MM"); class "dark"
@@ -663,7 +664,7 @@ svg .vm-sway,svg .vm-hop,svg .vm-shiver,svg .vm-bob{transform-box:fill-box}
 .vc-order::before{content:"";position:absolute;left:21px;top:14px;bottom:14px;width:1.6px;border-radius:1px;background:linear-gradient(#C98A1E,#F6D27A 30%,#C98A1E 60%,#F6D27A);pointer-events:none}
 .vc-order>li{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 0 0 9px;box-sizing:border-box;border-radius:12px;background:var(--vc-off,#F0F1F6);box-shadow:inset 0 1px 2px rgba(20,27,77,.08);transform-origin:50% 0;transition:transform .5s var(--v-spring),box-shadow .3s,background-color .3s;user-select:none;-webkit-user-select:none;cursor:grab}
 .vc-order>li>.vc-ot{flex:1;min-width:0;padding:11px 0}
-.vc-order>li.vc-up{z-index:3;cursor:grabbing;transition:box-shadow .3s,background-color .3s;background:var(--vc-lift,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 24px -12px rgba(20,27,77,.6),0 3px 8px -3px rgba(20,27,77,.22)}
+.vc-order>li.vc-olift{z-index:3;cursor:grabbing;transition:box-shadow .3s,background-color .3s;background:var(--vc-lift,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 24px -12px rgba(20,27,77,.6),0 3px 8px -3px rgba(20,27,77,.22)}
 .vc-order>li.vc-land{transition:transform .42s var(--v-soft),box-shadow .5s .1s,background-color .5s}
 .vc-order.still>li{transition:none!important}
 .vc-on{flex:none;position:relative;display:grid;place-items:center;width:25px;height:25px;margin-top:3px;border-radius:50%;font:650 12px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;background:radial-gradient(circle at 34% 28%,#F07670,#D92F27 52%,#A8161F);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 3px rgba(90,10,20,.35),0 2px 4px -2px rgba(142,22,32,.7)}
@@ -674,7 +675,7 @@ svg .vm-sway,svg .vm-hop,svg .vm-shiver,svg .vm-bob{transform-box:fill-box}
 .vc-on>.vc-onn{position:relative;z-index:1}
 .vc-og{flex:none;align-self:stretch;width:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:0 12px 12px 0;background:none;display:grid;place-items:center;cursor:grab;touch-action:none;color:#B48A3C;-webkit-tap-highlight-color:transparent;outline:0}
 .vc-og svg{width:12px;height:18px;display:block;transition:transform .45s var(--v-spring)}
-.vc-og:hover svg,.vc-up .vc-og svg{transform:scale(1.15)}
+.vc-og:hover svg,.vc-olift .vc-og svg{transform:scale(1.15)}
 .vc-og:focus-visible{box-shadow:inset 0 0 0 2px var(--vc-ink,#16171A)}
 .vc-og[aria-pressed=true]{color:#D92F27}
 .vc-order.dark{--vc-off:#2A2B32;--vc-lift:#383A44;--vc-ink:#fff}
@@ -685,12 +686,37 @@ svg .vm-sway,svg .vm-hop,svg .vm-shiver,svg .vm-bob{transform-box:fill-box}
 [data-vc-level=low] .vc-order.dark .vc-on{color:#D9D9DE;background:#3A3B44;box-shadow:none}
 [data-vc-level=low] .vc-on::before,[data-vc-level=low] .vc-on::after{display:none}
 [data-vc-level=low] .vc-og{color:#9A9CAE}
-[data-vc-level=low] .vc-order>li.vc-up{box-shadow:0 0 0 1.5px #E0A22A,0 12px 24px -12px rgba(20,27,77,.6)}
+[data-vc-level=low] .vc-order>li.vc-olift{box-shadow:0 0 0 1.5px #E0A22A,0 12px 24px -12px rgba(20,27,77,.6)}
 [data-vc-level=high] .vc-order::before{width:3px;left:20.3px;background:repeating-linear-gradient(160deg,#D92F27 0 5px,#fff 5px 9px);box-shadow:0 0 0 .6px rgba(168,22,31,.5)}
 [data-vc-level=high] .vc-on{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1.5px #F2B33D,0 2px 4px -2px rgba(142,22,32,.7)}
 [data-vc-level=high] .vc-og{color:#D92F27}
 .vf-high[data-vf=red] .vc-order:not(.dark),.vf-high[data-vf=green] .vc-order:not(.dark){--vc-off:rgba(255,255,255,.94);--vc-lift:#fff}
 @media (prefers-reduced-motion:reduce){.vc-order>li,.vc-og svg{transition:none!important}}
+/* ---------- faces: a stack of guests in Santa hats that fans out when pressed ---------- */
+.vc-faces{--fs:34px;position:relative;display:inline-block;vertical-align:middle;font:600 13px/1 Inter,system-ui,sans-serif}
+.vc-kb{position:relative;display:block;height:calc(var(--fs) + 14px);min-width:44px;margin:0;padding:0;border:0;background:none;cursor:pointer;transition:width .6s var(--v-spring);-webkit-tap-highlight-color:transparent;outline:0;border-radius:calc(var(--fs) / 2 + 6px)}
+.vc-kb:focus-visible{box-shadow:0 0 0 2px var(--vc-ink,#16171A)}
+.vc-kf{position:absolute;left:0;top:13px;width:var(--fs);height:var(--fs);transform:translateX(var(--x,0px)) scale(var(--s,1));opacity:var(--o,1);transition:transform .62s var(--v-spring),opacity .25s;transition-delay:var(--dl,0s)}
+.vc-kc{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:var(--fbg);color:var(--fin);box-shadow:0 0 0 2.5px var(--vc-ring,#fff),0 3px 6px -3px rgba(20,27,77,.45);font-size:13px;letter-spacing:-.2px;overflow:hidden}
+.vc-kc img{width:100%;height:100%;object-fit:cover;display:block}
+.vc-kf[data-c="0"]{--fbg:#F6DCD8;--fin:#8E1B22}.vc-kf[data-c="1"]{--fbg:#D5ECDF;--fin:#155C3E}.vc-kf[data-c="2"]{--fbg:#F7E7BF;--fin:#6B4500}.vc-kf[data-c="3"]{--fbg:#DCE3F6;--fin:#23366F}
+.vc-kh{position:absolute;left:calc(50% - 9.500px);top:-12.500px;width:22px;height:18.300px;overflow:visible;transform-origin:35% 95%;transform:rotate(8deg);pointer-events:none}
+.vc-kh .vc-kp{transform-box:fill-box;transform-origin:0% 50%}
+.vc-faces.open .vc-kh{animation:vcKhat .9s var(--v-out) both;animation-delay:calc(var(--dl,0s) + .18s)}
+@keyframes vcKhat{0%{transform:rotate(8deg) translateY(0)}30%{transform:rotate(-8deg) translateY(-4px)}62%{transform:rotate(14deg) translateY(0)}82%{transform:rotate(5deg)}100%{transform:rotate(8deg)}}
+.vc-faces.open .vc-kp{animation:vcKpom 1.1s ease-in-out both;animation-delay:calc(var(--dl,0s) + .3s)}
+@keyframes vcKpom{30%{transform:rotate(-24deg)}60%{transform:rotate(14deg)}80%{transform:rotate(-6deg)}}
+.vc-km{position:absolute;left:0;top:13px;height:var(--fs);min-width:var(--fs);box-sizing:border-box;padding:0 9px 0 15px;display:grid;place-items:center;border-radius:calc(var(--fs) / 2);background:var(--vc-off,#F0F1F6);color:var(--vc-ink,#16171A);box-shadow:0 0 0 2.5px var(--vc-ring,#fff);font-size:12.5px;font-variant-numeric:tabular-nums;transform:translateX(var(--x,0px)) scale(var(--s,1));opacity:var(--o,1);transition:transform .5s var(--v-spring),opacity .2s}
+.vc-kn{display:block;margin-top:6px;font:500 13px/1.35 Inter,system-ui,sans-serif;color:var(--vc-mute,#66666D);min-height:1.35em}
+.vc-kn>span{display:inline-block;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .45s var(--v-out);transition-delay:var(--dl,0s)}
+.vc-faces.open .vc-kn>span{opacity:1;transform:none}
+.vc-faces.dark{--vc-ring:#1E1F25;--vc-off:#2E3038;--vc-ink:#fff;--vc-mute:#A9A9AF}
+[data-vc-level=low] .vc-kh{display:none}
+[data-vc-level=low] .vc-faces.open .vc-kc{box-shadow:0 0 0 2.5px var(--vc-ring,#fff),0 0 0 4px #E0A22A}
+[data-vc-level=high] .vc-kc{box-shadow:0 0 0 2.5px var(--vc-ring,#fff),0 0 0 4.2px #D92F27,0 3px 6px -3px rgba(20,27,77,.45)}
+[data-vc-level=high] .vc-km{background:repeating-linear-gradient(135deg,#D92F27 0 5px,#E8453C 5px 10px);color:#fff}
+.vf-high[data-vf=red] .vc-faces:not(.dark),.vf-high[data-vf=green] .vc-faces:not(.dark){--vc-mute:rgba(255,255,255,.9)}
+@media (prefers-reduced-motion:reduce){.vc-kb,.vc-kf,.vc-km,.vc-kn>span{transition:none!important}.vc-faces.open .vc-kh,.vc-faces.open .vc-kp{animation:none!important}}
 /* ---------- balance: a rocking horse that leans with the value and rocks to rest ---------- */
 .vc-balance{--v:0;--a:0deg;--p:calc(50% + (50% - 20px)*var(--v));--zrk:#17805A;--zsd:#D92F27;--zmn:#F2A41E;user-select:none;-webkit-user-select:none;position:relative;display:block;height:50px;min-width:150px;touch-action:pan-y;cursor:ew-resize;border-radius:12px}
 .vc-balance[data-ends]{height:66px}
@@ -1937,10 +1963,10 @@ svg .vm-sway,svg .vm-hop,svg .vm-shiver,svg .vm-bob{transform-box:fill-box}
     const glide = fn => { const all = rows(), z = zf(el), a = all.map(n => n.getBoundingClientRect().top); fn();
       if (RM()) return; all.forEach((n, i) => { const d = (a[i] - n.getBoundingClientRect().top) / z; if (Math.abs(d) > .5) n.animate([{ transform: `translateY(${d.toFixed(1)}px)` }, { transform: 'none' }], { duration: 520, easing: SOFT }); }); };
     let held = null, from0 = 0, moving = false;
-    const grab = li => { held = li; from0 = rows().indexOf(li); li.classList.add('vc-up'); li.querySelector('.vc-og').setAttribute('aria-pressed', 'true'); say(`${name(li)} lifted, ${from0 + 1} of ${rows().length}. Use the arrow keys to move it and Space to set it down.`); };
+    const grab = li => { held = li; from0 = rows().indexOf(li); li.classList.add('vc-olift'); li.querySelector('.vc-og').setAttribute('aria-pressed', 'true'); say(`${name(li)} lifted, ${from0 + 1} of ${rows().length}. Use the arrow keys to move it and Space to set it down.`); };
     const drop = (back) => { const li = held; if (!li) return; held = null; const g = li.querySelector('.vc-og');
       if (back) { const i = rows().indexOf(li); if (i !== from0) { moving = true; glide(() => place(li, from0)); g.focus(); moving = false; } }
-      li.classList.remove('vc-up'); g.setAttribute('aria-pressed', 'false');
+      li.classList.remove('vc-olift'); g.setAttribute('aria-pressed', 'false');
       if (back) { label(); say(`${name(li)} put back, ${from0 + 1} of ${rows().length}`); } else done(li, 1.8); };
     el.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.vc-og'); if (!g || !el.contains(g)) return; const li = g.parentNode;
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); held === li ? drop(false) : (held && drop(false), grab(li)); return; }
@@ -1961,7 +1987,7 @@ svg .vm-sway,svg .vm-hop,svg .vm-shiver,svg .vm-bob{transform-box:fill-box}
     el.addEventListener('pointermove', e => {
       if (!st || e.pointerId !== pid) return; const z = zf(el), d = (e.clientY - y0) / z;
       if (st === 1) { if (Math.abs(d) < 4) return; st = 2; const all = rows(); from = to = all.indexOf(li); tops = all.map(n => n.offsetTop); hs = all.map(n => n.offsetHeight); gap = all.length > 1 ? tops[1] - tops[0] - hs[0] : 6;
-        try { el.setPointerCapture(pid); } catch (_) {} li.classList.add('vc-up'); }
+        try { el.setPointerCapture(pid); } catch (_) {} li.classList.add('vc-olift'); }
       const all = rows(), lo = tops[0] - tops[from], hi = tops[all.length - 1] + hs[all.length - 1] - hs[from] - tops[from];
       dy = d < lo ? lo - Math.pow(lo - d, .7) : d > hi ? hi + Math.pow(d - hi, .7) : d;
       const dt = Math.max(1, e.timeStamp - lt); v = v * .7 + ((e.clientY - ly) / z / dt) * .3; ly = e.clientY; lt = e.timeStamp;
@@ -1979,7 +2005,7 @@ svg .vm-sway,svg .vm-hop,svg .vm-shiver,svg .vm-bob{transform-box:fill-box}
       r.classList.add('vc-land'); r.style.transform = `translateY(${y.toFixed(1)}px)`;
       let fin = false; const commit = () => { if (fin) return; fin = true; r.removeEventListener('transitionend', te);
         el.classList.add('still'); if (end !== from) place(r, end); all.forEach(n => { n.style.transform = ''; }); void el.offsetHeight;
-        el.classList.remove('still'); r.classList.remove('vc-up', 'vc-land');
+        el.classList.remove('still'); r.classList.remove('vc-olift', 'vc-land');
         if (end !== from) done(r, Math.max(1.6, Math.min(3.4, Math.abs(lean) + 1.4)) * (lean < 0 ? -1 : 1)); else if (!RM()) swing(r, 1.2, { swings: 3, dur: 800 }); };
       const te = ev => { if (ev.target === r && ev.propertyName === 'transform') commit(); };
       if (RM()) commit(); else { r.addEventListener('transitionend', te); setTimeout(commit, 480); }
@@ -1989,6 +2015,40 @@ svg .vm-sway,svg .vm-hop,svg .vm-shiver,svg .vm-bob{transform-box:fill-box}
     el.addEventListener('click', e => { if (e.target.closest('.vc-og')) e.preventDefault(); });
     el.setAttribute('role', 'list'); label();
     el.vcOrder = () => rows().map(name);
+  };
+  /* A stack of faces, each in a small Santa hat. Press it and they step apart one after another, the ones hidden
+     behind the count come out, and every hat bobs as its guest lands; the names follow underneath. Press again
+     and they gather back into the stack. */
+  W.faces = function (el) {
+    const HAT = '<svg class="vc-kh" viewBox="0 0 24 20" aria-hidden="true"><path d="M3 15.500Q6 4.500 14.500 3Q19.500 2.600 21 8.500Q17.500 6.500 15.500 9Q13.500 12.500 13.800 15.500Z" fill="#D92F27"/><path d="M14.500 3Q19.500 2.600 21 8.500Q19.800 6.800 17.800 6.600Q16.300 4.300 14.500 3Z" fill="#A8161F"/><path d="M6.200 8.800Q8.200 5.600 11 4.400" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.100" stroke-linecap="round"/><rect x="1.600" y="13.600" width="14" height="5" rx="2.500" fill="#FBF7F0"/><path d="M3 15.300h1M6.200 16.600h1M9.500 15.200h1M12.800 16.400h1" stroke="#DCD3C4" stroke-width="1" stroke-linecap="round"/><g class="vc-kp"><circle cx="21.300" cy="9.600" r="2.600" fill="#FBF7F0"/><circle cx="20.600" cy="8.900" r=".9" fill="#fff"/></g></svg>';
+    const fs = () => parseFloat(root.getComputedStyle(el).getPropertyValue('--fs')) || 34;
+    let names = [], max = 4, open = false;
+    el.innerHTML = '<button class="vc-kb" type="button" aria-expanded="false"></button><span class="vc-kn" aria-hidden="true"></span>';
+    const b = el.querySelector('.vc-kb'), cap = el.querySelector('.vc-kn'), title = el.getAttribute('aria-label') || 'People'; el.removeAttribute('aria-label');
+    const init = n => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    const list = n => n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1];
+    const build = () => {
+      max = Math.max(1, +(el.dataset.max || 4)); const more = names.length - max;
+      b.innerHTML = names.map((n, i) => { const [nm, src] = n.split('@'); return `<span class="vc-kf" data-c="${i % 4}"><span class="vc-kc">${src ? `<img src="${src}" alt="">` : init(nm)}</span>${HAT}</span>`; }).join('') + (more > 0 ? `<span class="vc-km">+${more}</span>` : '');
+      cap.innerHTML = names.map((n, i) => `<span style="--dl:${(.12 + i * .045).toFixed(3)}s">${n.split('@')[0]}${i < names.length - 2 ? ',&nbsp;' : i === names.length - 2 ? '&nbsp;and&nbsp;' : ''}</span>`).join('');
+      lay(false);
+    };
+    const lay = anim => {
+      const s = fs(), tight = s * .78, wide = s + 8, ff = [...b.querySelectorAll('.vc-kf')], m = b.querySelector('.vc-km'), n = names.length, shown = open ? n : Math.min(n, max);
+      ff.forEach((f, i) => { const vis = i < shown, x = open ? i * wide : Math.min(i, max) * tight;
+        f.style.setProperty('--x', x + 'px'); f.style.setProperty('--s', vis ? 1 : .3); f.style.setProperty('--o', vis ? 1 : 0); f.style.zIndex = n - i;
+        f.style.setProperty('--dl', anim ? ((open ? i : (n - 1 - i)) * .045).toFixed(3) + 's' : '0s'); });
+      if (m) { m.style.setProperty('--x', (max * tight) + 'px'); m.style.setProperty('--s', open ? .3 : 1); m.style.setProperty('--o', open ? 0 : 1); m.style.zIndex = 0; }
+      const w = open ? (n - 1) * wide + s : (Math.min(n, max) - 1) * tight + s + (m ? tight + Math.max(s, m.offsetWidth) - s : 0);
+      b.style.width = Math.ceil(w + 2) + 'px';
+      b.setAttribute('aria-expanded', String(open));
+      b.setAttribute('aria-label', open ? `${title}: ${list(names.map(x => x.split('@')[0]))}. Press to close.` : `${title}: ${list(names.slice(0, max).map(x => x.split('@')[0]).concat(names.length > max ? [`${names.length - max} more`] : []))}. Press to see everyone.`);
+    };
+    b.addEventListener('click', () => { open = !open; el.classList.toggle('open', open); lay(true);
+      if (open && !RM()) { const s = fs(), n = names.length, x = (n - 1) * (s + 8) + s; sparks(el, x + 2, 10, { n: 5, spread: 14, min: 2.4, max: 4, delay: n * 45 + 240 }); }
+      emit(el, open); });
+    el.vcSet = list => { names = (list || []).slice(); build(); };
+    names = (el.dataset.names || '').split('|').map(x => x.trim()).filter(Boolean); build();
   };
   W.balance = function (el) {
     const max = +(el.dataset.max ?? 50), min = el.dataset.min != null ? +el.dataset.min : -max, unit = el.dataset.unit ?? '';

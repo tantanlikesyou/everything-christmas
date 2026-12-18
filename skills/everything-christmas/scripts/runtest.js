@@ -9,16 +9,27 @@
    --phone repeats the rest shots at 390 px wide. --gl turns on WebGL (SwiftShader) for the painted-3D option.
    Needs Playwright with a Chromium; in this kind of container `require('playwright')` already works. */
 const { chromium } = require('playwright');
-const path = require('path'), fs = require('fs'), url = require('url');
+const path = require('path'), fs = require('fs');
 
 const argv = process.argv.slice(2), opt = { out: 'runtest', sel: '.w', ref: null, phone: false, gl: false };
 let page = null;
 for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (a === '--out') opt.out = argv[++i]; else if (a === '--ref') opt.ref = argv[++i]; else if (a === '--sel') opt.sel = argv[++i]; else if (a === '--phone') opt.phone = true; else if (a === '--gl') opt.gl = true; else page = a; }
 if (!page) { console.error('usage: runtest.js <page.html|URL> [--out dir] [--ref image.png] [--sel ".w"] [--phone] [--gl]'); process.exit(2); }
-const target = /^https?:/.test(page) ? page : url.pathToFileURL(path.resolve(page)).href;
 fs.mkdirSync(opt.out, { recursive: true });
 
+/* a local page is served over http from its own folder: browsers refuse CSS masks and some textures from file:// */
+const serve = file => new Promise(res => {
+  const root = path.dirname(path.resolve(file)), TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.json': 'application/json' };
+  const srv = require('http').createServer((q, r) => {
+    const f = path.join(root, decodeURIComponent(q.url.split('?')[0]));
+    if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
+    r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+  }).listen(0, '127.0.0.1', () => res({ srv, href: `http://127.0.0.1:${srv.address().port}/${encodeURIComponent(path.basename(file))}` }));
+});
+
 (async () => {
+  let server = null, target = page;
+  if (!/^https?:/.test(page)) { server = await serve(page); target = server.href; }
   const args = opt.gl ? ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [];
   const b = await chromium.launch({ args });
   const p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
@@ -78,5 +89,5 @@ fs.mkdirSync(opt.out, { recursive: true });
   const sp = await b.newPage({ viewport: { width: 1200, height: 800 } }); await sp.setContent(sheet); await sp.waitForTimeout(300);
   await sp.screenshot({ path: path.join(opt.out, 'sheet.png'), fullPage: true });
   console.log(JSON.stringify({ out: opt.out, errors: errors.length, smallText: audit.smallText.length, lowContrast: audit.lowContrast.length, smallTargets: audit.smallTargets.length, cards: shots.length }));
-  await b.close();
+  await b.close(); if (server) server.srv.close();
 })();

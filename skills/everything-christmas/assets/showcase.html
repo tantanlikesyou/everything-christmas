@@ -83,6 +83,24 @@ footer{padding:0 20px clamp(16px,5vh,52px);display:grid;justify-items:center}
 .vf-low .mark .pr{stroke:var(--vf-accent2)}
 .bau{position:absolute;right:16px;top:8px;width:44px;height:54px;overflow:visible;transform-origin:50% 4px}
 .bau .lit{opacity:var(--k,0);transition:opacity .8s}
+/* Christmas in: a calendar page, and in festive an advent door that opens on a star */
+.cal{position:absolute;right:16px;top:16px;width:44px;height:44px}
+.adv{position:absolute;right:16px;top:16px;width:44px;height:44px;perspective:160px}
+.adv .in{position:absolute;inset:0;border-radius:7px;background:radial-gradient(circle at 50% 45%,#FFE9A8,#F2B640 45%,#B8741A);box-shadow:inset 0 0 0 2px #7A4C10}
+.adv .in svg{position:absolute;inset:0;margin:auto;width:26px;height:26px;opacity:0;transform:scale(.4);transition:opacity .3s .15s,transform .6s cubic-bezier(.3,1.6,.5,1) .15s}
+.adv .dr{position:absolute;inset:0;border-radius:7px;transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,1.25,.5,1);backface-visibility:hidden}
+.adv.open .dr{transform:rotateY(-128deg)}.adv.open .in svg{opacity:1;transform:none}
+.adv .dr svg{width:100%;height:100%;display:block}
+/* Fairy lights: a switch, and in festive a string of five bulbs that light one after another */
+.lgt{position:absolute;right:16px;top:18px;width:51px;height:31px;border-radius:16px;background:#3A3A3E;transition:background .3s}
+.lgt i{position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.on .lgt{background:var(--vf-accent2,#34C759)}.on .lgt i{transform:translateX(20px)}
+.str{position:absolute;left:10px;right:10px;top:40px;height:46px;overflow:visible}
+.str .b{transform-box:fill-box;transform-origin:50% 0}
+.str .gl{opacity:0;transition:opacity .35s}
+.on .str .gl{opacity:1}.on .str .b{animation:strSw 4.6s ease-in-out infinite}
+.str .b:nth-of-type(2n){animation-duration:5.3s!important;animation-delay:-1.2s!important}
+@keyframes strSw{0%,100%{rotate:-3deg}50%{rotate:3deg}}
 </style>
 </head>
 <body>
@@ -124,6 +142,38 @@ const WIDGETS = [
         const b = card.querySelector('.bau'); b.style.setProperty('--k', (n / GOAL).toFixed(2));
         if (touched) { K.swing(b, 9); if (n >= GOAL) K.sparks(card, 132, 40, { n: 8, spread: 30, delay: 300 }); } };
       const tap = () => { n = n >= GOAL ? 0 : Math.min(GOAL, n + 6); show(true); };
+      card.addEventListener('click', tap); card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
+      show(false);
+    } },
+  { name: 'Christmas in', cls: 'lt', wrap: 'stripe',
+    minimal: `<div class="hd">Christmas in</div><div class="big"><span class="n"></span></div><div class="sub">days</div>
+      <svg class="cal" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="7" width="36" height="33" rx="7" fill="#F2F2F4"/><path d="M4 16h36" stroke="#D8D8DC" stroke-width="2"/><rect x="4" y="7" width="36" height="9" rx="4" fill="#E2382F"/><path d="M13 3v8M31 3v8" stroke="#66666D" stroke-width="3" stroke-linecap="round"/><text x="22" y="34" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="14" fill="#111">25</text></svg>`,
+    festive: `<div class="hd">Christmas in</div><div class="big"><span class="n"></span></div><div class="sub">days</div>
+      <div class="adv" aria-hidden="true"><div class="in"><svg viewBox="0 0 26 26"><path d="M13 1.5l3 7.2 7.8.6-6 5 1.9 7.6L13 17.8l-6.7 4.1 1.9-7.6-6-5 7.8-.6z" fill="#FFF8E0" stroke="#9A6A1C" stroke-width="1"/></svg></div>
+        <div class="dr"><svg viewBox="0 0 44 44"><g filter="url(#vbrushS)"><rect x="1" y="1" width="42" height="42" rx="7" fill="#2E6B45"/><rect x="5" y="5" width="34" height="34" rx="5" fill="none" stroke="#E7C66A" stroke-width="1.5" stroke-dasharray="2 3"/></g><text x="22" y="29" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="17" fill="#F6E3B0" class="dn"></text><circle cx="36" cy="22" r="2" fill="#E7C66A"/></svg></div></div>`,
+    build(card, { festive }) {
+      const K = Craft; let d = 7;
+      card.setAttribute('role', 'button'); card.tabIndex = 0;
+      const show = touched => { K.roll(card.querySelector('.n'), d, -1); card.setAttribute('aria-label', d ? `Christmas in ${d} days. Press to open today's door.` : 'Christmas Day.');
+        if (!festive) return;
+        const a = card.querySelector('.adv'); card.querySelector('.dn').textContent = 25 - d;
+        if (touched) { a.classList.add('open'); K.sparks(card, 138, 38, { n: d ? 6 : 14, spread: d ? 22 : 40, delay: 380 }); setTimeout(() => { a.classList.remove('open'); card.querySelector('.dn').textContent = 25 - d; }, 1600); } };
+      const tap = () => { d = d > 0 ? d - 1 : 7; show(true); };
+      card.addEventListener('click', tap); card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
+      show(false);
+    } },
+  { name: 'Fairy lights', cls: 'dk', wrap: 'midnight',
+    minimal: `<div class="hd">Living room</div><div class="big" style="font-size:40px">Lights</div><div class="sub"><span class="st" data-t="Off"><span>Off</span></span></div><span class="lgt" aria-hidden="true"><i></i></span>`,
+    festive: `<div class="hd">Living room</div><div class="big" style="font-size:40px">Lights</div><div class="sub"><span class="st" data-t="Off"><span>Off</span></span></div>
+      <svg class="str" viewBox="0 0 150 46" aria-hidden="true"><path d="M0 6 Q37 22 75 10 T150 8" fill="none" stroke="#2E5A3C" stroke-width="1.6"/>
+        ${[[14, 12, '#E2382F'], [44, 17, '#F2B640'], [75, 10, '#3FA36B'], [104, 13, '#5DA9E9'], [134, 10, '#E2382F']].map(([x, y, c], i) => `<g class="b" style="transform-origin:${x}px ${y}px"><circle class="gl" cx="${x}" cy="${y + 12}" r="12" fill="${c}" opacity="0" style="filter:blur(5px);transition-delay:${i * 120}ms"/><rect x="${x - 2.5}" y="${y}" width="5" height="4" rx="1" fill="#C9A24B"/><ellipse cx="${x}" cy="${y + 10}" rx="4.5" ry="6.5" fill="${c}" opacity=".45"/><ellipse class="gl" cx="${x}" cy="${y + 10}" rx="4.5" ry="6.5" fill="${c}" style="transition-delay:${i * 120}ms"/><ellipse cx="${x - 1.4}" cy="${y + 7.5}" rx="1.3" ry="2.2" fill="#fff" opacity=".7"/></g>`).join('')}</svg>`,
+    build(card, { festive }) {
+      const K = Craft; let on = false;
+      card.setAttribute('role', 'switch'); card.tabIndex = 0;
+      const show = touched => { card.classList.toggle('on', on); card.setAttribute('aria-checked', on); card.setAttribute('aria-label', 'Living room lights');
+        K.roll(card.querySelector('.st'), on ? 'On' : 'Off', on ? 1 : -1);
+        if (festive && touched && on) [14, 44, 75, 104, 134].forEach((x, i) => K.sparks(card, x + 10, 26, { n: 3, spread: 10, delay: i * 120 })); };
+      const tap = () => { on = !on; show(true); };
       card.addEventListener('click', tap); card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
       show(false);
     } },

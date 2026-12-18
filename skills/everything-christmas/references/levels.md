@@ -20,13 +20,13 @@ Charts read for exact values keep their colours even at Low; they get only the g
 
 ## Medium: the storybook version
 
-The method in SKILL.md: one repainted part, quiet motion, a reply of its own. `Craft.level(card, 'medium')` adds nothing (it only clears another level).
+The method in SKILL.md: one repainted part, quiet motion, a reply of its own. `Craft.level(card, 'medium')` clears any other level; wrap.js, when loaded, also gives a Medium card a faint card-stock grain (`.w.fx`, `Craft.stock`) so it does not read as plastic.
 
 ## Very festive: bold Christmas colours
 
 Start from the **Medium** card, then change the card itself.
 
-1. Call `Craft.level(card, 'high', { theme })` with `'red'`, `'green'` or `'snow'`. It gives the card a material (deep red wrapping paper with tonal diagonal stripes and a gold foil hairline, pine-green tartan, or white snow-print paper with two soft drifts and a candy-cane edge), sits snow on its top edge, hangs a holly sprig on the top right corner (both outside the card, so they never cover content), adds snowfall inside, and makes touches throw sparks and shake snow off the cap. It returns the theme it used.
+1. Call `Craft.level(card, 'high', { wrap: 'velvet' })` with one of the papers in `assets/wrap.js` (stripe, velvet, tartan, pines, midnight, snow, kraft, linen, knit, gingham, gilt, lino, music, marble...). Each sets its own `--vf-*` inks, so text and marks follow; check kraft and linen especially, whose inks are dark. The older `{ theme }` with `'red'`, `'green'` or `'snow'` still works. It gives the card a material (deep red wrapping paper with tonal diagonal stripes and a gold foil hairline, pine-green tartan, or white snow-print paper with two soft drifts and a candy-cane edge), sits snow on its top edge, hangs a holly sprig on the top right corner (both outside the card, so they never cover content), adds snowfall inside, and makes touches throw sparks and shake snow off the cap. It returns the theme it used.
 2. **Choose the theme per card**, so a set shows all three. Dark cards take red or green; light cards take snow. Pick the colour the painted part reads best on: a green wreath goes on red, a red fire on green.
 3. **Make the widget's own colours follow.** The theme sets these variables on the card; write the widget with them and it follows by itself:
 
@@ -40,13 +40,13 @@ Start from the **Medium** card, then change the card itself.
 
 ```css
 .card{background:var(--vf-bg,#0E0E0F);color:var(--vf-ink,#fff)}
-.card .label{color:var(--vf-mute,#8A8A8E)}
+.card .label{color:var(--vf-mute,#66666D)}
 .card .track{background:var(--vf-track,#2C2C30)}
 ```
 
 4. **Check contrast after the change.** Greys chosen for a black card disappear on red. Anything red on a red card or green on a green card needs to become white or gold (a red "December", a green chart line).
 
-Options: `{ snow: 10 }` number of flakes, `{ cap: false }`, `{ sprig: false }`, `{ sheen: false }`.
+Options: `{ snow: 10 }` number of flakes, `{ cap: false }`, `{ sprig: false }`, `{ sheen: false }`. The holly sprig sits on the top right corner; when a button already holds that corner, wrap.js leaves the sprig off and keeps only the snow cap, so the button stays clear. Move the button, or accept the cap alone.
 
 ## Controls at each level
 

@@ -24,7 +24,7 @@ Corner radius about 22 to 26. Android widgets are sized in grid cells (roughly 2
 - **Never below 11 px.** Labels 13 to 15, secondary text 12 to 13.
 - The main number is large and tight: 40 to 52 px, weight 600, letter-spacing about -0.03em, tabular numerals when it changes.
 - Units are smaller and grey beside the number ("7 hr 32 min").
-- Two weights are enough (500 and 600). Grey for secondary text: `#8A8A8E` on both light and dark cards.
+- Two weights are enough (500 and 600). Grey for secondary text: about `#66666D` on light cards and `#A9A9AF` on dark ones (the system grey `#8A8A8E` fails contrast on white at 3.4:1).
 
 ## Colour
 

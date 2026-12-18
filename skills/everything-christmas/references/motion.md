@@ -40,7 +40,7 @@ Each takes a host element (it is made `position: relative` if it is static) and 
 | Call | What you see | Use it for |
 |---|---|---|
 | `Craft.sparks(host, x, y, {n, spread, colors, from, to, fall, delay, slow, min, max})` | small four-point stars thrown outward that slow and drift down. `from`/`to` are angles in radians for a fan instead of a full circle; a negative `fall` makes them rise | something lit, something finished, embers (warm colours, rising) |
-| `Craft.flakes(host, x, y, {n, w, drop, wind, delay})` | snow knocked loose along a width `w`, hanging for a beat and then falling with weight | pressing, shaking, dismissing, cooling |
+| `Craft.flakes(host, x, y, {n, w, drop, wind, delay})` | snow knocked loose along a width `w`, hanging for a beat and then falling with weight (white: on a light card use `Craft.sparks` with pale blue colours instead) | pressing, shaking, dismissing, cooling |
 | `Craft.ring(host, x, y, {r, color, dur, op, delay})` | a ring of light that opens and fades | switching on, arriving, a chime |
 | `Craft.swing(el, deg, {dur, swings, dir, delay})` | a pendulum that settles; set `transform-origin` to the hook | anything hanging that was touched |
 | `Craft.wave(els, {scale, gap, delay})` | a ripple of lift through a row | a string of bulbs, stars along a path |

@@ -10,9 +10,9 @@ Drop in an image of a widget, a card, a control or a whole screen. Claude analys
 
 | Level | What changes |
 |---|---|
-| **Low** | Your widget as it is, with Christmas colour on its main mark, a breath of snow and a spark where you touch it. |
+| **Minimal** | Your widget as it is, with nothing Christmas about it. |
 | **Medium** | One part is repainted as a small storybook scene. A progress ring becomes a wreath, a bar becomes a paper chain, a kettle icon becomes a kettle. It has quiet motion and a touch reply of its own. |
-| **Very festive** | The card itself is wrapped in painted paper or cloth (velvet, tartan, kraft, knit, gilt and more), with snow on its edge and a sprig on its corner. |
+| **Festive** | The card itself is wrapped in painted paper or cloth (velvet, tartan, kraft, knit, gilt and more), with snow on its edge and a sprig on its corner. |
 
 Contrast is checked at every level.
 
@@ -23,7 +23,7 @@ Contrast is checked at every level.
 3. **Improve** the plain version with care: spacing, hierarchy, contrast, missing states. It keeps what makes the design yours.
 4. **Make it festive** at the level you ask for, or all three.
 5. **Test again.**
-6. **Showcase**: a page that shows three widgets at a time on a plain grey ground, with a bar from Low to Very festive. Moving the bar morphs every widget into its other self on a spring.
+6. **Showcase**: a page with nothing but the widgets on a plain grey ground and three words above them: Minimal, Medium, Festive. Choosing one morphs every widget into that version on a spring.
 
 There is also a **painted 3D option**. The repainted part becomes a real lit three.js object, given a gouache finish so it looks made rather than plastic. Every 3D object answers a touch with its own flourish: snow from the cold ones, coins from the money ones, notes from the musical ones, confetti, marshmallows, sparks.
 
@@ -63,7 +63,7 @@ Start a new session and drop in a screenshot of any widget:
 
 > Turn these into festive widgets at all three levels and put them in a showcase
 
-> Make this music player festive, Very festive, with the 3D option
+> Make this music player festive, the Festive version, with the 3D option
 
 The skill also triggers on "make it festive", "holiday version", "add some magic" and similar requests, and works on single controls: buttons, switches, sliders, steppers.
 
@@ -76,7 +76,7 @@ skills/everything-christmas/
   assets/
     village.js          the storybook painter (brush filter, scenes, pieces)
     craft.js            38 hand-finished controls, idle motions, touch flourishes, levels, the morph
-    wrap.js, tex/       the Very festive papers and cloth
+    wrap.js, tex/       the Festive papers and cloth
     showcase.html       the showcase website template
     example.html        a small starter page
     three.min.js, shade.js, gl3d.js   the painted-3D option, with 20 worked recipes

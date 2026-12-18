@@ -3,79 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How festive? A Christmas widget showcase</title>
+<title>Christmas widgets</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
 <!--
-  The showcase: three widgets at a time on a plain grey page, and one bar that sets how festive they are.
-  Moving the bar morphs every widget into its other self on a spring (shared parts stay, the repainted part
-  turns into its new form, the surface cross-fades). "Other widgets" brings the next three.
+  The showcase: the widgets on a plain grey page and, above them, three words: Minimal, Medium, Festive.
+  There is no other text on the page. Choosing a word morphs every widget into that version on a spring
+  (shared parts stay, the repainted part turns into its new form, the surface cross-fades).
+    Minimal   the widget as it is, with nothing Christmas about it
+    Medium    the storybook version: one part repainted as a small scene, quiet motion, a reply to touch
+    Festive   the storybook version wrapped in painted paper or cloth, with a bow, a bell or a sprig
 
   To use it: copy this file next to village.js, craft.js and wrap.js (and three.min.js, shade.js, gl3d.js if
-  any widget uses the painted-3D option), then fill WIDGETS below. Each widget gives:
-    name      what the bar's title says while it is showing (optional)
+  any widget uses the painted-3D option), then replace the three samples in WIDGETS with yours, and their
+  styles below. Each widget gives:
     wide      true for a 364 x 170 card
-    cls       class names for the card (lt or dk for a light or dark card, plus your own)
+    cls       class names for the card: lt or dk for a light or dark card, plus your own
     minimal   the inner HTML of the plain card
     festive   the inner HTML of the storybook card (same layout, one part repainted)
-    wrap      the Very festive paper: stripe, velvet, tartan, pines, midnight, snow, kraft, linen, knit, gingham, gilt, lino, music, marble...
+    wrap      the Festive paper: stripe, velvet, tartan, pines, midnight, snow, kraft, linen, knit, gingham, gilt, lino, music, marble...
     g3        optional: the name of a gl3d.js recipe for the painted-3D hero
-    build(card, { festive, level })   wires the behaviour; called once for each of the three copies
+    build(card, { festive, level, state, changed })
+              wires one copy (it is called for each of the three) and returns render(touched).
+              Keep everything that changes in state: it is shared by the three copies. After a change call
+              changed(): every copy renders, and only the one on screen gets touched = true for its flourish.
+  The page's .w, .hd, .big and .sub are sample defaults. When you rebuild a measured design, give its card
+  its own class and style it from there (for example .w.steps .big), so the defaults never win.
+  Fonts come from Google Fonts with system fallbacks; offline the page still works, in the system font.
 -->
 <style>
-:root{--ease:cubic-bezier(.22,1,.36,1);--m:1;--h:0;--v:1;--z:1}
+:root{--ease:cubic-bezier(.22,1,.36,1);--z:1}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}html{overflow-x:clip}
-body{background:#E9E9EB;color:#16171A;font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100svh}
+body{background:#E9E9EB;color:#16171A;font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100svh;display:grid;place-items:center}
 button{font:inherit;color:inherit}
-header{text-align:center;padding:clamp(18px,6vh,64px) 20px 0}
-h1{font:700 clamp(34px,6vw,60px)/1.04 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;margin:10px 0 0}
-h1 .nm{display:inline-block;color:color-mix(in oklab,#C8202B calc(var(--h)*100%),color-mix(in oklab,#A8620A calc(var(--m)*100%),#1F8A5B))}
-.desc{margin:12px auto 0;max-width:46ch;min-height:3em;opacity:.78;transition:opacity .25s}
-main{flex:1;display:grid;place-items:center;padding:clamp(22px,4vh,48px) 16px}
-main .wrap{display:flex;flex-wrap:wrap;gap:34px 30px;justify-content:center;align-items:center;max-width:820px;zoom:var(--z)}
-.row{display:none;transition:opacity .32s,transform .5s var(--ease),filter .32s}
-.row.shown{display:block}
-.row.out{opacity:0;transform:translateY(10px) scale(.94);filter:blur(6px)}
+main{display:flex;flex-direction:column;align-items:center;gap:clamp(26px,5vh,44px);padding:clamp(24px,6vh,64px) 16px;zoom:var(--z)}
+/* the three words */
+.vs{position:relative;display:flex;padding:4px;border-radius:999px;background:rgba(22,23,26,.06);box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+.vs button{position:relative;z-index:1;border:0;background:none;margin:0;min-height:44px;padding:0 18px;border-radius:999px;font:500 15px/1 Inter,system-ui,sans-serif;letter-spacing:-.005em;color:#5E5F66;cursor:pointer;transition:color .35s var(--ease);-webkit-tap-highlight-color:transparent}
+.vs button:hover{color:#16171A}
+.vs button[aria-checked=true]{color:#16171A;font-weight:600}
+.vs button:focus-visible{outline:2px solid #1B6FD8;outline-offset:2px}
+.vs .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 12px -4px rgba(0,0,0,.14);transition:background-color .45s var(--ease),box-shadow .45s var(--ease)}
+.vs .pill::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .45s var(--ease);background:radial-gradient(circle,rgba(255,255,255,.9) .8px,transparent 1.4px) 6px 5px/17px 13px,radial-gradient(circle,rgba(255,255,255,.6) .7px,transparent 1.2px) 13px 10px/23px 19px}
+.vs[data-v="1"] .pill{box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 12px -4px rgba(0,0,0,.14),inset 0 0 0 1.5px #E8C46A}
+.vs[data-v="2"] .pill{background:#B3202A;box-shadow:0 1px 2px rgba(80,0,10,.25),0 6px 16px -6px rgba(140,20,30,.6),inset 0 1px 0 rgba(255,255,255,.22)}
+.vs[data-v="2"] .pill::after{opacity:.45}
+.vs[data-v="2"] button[aria-checked=true]{color:#fff}
+/* the widgets */
+.wrap{display:flex;flex-wrap:wrap;gap:34px 30px;justify-content:center;align-items:center;max-width:820px}
 .pair{position:relative;width:170px;height:170px}
-.row.wide .pair{width:min(364px,calc(100vw - 32px))}
-/* the three coats of one widget sit in the same place; only the current one shows and takes touches */
+.pair.wide{width:min(364px,calc(100vw - 32px))}
+/* the three versions of one widget sit in the same place; only the current one shows and takes touches */
 figure{margin:0;position:absolute;inset:0;pointer-events:none;visibility:hidden;z-index:1}
 figure.cur{visibility:visible;z-index:3;pointer-events:auto}
-figure:not(.cur) *,figure:not(.cur) *::before,figure:not(.cur) *::after,.row:not(.shown) *{animation-play-state:paused!important}
-/* widget shells */
+figure:not(.cur) *,figure:not(.cur) *::before,figure:not(.cur) *::after{animation-play-state:paused!important}
+/* widget shells (sample defaults: see the note above) */
 .w{position:relative;width:170px;height:170px;border-radius:26px;overflow:hidden;flex:none;user-select:none;-webkit-user-select:none;padding:16px;display:flex;flex-direction:column;cursor:pointer}
-.row.wide .w{width:100%}
+.pair.wide .w{width:100%}
 .lt{background:#fff;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06)}
 .dk{background:#0E0E0F;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .w .hd{font-size:14px;font-weight:500;color:#66666D}.dk .hd{color:#A9A9AF}
-.w .big{font:600 52px/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:auto}
+.w .big{font:600 52px/1 'Inter Tight',Inter,system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:auto}
 .w .sub{font-size:13px;color:#66666D;margin-top:2px}.dk .sub{color:#A9A9AF}
 .vf-high .hd,.vf-high .sub{color:var(--vf-mute)}
-button:focus-visible,[tabindex]:focus-visible{outline:2px solid #1B6FD8;outline-offset:3px}
-/* the bar */
-footer{padding:0 20px clamp(16px,5vh,52px);display:grid;justify-items:center}
-.lvl{width:min(460px,100%);touch-action:none;cursor:grab;padding:18px 20px 0;border-radius:20px;outline-offset:6px;-webkit-tap-highlight-color:transparent}
-.lvl:active{cursor:grabbing}
-.trk{position:relative;height:14px;border-radius:7px;background:rgba(22,23,26,.12);box-shadow:inset 0 1px 2px rgba(0,0,0,.14)}
-.fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--v)*50%);min-width:14px;border-radius:7px;overflow:hidden}
-.fill::before,.fill::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--tw,420px)}
-.fill::before{background:linear-gradient(90deg,#1F8A5B,#F2A41E 50%,#D92F27)}
-.fill::after{background:repeating-linear-gradient(135deg,rgba(255,255,255,.85) 0 6px,rgba(255,255,255,0) 6px 14px);opacity:var(--h)}
-.stop{position:absolute;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.12)}
-.th{position:absolute;top:50%;left:calc(var(--v)*50%);width:42px;height:42px;margin:-21px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.22),0 0 0 calc(var(--m)*5px) rgba(242,164,30,.18);transition:scale .3s var(--ease)}
-.lvl.drag .th{scale:1.12}
-.th svg{transform:rotate(calc(var(--v)*180deg)) scale(calc(.75 + var(--v)*.2))}
-.th path{fill:color-mix(in oklab,#D92F27 calc(var(--h)*100%),color-mix(in oklab,#F2A41E calc(var(--m)*100%),#1F8A5B))}
-.lbs{display:flex;justify-content:space-between;margin:14px -20px 0}
-.lbs button{border:0;background:none;padding:8px 6px;min-width:96px;font:500 14px/1 Inter,sans-serif;cursor:pointer;opacity:.72;transition:opacity .3s;border-radius:10px}
-.lbs button:first-child{text-align:left}.lbs button:last-child{text-align:right}
-.lbs button.on{opacity:1;font-weight:600}
-.swap{margin-top:14px;border:0;height:44px;padding:0 16px 0 12px;border-radius:22px;background:rgba(22,23,26,.07);font:500 14px/1 Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .5s var(--ease),background .3s}
-.swap:hover{background:rgba(22,23,26,.11)}.swap:active{transform:scale(.95);transition-duration:.08s}
-.swap svg{transition:transform .7s var(--ease);transform:rotate(calc(var(--turn,0)*180deg))}
-.swap[hidden]{display:none}
-@media (max-width:800px){.row.wide{order:-1;flex-basis:100%}main .wrap{gap:24px 14px}.desc{font-size:14.5px;margin-top:8px}h1 .nm{display:block}}
-@media (min-width:1100px) and (min-height:760px){:root{--z:1.3}}
+.w:focus-visible{outline:2px solid #1B6FD8;outline-offset:3px}
+@media (max-width:800px){.wrap{gap:24px 14px}.vs button{padding:0 14px}}
+@media (min-width:1100px) and (min-height:760px){:root{--z:1.25}}
 
 /* ---- your widgets' own styles go here ---- */
 .mark{position:absolute;right:16px;top:16px;width:44px;height:44px}
@@ -104,19 +97,10 @@ footer{padding:0 20px clamp(16px,5vh,52px);display:grid;justify-items:center}
 </style>
 </head>
 <body>
-<header>
-  <h1>How festive? <span class="nm" id="nm"></span></h1>
-  <p class="desc" id="desc"></p>
-</header>
-<main><div class="wrap" id="wrap"></div></main>
-<footer>
-  <div class="lvl" id="lvl" role="slider" tabindex="0" aria-label="How festive" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Medium">
-    <div class="trk" id="trk"><i class="fill"></i><span class="stop" style="left:7px"></span><span class="stop" style="left:50%"></span><span class="stop" style="left:calc(100% - 7px)"></span>
-      <span class="th"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1.5l2.6 6.9 6.9 2.6-6.9 2.6-2.6 6.9-2.6-6.9L1.5 11l6.9-2.6z"/></svg></span></div>
-    <div class="lbs"><button type="button" tabindex="-1" data-v="0">Low</button><button type="button" tabindex="-1" data-v="1">Medium</button><button type="button" tabindex="-1" data-v="2">Very festive</button></div>
-  </div>
-  <button class="swap" id="swap" type="button" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a6 6 0 0 1 10.5-2.5L15 6M15 2.5V6h-3.5M15 11a6 6 0 0 1-10.5 2.5L3 12M3 15.5V12h3.5"/></svg>Other widgets</button>
-</footer>
+<main>
+  <div class="vs" id="vs" role="radiogroup" aria-label="Version" data-v="0"><span class="pill" aria-hidden="true"></span><button type="button" role="radio" aria-checked="true" data-v="0">Minimal</button><button type="button" role="radio" aria-checked="false" data-v="1" tabindex="-1">Medium</button><button type="button" role="radio" aria-checked="false" data-v="2" tabindex="-1">Festive</button></div>
+  <div class="wrap" id="wrap"></div>
+</main>
 
 <script src="village.js"></script>
 <script src="craft.js"></script>
@@ -134,16 +118,16 @@ const WIDGETS = [
         <g filter="url(#vbrushS)"><path d="M22 1v6" stroke="#C9A24B" stroke-width="1.2"/><rect x="18" y="6" width="8" height="5" rx="1.4" fill="#D9A94E"/><circle cx="22" cy="31" r="20" fill="#E1E5F5"/></g>
         <g class="lit"><circle cx="22" cy="31" r="38" fill="url(#vhalo)"/><circle cx="22" cy="31" r="20" fill="url(#vwin)"/></g>
         <ellipse cx="15" cy="22" rx="5" ry="3" fill="#fff" opacity=".8" transform="rotate(-35 15 22)"/></svg>`,
-    build(card, { festive }) {
-      const K = Craft, GOAL = 30, C = 122.5; let n = 12;
+    build(card, { festive, state, changed }) {
+      const K = Craft, GOAL = 30, C = 122.5; if (state.n == null) state.n = 12;
       card.setAttribute('role', 'button'); card.tabIndex = 0;
-      const show = touched => { K.roll(card.querySelector('.n'), n, 1); card.setAttribute('aria-label', `Reading, ${n} of ${GOAL} pages. Press to read on.`);
+      const show = touched => { const n = state.n; K.roll(card.querySelector('.n'), n, 1); card.setAttribute('aria-label', `Reading, ${n} of ${GOAL} pages. Press to read on.`);
         if (!festive) { card.querySelector('.pr').style.strokeDashoffset = C * (1 - n / GOAL); return; }
         const b = card.querySelector('.bau'); b.style.setProperty('--k', (n / GOAL).toFixed(2));
         if (touched) { K.swing(b, 9); if (n >= GOAL) K.sparks(card, 132, 40, { n: 8, spread: 30, delay: 300 }); } };
-      const tap = () => { n = n >= GOAL ? 0 : Math.min(GOAL, n + 6); show(true); };
+      const tap = () => { state.n = state.n >= GOAL ? 0 : Math.min(GOAL, state.n + 6); changed(); };
       card.addEventListener('click', tap); card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
-      show(false);
+      return show;
     } },
   { name: 'Christmas in', cls: 'lt', wrap: 'stripe',
     minimal: `<div class="hd">Christmas in</div><div class="big"><span class="n"></span></div><div class="sub">days</div>
@@ -151,98 +135,81 @@ const WIDGETS = [
     festive: `<div class="hd">Christmas in</div><div class="big"><span class="n"></span></div><div class="sub">days</div>
       <div class="adv" aria-hidden="true"><div class="in"><svg viewBox="0 0 26 26"><path d="M13 1.5l3 7.2 7.8.6-6 5 1.9 7.6L13 17.8l-6.7 4.1 1.9-7.6-6-5 7.8-.6z" fill="#FFF8E0" stroke="#9A6A1C" stroke-width="1"/></svg></div>
         <div class="dr"><svg viewBox="0 0 44 44"><g filter="url(#vbrushS)"><rect x="1" y="1" width="42" height="42" rx="7" fill="#2E6B45"/><rect x="5" y="5" width="34" height="34" rx="5" fill="none" stroke="#E7C66A" stroke-width="1.5" stroke-dasharray="2 3"/></g><text x="22" y="29" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="17" fill="#F6E3B0" class="dn"></text><circle cx="36" cy="22" r="2" fill="#E7C66A"/></svg></div></div>`,
-    build(card, { festive }) {
-      const K = Craft; let d = 7;
+    build(card, { festive, state, changed }) {
+      const K = Craft; if (state.d == null) state.d = 7;
       card.setAttribute('role', 'button'); card.tabIndex = 0;
-      const show = touched => { K.roll(card.querySelector('.n'), d, -1); card.setAttribute('aria-label', d ? `Christmas in ${d} days. Press to open today's door.` : 'Christmas Day.');
+      const show = touched => { const d = state.d; K.roll(card.querySelector('.n'), d, -1); card.setAttribute('aria-label', d ? `Christmas in ${d} days. Press to open today's door.` : 'Christmas Day.');
         if (!festive) return;
         const a = card.querySelector('.adv'); card.querySelector('.dn').textContent = 25 - d;
         if (touched) { a.classList.add('open'); K.sparks(card, 138, 38, { n: d ? 6 : 14, spread: d ? 22 : 40, delay: 380 }); setTimeout(() => { a.classList.remove('open'); card.querySelector('.dn').textContent = 25 - d; }, 1600); } };
-      const tap = () => { d = d > 0 ? d - 1 : 7; show(true); };
+      const tap = () => { state.d = state.d > 0 ? state.d - 1 : 7; changed(); };
       card.addEventListener('click', tap); card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
-      show(false);
+      return show;
     } },
   { name: 'Fairy lights', cls: 'dk', wrap: 'midnight',
-    minimal: `<div class="hd">Living room</div><div class="big" style="font-size:40px">Lights</div><div class="sub"><span class="st" data-t="Off"><span>Off</span></span></div><span class="lgt" aria-hidden="true"><i></i></span>`,
-    festive: `<div class="hd">Living room</div><div class="big" style="font-size:40px">Lights</div><div class="sub"><span class="st" data-t="Off"><span>Off</span></span></div>
+    minimal: `<div class="hd">Living room</div><div class="big" style="font-size:40px">Lights</div><div class="sub"><span class="state" data-t="Off"><span>Off</span></span></div><span class="lgt" aria-hidden="true"><i></i></span>`,
+    festive: `<div class="hd">Living room</div><div class="big" style="font-size:40px">Lights</div><div class="sub"><span class="state" data-t="Off"><span>Off</span></span></div>
       <svg class="str" viewBox="0 0 150 46" aria-hidden="true"><path d="M0 6 Q37 22 75 10 T150 8" fill="none" stroke="#2E5A3C" stroke-width="1.6"/>
         ${[[14, 12, '#E2382F'], [44, 17, '#F2B640'], [75, 10, '#3FA36B'], [104, 13, '#5DA9E9'], [134, 10, '#E2382F']].map(([x, y, c], i) => `<g class="b" style="transform-origin:${x}px ${y}px"><circle class="gl" cx="${x}" cy="${y + 12}" r="12" fill="${c}" opacity="0" style="filter:blur(5px);transition-delay:${i * 120}ms"/><rect x="${x - 2.5}" y="${y}" width="5" height="4" rx="1" fill="#C9A24B"/><ellipse cx="${x}" cy="${y + 10}" rx="4.5" ry="6.5" fill="${c}" opacity=".45"/><ellipse class="gl" cx="${x}" cy="${y + 10}" rx="4.5" ry="6.5" fill="${c}" style="transition-delay:${i * 120}ms"/><ellipse cx="${x - 1.4}" cy="${y + 7.5}" rx="1.3" ry="2.2" fill="#fff" opacity=".7"/></g>`).join('')}</svg>`,
-    build(card, { festive }) {
-      const K = Craft; let on = false;
+    build(card, { festive, state, changed }) {
+      const K = Craft;
       card.setAttribute('role', 'switch'); card.tabIndex = 0;
-      const show = touched => { card.classList.toggle('on', on); card.setAttribute('aria-checked', on); card.setAttribute('aria-label', 'Living room lights');
-        K.roll(card.querySelector('.st'), on ? 'On' : 'Off', on ? 1 : -1);
+      const show = touched => { const on = !!state.on; card.classList.toggle('on', on); card.setAttribute('aria-checked', on); card.setAttribute('aria-label', 'Living room lights');
+        K.roll(card.querySelector('.state'), on ? 'On' : 'Off', on ? 1 : -1);
         if (festive && touched && on) [14, 44, 75, 104, 134].forEach((x, i) => K.sparks(card, x + 10, 26, { n: 3, spread: 10, delay: i * 120 })); };
-      const tap = () => { on = !on; show(true); };
+      const tap = () => { state.on = !state.on; changed(); };
       card.addEventListener('click', tap); card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); } });
-      show(false);
+      return show;
     } },
 ];
-const NAMES = ['Low', 'Medium', 'Very festive'];
-const DESC = ['The widget you already have, with Christmas colour on its main mark, a breath of snow and a spark where you touch it.',
-  'One part of each widget is repainted as a small storybook scene, with quiet motion and a reply of its own.',
-  'The cards themselves are wrapped in painted papers and cloth, with a bow, a bell or a sprig on the corner.'];
 
 /* ================= the showcase (no need to edit below) ================= */
 (function () {
   const K = Craft, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, B = document.body, wrapEl = $('#wrap');
-  const all = WIDGETS.map((W, i) => {
-    const sec = document.createElement('section'); sec.className = 'row' + (W.wide ? ' wide' : ''); sec.setAttribute('aria-label', W.name || 'Widget');
-    const coat = (cls, html, extra = '') => `<figure class="${cls}"><div class="w ${W.cls || 'lt'}"${extra}>${html}</div></figure>`;
-    sec.innerHTML = `<div class="pair">${coat('lo', W.minimal)}${coat('md', W.festive)}${coat('hi', W.festive, W.g3 ? ` data-g3="${W.g3}"` : '')}</div>`;
-    wrapEl.append(sec);
-    const [lo, md, hi] = $$('figure .w', sec);
-    W.build && W.build(lo, { festive: false, level: 'low' }); W.build && W.build(md, { festive: true, level: 'medium' }); W.build && W.build(hi, { festive: true, level: 'high' });
-    K.level(lo, 'low'); K.level(md, 'medium'); K.level(hi, 'high', W.wrap ? { wrap: W.wrap } : {});
-    return $('.pair', sec);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, wrapEl = $('#wrap');
+  let L = 0;
+  const pairs = WIDGETS.map(W => {
+    const pair = document.createElement('div'); pair.className = 'pair' + (W.wide ? ' wide' : ''); if (W.name) pair.setAttribute('aria-label', W.name);
+    const coat = (html, extra = '') => `<figure><div class="w ${W.cls || 'lt'}"${extra}>${html}</div></figure>`;
+    pair.innerHTML = coat(W.minimal) + coat(W.festive) + coat(W.festive, W.g3 ? ` data-g3="${W.g3}"` : '');
+    wrapEl.append(pair);
+    const cards = $$('figure .w', pair), state = {}, renders = [];
+    const changed = () => renders.forEach((r, i) => r && r(i === L));
+    const lv = ['minimal', 'medium', 'festive'];
+    cards.forEach((c, i) => { const r = W.build && W.build(c, { festive: i > 0, level: lv[i], state, changed }); renders.push(typeof r === 'function' ? r : null); });
+    renders.forEach(r => r && r(false));
+    K.level(cards[1], 'medium'); K.level(cards[2], 'high', W.wrap ? { wrap: W.wrap } : {});
+    return pair;
   });
   K.wire(); K.watch($$('.w'));
-  const groups = []; for (let i = 0; i < all.length; i += 3) groups.push(all.slice(i, i + 3));
-  let pairs = groups[0] || [], cur = 0, turn = 0; pairs.forEach(p => p.closest('.row').classList.add('shown'));
-  if (groups.length > 1) $('#swap').hidden = false;
   const coats = p => $$('figure', p);
-  const sx = (t, k, c) => { const w0 = Math.sqrt(k), z = c / (2 * w0), wd = w0 * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + z * w0 / wd * Math.sin(wd * t)); };
+  pairs.forEach(p => coats(p)[0].classList.add('cur'));
 
-  /* the change of coat: each widget morphs into its other self */
-  let L = -1;
-  function go(n, instant) {
+  /* one version to the next: each widget morphs into its other self */
+  function go(n) {
     if (n === L) return; const from = L; L = n;
-    const sw = () => all.forEach(p => coats(p).forEach((f, i) => f.classList.toggle('cur', i === n)));
-    if (instant || from < 0 || RM) { sw(); return; }
+    const sw = () => pairs.forEach(p => coats(p).forEach((f, i) => f.classList.toggle('cur', i === n)));
+    if (RM) { sw(); return; }
     K.morph(pairs.map(p => ({ from: $('.w', coats(p)[from]), to: $('.w', coats(p)[n]) })), sw, { gap: 70 });
   }
-  /* the bar */
-  const lvl = $('#lvl'), trk = $('#trk'), nm = $('#nm'), desc = $('#desc'), lbs = $$('.lbs button');
-  let v = 1, near = -1, raf = 0, lock = false;
-  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-  const fit = () => B.style.setProperty('--tw', trk.offsetWidth + 'px'); fit(); addEventListener('resize', fit);
-  function set(x) { v = clamp(x, -.06, 2.06); B.style.setProperty('--v', clamp(v, 0, 2).toFixed(4)); B.style.setProperty('--m', clamp(v, 0, 1).toFixed(4)); B.style.setProperty('--h', clamp(v - 1, 0, 1).toFixed(4));
-    const n = clamp(Math.round(v), 0, 2); if (n !== near && !lock) name(n); }
-  function name(n) { const dir = n > near ? 1 : -1, first = near < 0; near = n;
-    K.roll(nm, NAMES[n], dir); lbs.forEach((b, i) => b.classList.toggle('on', i === n)); lvl.setAttribute('aria-valuenow', n); lvl.setAttribute('aria-valuetext', NAMES[n]);
-    desc.style.opacity = 0; setTimeout(() => { desc.textContent = DESC[n]; desc.style.opacity = ''; }, RM || first ? 0 : 200); go(n, first); }
-  function glide(to) { cancelAnimationFrame(raf); const from = v, t0 = performance.now(), D = RM ? 0 : 900; lock = true; if (to !== near) name(to);
-    const step = t => { const s = (t - t0) / 1000; if (!D || s * 1000 >= D) { lock = false; set(to); return; } set(from + (to - from) * sx(s, 230, 26)); raf = requestAnimationFrame(step); };
-    raf = requestAnimationFrame(step); }
-  const at = e => { const r = trk.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width * 2, 0, 2); };
-  lvl.addEventListener('pointerdown', e => { if (e.target.closest('.lbs')) return; cancelAnimationFrame(raf); lock = false; lvl.setPointerCapture(e.pointerId); lvl.classList.add('drag'); set(at(e)); });
-  lvl.addEventListener('pointermove', e => { if (lvl.classList.contains('drag')) set(at(e)); });
-  const up = () => { if (!lvl.classList.contains('drag')) return; lvl.classList.remove('drag'); glide(clamp(Math.round(v), 0, 2)); };
-  lvl.addEventListener('pointerup', up); lvl.addEventListener('pointercancel', up);
-  lvl.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; let to = null; if (d) to = clamp(near + d, 0, 2); else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = 2; if (to === null) return; e.preventDefault(); if (to !== near) glide(to); });
-  lbs.forEach(b => b.addEventListener('click', () => { const to = +b.dataset.v; if (to !== near) glide(to); }));
-  /* another three: the cards step out one by one and the next three spring in */
-  $('#swap').addEventListener('click', e => {
-    const old = pairs.map(p => p.closest('.row')); cur = (cur + 1) % groups.length; pairs = groups[cur]; const nu = pairs.map(p => p.closest('.row'));
-    e.currentTarget.style.setProperty('--turn', ++turn);
-    if (RM) { old.forEach(x => x.classList.remove('shown')); nu.forEach(x => x.classList.add('shown')); return; }
-    old.forEach((x, i) => setTimeout(() => x.classList.add('out'), i * 60));
-    setTimeout(() => { old.forEach(x => x.classList.remove('shown', 'out')); nu.forEach(x => x.classList.add('shown'));
-      nu.forEach((x, i) => x.animate([{ opacity: 0, scale: .94, translate: '0 10px' }, { opacity: 1, offset: .4 }, {}], { ...K.spring(170, 23), delay: i * 70, fill: 'backwards' })); }, 400);
-  });
-  /* open plain, then step up to Medium once so the change is seen */
-  if (RM) set(1); else { set(0); setTimeout(() => glide(1), 900); }
+
+  /* the three words: the pill springs to the chosen one */
+  const vs = $('#vs'), pill = $('.pill', vs), bs = $$('button', vs);
+  const place = (n, anim) => { const b = bs[n], x = b.offsetLeft, w = b.offsetWidth;
+    if (anim && !RM) { const r0 = pill.getBoundingClientRect(), z = K.zoom(vs), x0 = (r0.left - vs.getBoundingClientRect().left) / z, w0 = r0.width / z;
+      pill.animate([{ transform: `translateX(${x0}px)`, width: w0 + 'px' }, { transform: `translateX(${x}px)`, width: w + 'px' }], { ...K.spring(260, 24), fill: 'none' }); }
+    pill.style.transform = `translateX(${x}px)`; pill.style.width = w + 'px'; };
+  function pick(n, focus) {
+    n = Math.max(0, Math.min(2, n)); if (n === L) { if (focus) bs[n].focus(); return; }
+    bs.forEach((b, i) => { b.setAttribute('aria-checked', i === n); b.tabIndex = i === n ? 0 : -1; }); vs.dataset.v = n;
+    place(n, true); if (focus) bs[n].focus();
+    if (n === 2 && !RM) { const b = bs[2]; K.sparks(vs, b.offsetLeft + b.offsetWidth / 2, b.offsetTop + 6, { n: 7, spread: 22, from: -Math.PI, to: 0, delay: 160 }); }
+    go(n);
+  }
+  bs.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+  vs.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; let to = null;
+    if (d) to = (L + d + 3) % 3; else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = 2; if (to === null) return; e.preventDefault(); pick(to, true); });
+  const fit = () => place(L, false); fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
 })();
 </script>
 </body>

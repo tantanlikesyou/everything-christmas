@@ -58,6 +58,7 @@
      <label class="vc-search"><input placeholder="Search gifts" aria-label="Search gifts"></label>   a search field; fires "vc" with the text on every change and "" when cleared; el.vcBusy(bool) while you look; el.vcCount(n) to show how many, 0 for none, null to hide; Escape clears; add class "dark" on dark cards
      <div class="vc-tags" aria-label="Guests"><span>Nan</span><span>Dad</span><input placeholder="Add a name"></div>   a tag input; Enter or a comma adds, Backspace twice removes the last; fires "vc" with the list of names; el.vcSet(names), el.vcAdd(name); data-max="6"; class "dark"
      <div class="vc-swipe" data-label="Remove">Wrap the gifts</div>                         a row you swipe left to remove; a short pull or Tab shows the button instead; fires "vc" with true once it has gone; el.vcRemove(), el.vcReset(); add class "dark" on dark cards
+     <ol class="vc-order" aria-label="Carol order"><li>Silent Night</li><li>Jingle Bells</li></ol>   a list you reorder: drag a row (or its grip), or focus a grip, press Space and use the arrow keys; fires "vc" with the new order as text; el.vcOrder()
      <div class="vc-balance" data-max="50" data-value="0" data-ends="Left|Right" aria-label="Balance"></div>   a slider that rests in the middle; it catches at zero and a double click sends it back there; fires "vc" with the value, negative to the left; el.vcSet(n); data-tip shows the value above the horse while it moves; add class "dark" on dark cards
      <div class="vc-react" data-set="heart:12,star:4,mug:7,bell:2,flake:0" data-value="star" aria-label="Reactions"></div>   a row of reactions with counts (heart, star, mug, bell, flake); data-value lists the ones already yours; each thanks you in its own way; fires "vc" with the list of yours; el.vcCounts() gives the counts; add class "dark" on dark cards
      <div class="vc-time" data-value="07:30" data-step="5" aria-label="Alarm"></div>          a time picker: two number wheels (drag, scroll, arrow keys, or tap above and below) beside a cuckoo clock whose hands keep up; on the hour the robin comes out; fires "vc" with "HH:MM"; el.vcSet("HH:MM"); class "dark"
@@ -657,6 +658,39 @@ svg .vm-sway,svg .vm-hop,svg .vm-shiver,svg .vm-bob{transform-box:fill-box}
 [data-vc-level=high] .vc-wu::before{background:radial-gradient(circle,#fff 1.2px,transparent 1.8px) 8px 9px/31px 23px,radial-gradient(circle,#fff 1px,transparent 1.5px) 22px 26px/37px 29px,linear-gradient(#F3C9CC,#EDB4B8)}
 .vf-high[data-vf=red] .vc-swipe:not(.dark),.vf-high[data-vf=green] .vc-swipe:not(.dark){--vc-ink:#fff}
 @media (prefers-reduced-motion:reduce){.vc-wb,.vc-wu,.vc-wx i,.vc-wx svg .vc-wl{transition:none!important}}
+/* ---------- order: gift tags strung on a gold thread; lift one and the rest make room ---------- */
+.vc-order{position:relative;display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;font:500 15px/1.25 Inter,system-ui,sans-serif;color:var(--vc-ink,#16171A)}
+.vc-order::before{content:"";position:absolute;left:21px;top:14px;bottom:14px;width:1.6px;border-radius:1px;background:linear-gradient(#C98A1E,#F6D27A 30%,#C98A1E 60%,#F6D27A);pointer-events:none}
+.vc-order>li{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 0 0 9px;box-sizing:border-box;border-radius:12px;background:var(--vc-off,#F0F1F6);box-shadow:inset 0 1px 2px rgba(20,27,77,.08);transform-origin:50% 0;transition:transform .5s var(--v-spring),box-shadow .3s,background-color .3s;user-select:none;-webkit-user-select:none;cursor:grab}
+.vc-order>li>.vc-ot{flex:1;min-width:0;padding:11px 0}
+.vc-order>li.vc-up{z-index:3;cursor:grabbing;transition:box-shadow .3s,background-color .3s;background:var(--vc-lift,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 24px -12px rgba(20,27,77,.6),0 3px 8px -3px rgba(20,27,77,.22)}
+.vc-order>li.vc-land{transition:transform .42s var(--v-soft),box-shadow .5s .1s,background-color .5s}
+.vc-order.still>li{transition:none!important}
+.vc-on{flex:none;position:relative;display:grid;place-items:center;width:25px;height:25px;margin-top:3px;border-radius:50%;font:650 12px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;background:radial-gradient(circle at 34% 28%,#F07670,#D92F27 52%,#A8161F);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 3px rgba(90,10,20,.35),0 2px 4px -2px rgba(142,22,32,.7)}
+.vc-on::before{content:"";position:absolute;left:50%;top:-4.5px;width:8px;height:5.5px;margin-left:-4px;border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,#B07A18,#F6D27A 45%,#C98A1E);box-shadow:0 .5px 0 rgba(0,0,0,.2)}
+.vc-on::after{content:"";position:absolute;left:5px;top:3.5px;width:5px;height:3px;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-30deg)}
+.vc-order>li[data-c="1"] .vc-on{background:radial-gradient(circle at 34% 28%,#4FC291,#17805A 52%,#0E5A3A);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 3px rgba(5,40,25,.35),0 2px 4px -2px rgba(14,90,58,.7)}
+.vc-order>li[data-c="2"] .vc-on{color:#3A2412;background:radial-gradient(circle at 34% 28%,#FFF0B8,#F2B33D 52%,#B57A12);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 3px rgba(110,60,0,.3),0 2px 4px -2px rgba(140,90,10,.7)}
+.vc-on>.vc-onn{position:relative;z-index:1}
+.vc-og{flex:none;align-self:stretch;width:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:0 12px 12px 0;background:none;display:grid;place-items:center;cursor:grab;touch-action:none;color:#B48A3C;-webkit-tap-highlight-color:transparent;outline:0}
+.vc-og svg{width:12px;height:18px;display:block;transition:transform .45s var(--v-spring)}
+.vc-og:hover svg,.vc-up .vc-og svg{transform:scale(1.15)}
+.vc-og:focus-visible{box-shadow:inset 0 0 0 2px var(--vc-ink,#16171A)}
+.vc-og[aria-pressed=true]{color:#D92F27}
+.vc-order.dark{--vc-off:#2A2B32;--vc-lift:#383A44;--vc-ink:#fff}
+.vc-order.dark>li{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.35)}
+.vc-order.dark .vc-og{color:#E6C27A}
+[data-vc-level=low] .vc-order::before{display:none}
+[data-vc-level=low] .vc-on,[data-vc-level=low] .vc-order>li[data-c] .vc-on{color:#55576A;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,27,77,.14)}
+[data-vc-level=low] .vc-order.dark .vc-on{color:#D9D9DE;background:#3A3B44;box-shadow:none}
+[data-vc-level=low] .vc-on::before,[data-vc-level=low] .vc-on::after{display:none}
+[data-vc-level=low] .vc-og{color:#9A9CAE}
+[data-vc-level=low] .vc-order>li.vc-up{box-shadow:0 0 0 1.5px #E0A22A,0 12px 24px -12px rgba(20,27,77,.6)}
+[data-vc-level=high] .vc-order::before{width:3px;left:20.3px;background:repeating-linear-gradient(160deg,#D92F27 0 5px,#fff 5px 9px);box-shadow:0 0 0 .6px rgba(168,22,31,.5)}
+[data-vc-level=high] .vc-on{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1.5px #F2B33D,0 2px 4px -2px rgba(142,22,32,.7)}
+[data-vc-level=high] .vc-og{color:#D92F27}
+.vf-high[data-vf=red] .vc-order:not(.dark),.vf-high[data-vf=green] .vc-order:not(.dark){--vc-off:rgba(255,255,255,.94);--vc-lift:#fff}
+@media (prefers-reduced-motion:reduce){.vc-order>li,.vc-og svg{transition:none!important}}
 /* ---------- balance: a rocking horse that leans with the value and rocks to rest ---------- */
 .vc-balance{--v:0;--a:0deg;--p:calc(50% + (50% - 20px)*var(--v));--zrk:#17805A;--zsd:#D92F27;--zmn:#F2A41E;user-select:none;-webkit-user-select:none;position:relative;display:block;height:50px;min-width:150px;touch-action:pan-y;cursor:ew-resize;border-radius:12px}
 .vc-balance[data-ends]{height:66px}
@@ -1876,6 +1910,85 @@ svg .vm-sway,svg .vm-hop,svg .vm-shiver,svg .vm-bob{transform-box:fill-box}
       el.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = () => { el.style.overflow = ''; };
       body.animate([{ transform: 'translateX(calc(-100% - 26px))' }, { transform: 'translateX(0)' }], { duration: 620, delay: 120, easing: SOFT, fill: 'backwards' });
       el.querySelector('.vc-wu').animate([{ clipPath: 'inset(0 0 0 -2px)' }, { clipPath: 'inset(0 0 0 calc(100% - 14px))' }], { duration: 620, delay: 120, easing: SOFT, fill: 'backwards' }); };
+  };
+  /* A list you reorder. Each row is a gift tag strung on a gold thread: lift one and it hangs from its top edge,
+     leaning with the speed of the drag, while the others slide aside to make room. Set down, it swings to rest,
+     its bauble throws a few sparks, and every number that changed rolls to its new place. */
+  W.order = function (el) {
+    const GRIP = '<svg viewBox="0 0 12 18" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="1.7"/><circle cx="9" cy="3" r="1.7"/><circle cx="3" cy="9" r="1.7"/><circle cx="9" cy="9" r="1.7"/><circle cx="3" cy="15" r="1.7"/><circle cx="9" cy="15" r="1.7"/></g></svg>';
+    const sr = D.createElement('span'); sr.setAttribute('aria-live', 'polite'); sr.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+    const rows = () => [...el.children].filter(n => n.tagName === 'LI');
+    const name = li => li.querySelector('.vc-ot').textContent.trim().replace(/\s+/g, ' ');
+    for (const [i, li] of rows().entries()) {
+      li.dataset.c = i % 3; const t = D.createElement('span'); t.className = 'vc-ot'; while (li.firstChild) t.appendChild(li.firstChild);
+      li.innerHTML = '<span class="vc-on" aria-hidden="true"><span class="vc-onn"></span></span>'; li.appendChild(t);
+      const g = D.createElement('button'); g.type = 'button'; g.className = 'vc-og'; g.setAttribute('aria-pressed', 'false'); g.innerHTML = GRIP; li.appendChild(g);
+    }
+    el.appendChild(sr);
+    const label = () => { const all = rows(), n = all.length; all.forEach((li, i) => { const o = li.querySelector('.vc-onn'), was = +(o.dataset.t || 0);
+      if (was !== i + 1) roll(o, i + 1, was && was > i + 1 ? -1 : 1); li.querySelector('.vc-og').setAttribute('aria-label', `Move ${name(li)}, ${i + 1} of ${n}`); }); };
+    const say = t => { sr.textContent = ''; setTimeout(() => { sr.textContent = t; }, 30); };
+    const done = (li, deg) => { const all = rows(), i = all.indexOf(li), b = li.querySelector('.vc-on');
+      label(); if (!RM()) { swing(li, deg, { swings: 4, dur: 1150 }); sparks(el, b.offsetLeft + 12.5, li.offsetTop + b.offsetTop + 12.5, { n: 6, spread: 17, min: 2.6, max: 4.6 }); }
+      say(`${name(li)}, now ${i + 1} of ${all.length}`); emit(el, all.map(name)); };
+    const place = (li, to) => { const all = rows().filter(n => n !== li); el.insertBefore(li, all[to] || sr); };
+
+    /* the keyboard moves a row one place at a time; the others glide to where they now belong */
+    const glide = fn => { const all = rows(), z = zf(el), a = all.map(n => n.getBoundingClientRect().top); fn();
+      if (RM()) return; all.forEach((n, i) => { const d = (a[i] - n.getBoundingClientRect().top) / z; if (Math.abs(d) > .5) n.animate([{ transform: `translateY(${d.toFixed(1)}px)` }, { transform: 'none' }], { duration: 520, easing: SOFT }); }); };
+    let held = null, from0 = 0, moving = false;
+    const grab = li => { held = li; from0 = rows().indexOf(li); li.classList.add('vc-up'); li.querySelector('.vc-og').setAttribute('aria-pressed', 'true'); say(`${name(li)} lifted, ${from0 + 1} of ${rows().length}. Use the arrow keys to move it and Space to set it down.`); };
+    const drop = (back) => { const li = held; if (!li) return; held = null; const g = li.querySelector('.vc-og');
+      if (back) { const i = rows().indexOf(li); if (i !== from0) { moving = true; glide(() => place(li, from0)); g.focus(); moving = false; } }
+      li.classList.remove('vc-up'); g.setAttribute('aria-pressed', 'false');
+      if (back) { label(); say(`${name(li)} put back, ${from0 + 1} of ${rows().length}`); } else done(li, 1.8); };
+    el.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.vc-og'); if (!g || !el.contains(g)) return; const li = g.parentNode;
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); held === li ? drop(false) : (held && drop(false), grab(li)); return; }
+      if (e.key === 'Escape' && held) { e.preventDefault(); drop(true); return; }
+      if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && held === li) { e.preventDefault(); const all = rows(), i = all.indexOf(li), to = i + (e.key === 'ArrowUp' ? -1 : 1);
+        if (to < 0 || to >= all.length) { if (!RM()) li.animate([{ transform: 'none' }, { transform: `translateY(${e.key === 'ArrowUp' ? -3 : 3}px)` }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); return; }
+        moving = true; glide(() => place(li, to)); g.focus(); moving = false; label(); say(`${to + 1} of ${all.length}`); } });
+    el.addEventListener('focusout', e => { if (held && !moving && !el.contains(e.relatedTarget)) drop(false); });
+
+    /* the pointer lifts a row by its grip (touch, pen or mouse) or anywhere on it with a mouse */
+    let st = 0, pid = 0, li = null, from = 0, to = 0, y0 = 0, tops = [], hs = [], gap = 6, dy = 0, ly = 0, lt = 0, v = 0, tilt = 0;
+    const shift = () => rows().forEach((n, i) => { if (n === li) return; const H = hs[from] + gap; const s = (from < i && i <= to) ? -H : (to <= i && i < from) ? H : 0; n.style.transform = s ? `translateY(${s}px)` : ''; });
+    el.addEventListener('pointerdown', e => {
+      const r = e.target.closest && e.target.closest('li'); if (!r || r.parentNode !== el || st || held) return;
+      const onGrip = !!e.target.closest('.vc-og'); if (!onGrip && (e.pointerType !== 'mouse' || e.button)) return;
+      if (!onGrip && e.target.closest('a,input,button,select,textarea')) return;
+      st = 1; pid = e.pointerId; li = r; y0 = e.clientY; ly = e.clientY; lt = e.timeStamp; v = 0; tilt = 0; dy = 0; if (onGrip) e.preventDefault(); });
+    el.addEventListener('pointermove', e => {
+      if (!st || e.pointerId !== pid) return; const z = zf(el), d = (e.clientY - y0) / z;
+      if (st === 1) { if (Math.abs(d) < 4) return; st = 2; const all = rows(); from = to = all.indexOf(li); tops = all.map(n => n.offsetTop); hs = all.map(n => n.offsetHeight); gap = all.length > 1 ? tops[1] - tops[0] - hs[0] : 6;
+        try { el.setPointerCapture(pid); } catch (_) {} li.classList.add('vc-up'); }
+      const all = rows(), lo = tops[0] - tops[from], hi = tops[all.length - 1] + hs[all.length - 1] - hs[from] - tops[from];
+      dy = d < lo ? lo - Math.pow(lo - d, .7) : d > hi ? hi + Math.pow(d - hi, .7) : d;
+      const dt = Math.max(1, e.timeStamp - lt); v = v * .7 + ((e.clientY - ly) / z / dt) * .3; ly = e.clientY; lt = e.timeStamp;
+      tilt += (Math.max(-3.2, Math.min(3.2, -v * 2.6)) - tilt) * .35;
+      li.style.transform = `translateY(${dy.toFixed(1)}px) rotate(${tilt.toFixed(2)}deg) scale(1.025)`;
+      const c = tops[from] + dy + hs[from] / 2; let t = from;
+      for (let i = 0; i < all.length; i++) { if (i === from) continue; const m = tops[i] + hs[i] / 2; if (i < from && c < m) t = Math.min(t, i); if (i > from && c > m) t = Math.max(t, i); }
+      if (t !== to) { to = t; shift(); }
+    });
+    const up = e => {
+      if (!st || e.pointerId !== pid) return; const was = st; st = 0; if (was !== 2) { li = null; return; }
+      const r = li, all = rows(), keep = e.type !== 'pointerup', end = keep ? from : to;
+      if (keep) { to = from; shift(); }
+      const y = end > from ? tops[end] + hs[end] - hs[from] - tops[from] : tops[end] - tops[from], lean = tilt;
+      r.classList.add('vc-land'); r.style.transform = `translateY(${y.toFixed(1)}px)`;
+      let fin = false; const commit = () => { if (fin) return; fin = true; r.removeEventListener('transitionend', te);
+        el.classList.add('still'); if (end !== from) place(r, end); all.forEach(n => { n.style.transform = ''; }); void el.offsetHeight;
+        el.classList.remove('still'); r.classList.remove('vc-up', 'vc-land');
+        if (end !== from) done(r, Math.max(1.6, Math.min(3.4, Math.abs(lean) + 1.4)) * (lean < 0 ? -1 : 1)); else if (!RM()) swing(r, 1.2, { swings: 3, dur: 800 }); };
+      const te = ev => { if (ev.target === r && ev.propertyName === 'transform') commit(); };
+      if (RM()) commit(); else { r.addEventListener('transitionend', te); setTimeout(commit, 480); }
+      li = null;
+    };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('click', e => { if (e.target.closest('.vc-og')) e.preventDefault(); });
+    el.setAttribute('role', 'list'); label();
+    el.vcOrder = () => rows().map(name);
   };
   W.balance = function (el) {
     const max = +(el.dataset.max ?? 50), min = el.dataset.min != null ? +el.dataset.min : -max, unit = el.dataset.unit ?? '';

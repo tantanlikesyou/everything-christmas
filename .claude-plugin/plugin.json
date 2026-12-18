@@ -1,0 +1,9 @@
+{
+  "name": "everything-christmas",
+  "version": "1.0.0",
+  "description": "Turn any widget, card, control or screenshot into an interactive Christmas version: painted storybook style, three levels of festive, a visual run test and a showcase website.",
+  "author": { "name": "tantannguyenai" },
+  "homepage": "https://github.com/tantannguyenai/everything-christmas",
+  "repository": "https://github.com/tantannguyenai/everything-christmas",
+  "keywords": ["christmas", "festive", "holiday", "widgets", "ui", "design", "three.js"]
+}

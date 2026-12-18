@@ -1,0 +1,14 @@
+{
+  "name": "everything-christmas",
+  "owner": {
+    "name": "tantannguyenai"
+  },
+  "description": "Everything Christmas: a skill that turns any widget into an interactive Christmas one.",
+  "plugins": [
+    {
+      "name": "everything-christmas",
+      "source": "./",
+      "description": "Turn any widget, card, control or screenshot into an interactive Christmas version: painted storybook style, three levels of festive, a visual run test and a showcase website."
+    }
+  ]
+}

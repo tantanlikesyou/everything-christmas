@@ -63,9 +63,10 @@ const CTRL = 'button,[role=button],[role=switch],[role=slider],[role=checkbox],[
     /* checks that need the live page */
     const audit = await p.evaluate(([sel, VIS, CTRL]) => {
       eval(VIS);
-      const lum = c => { const m = c.match(/[\d.]+/g); if (!m) return null; const [r, g, b] = m.slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return { L: .2126 * r + .7152 * g + .0722 * b, a: m[3] === undefined ? 1 : +m[3] }; };
+      const lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }, Lof = ([r, g, b]) => .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b);
+      const lum = c => { const m = c.match(/[\d.]+/g); if (!m) return null; const rgb = m.slice(0, 3).map(Number); return { L: Lof(rgb), rgb, a: m[3] === undefined ? 1 : +m[3] }; };
       /* a flat colour behind the text, or null when paper, an image or a see-through layer is in the way */
-      const bgOf = el => { for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e), l = lum(s.backgroundColor); if (s.backgroundImage !== 'none') return null; if (l && l.a > .97) return l.L; if (l && l.a > .03) return null; } return 1; };
+      const bgOf = el => { for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e), l = lum(s.backgroundColor); if (s.backgroundImage !== 'none') return null; if (l && l.a > .97) return l; if (l && l.a > .03) return null; } return { L: 1, rgb: [255, 255, 255] }; };
       const out = { cards: [], smallText: [], lowContrast: [], measure: [], smallTargets: [] };
       const cards = [...document.querySelectorAll(sel)].filter(vis);
       cards.forEach((c, i) => { const r = c.getBoundingClientRect(); out.cards.push({ i, cls: String(c.className.baseVal ?? c.className), w: Math.round(r.width), h: Math.round(r.height) }); });
@@ -75,9 +76,11 @@ const CTRL = 'button,[role=button],[role=switch],[role=slider],[role=checkbox],[
         const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), txt = el.textContent.trim().slice(0, 30);
         if (+cs.opacity === 0) continue;
         if (fs < 11) out.smallText.push({ txt, px: fs });
-        const fg = lum(cs.color), bg = bgOf(el), big = fs >= 24 || (fs >= 18.66 && +cs.fontWeight >= 700), need = big ? 3 : 4.5; if (!fg) continue;
-        if (bg === null) { el.dataset.rtm = ++k; const r = el.getBoundingClientRect(); out.measure.push({ k, txt, fg: fg.L, need, box: { x: r.x, y: r.y, width: r.width, height: r.height } }); continue; }
-        const ratio = (Math.max(fg.L, bg) + .05) / (Math.min(fg.L, bg) + .05);
+        const fg = lum(cs.color), bgc = bgOf(el), big = fs >= 24 || (fs >= 18.66 && +cs.fontWeight >= 700), need = big ? 3 : 4.5; if (!fg) continue;
+        if (bgc === null) { el.dataset.rtm = ++k; const r = el.getBoundingClientRect(); out.measure.push({ k, txt, fg: fg.L, rgb: fg.rgb, a: fg.a, need, box: { x: r.x, y: r.y, width: r.width, height: r.height } }); continue; }
+        /* a see-through ink is measured as drawn: blended with what lies behind it */
+        const bg = bgc.L, fL = fg.a < 1 ? Lof(fg.rgb.map((v, i) => v * fg.a + bgc.rgb[i] * (1 - fg.a))) : fg.L;
+        const ratio = (Math.max(fL, bg) + .05) / (Math.min(fL, bg) + .05);
         if (ratio < need) out.lowContrast.push({ txt, ratio: +ratio.toFixed(2), need });
       }
       for (const c of cards) for (const el of c.querySelectorAll('button,[role=button],[role=switch],[role=checkbox],[role=radio],input,[role=slider]')) {
@@ -93,13 +96,15 @@ const CTRL = 'button,[role=button],[role=switch],[role=slider],[role=checkbox],[
       await p.$eval(sel, e => { e.dataset.rtc = e.style.cssText; e.style.setProperty('color', 'transparent', 'important'); e.style.setProperty('-webkit-text-fill-color', 'transparent', 'important'); e.style.setProperty('text-shadow', 'none', 'important'); });
       const shot = await p.screenshot({ clip: { x: Math.max(0, m.box.x), y: Math.max(0, m.box.y), width: Math.max(1, m.box.width), height: Math.max(1, m.box.height) } });
       await p.$eval(sel, e => { e.style.cssText = e.dataset.rtc; delete e.dataset.rtc; delete e.dataset.rtm; });
-      const L = await lab.evaluate(async ([src, fg]) => {
+      const [L, B] = await lab.evaluate(async ([src, fg, rgb, a]) => {
         const im = new Image(); im.src = src; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
         const d = x.getImageData(0, 0, c.width, c.height).data, ls = [], lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
-        for (let i = 0; i < d.length; i += 4) ls.push(.2126 * lin(d[i]) + .7152 * lin(d[i + 1]) + .0722 * lin(d[i + 2]));
-        ls.sort((a, b) => a - b); return fg > .18 ? ls[Math.floor(ls.length * .8)] : ls[Math.floor(ls.length * .2)];
-      }, ['data:image/png;base64,' + shot.toString('base64'), m.fg]);
-      const ratio = (Math.max(m.fg, L) + .05) / (Math.min(m.fg, L) + .05);
+        const px = []; for (let i = 0; i < d.length; i += 4) px.push([.2126 * lin(d[i]) + .7152 * lin(d[i + 1]) + .0722 * lin(d[i + 2]), i]);
+        px.sort((p, q) => p[0] - q[0]); const [l, i] = px[Math.floor(px.length * (fg > .18 ? .8 : .2))];
+        /* a see-through ink is blended with the very pixel it is compared against */
+        const f = a < 1 ? (([r, g, b]) => .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b))(rgb.map((v, k) => v * a + d[i + k] * (1 - a))) : fg; return [l, f];
+      }, ['data:image/png;base64,' + shot.toString('base64'), m.fg, m.rgb, m.a]);
+      const ratio = (Math.max(B, L) + .05) / (Math.min(B, L) + .05);
       if (ratio < m.need) audit.lowContrast.push({ txt: m.txt, ratio: +ratio.toFixed(2), need: m.need, over: 'paper' });
     }
     const add = (k, a) => report[k].push(...a.map(x => tag ? { version: tag, ...x } : x));

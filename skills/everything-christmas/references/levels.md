@@ -133,16 +133,4 @@ A flat colour or a soft gradient is what every festive mock-up already does, so 
 
 ## Measuring contrast
 
-Run this in the page at each level and fix whatever it lists. It walks the text in every card and compares its colour with the nearest solid background.
-
-```js
-const P = c => c.match(/[\d.]+/g).map(Number), L = ([r, g, b]) => { const f = v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
-for (const card of document.querySelectorAll('.card')) {            // your card selector
-  const base = P(getComputedStyle(card).backgroundColor);          // a themed card reports its pattern's base colour here
-  for (const el of card.querySelectorAll('*')) {
-    if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
-    const cs = getComputedStyle(el), a = L(P(cs.color)), b = L(base), r = (Math.max(a, b) + .05) / (Math.min(a, b) + .05), big = parseFloat(cs.fontSize) >= 24;
-    if (r < (big ? 3 : 4.5)) console.log(el.textContent.trim().slice(0, 20), r.toFixed(1));
-  }
-}
-```
+Use the run test: `node scripts/runtest.js page.html`. It checks the text in every card (class `w`, or `--sel`) at each version of the showcase. Over a flat colour it compares with that colour; over paper, cloth or a picture it hides the text, photographs what lies behind it and compares with the lightest fifth of those pixels for light text (the darkest fifth for dark text), so a pale stripe under white text is caught. Fix whatever it lists. A see-through ink (`rgba(255,255,255,.9)`) is measured as drawn, not as pure white.

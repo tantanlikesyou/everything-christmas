@@ -385,6 +385,8 @@ if(review){
    if(!changed && !paused && !reduced.matches && document.startViewTransition &&
       grid.querySelector('article:not([hidden])').dataset.level!==modes[level]){
     transition=document.startViewTransition(paint);
+    // A new slider position can cancel a transition before its first frame.
+    transition.ready.catch(error=>{if(error.name!=='AbortError')throw error});
    }else paint();
   });
  }

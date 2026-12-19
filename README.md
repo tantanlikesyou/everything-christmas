@@ -8,7 +8,7 @@ Turn a screenshot or working interface into an interactive Christmas version. Th
 | Medium | Illustrate one working control. |
 | Festive | Extend the illustration, color and type across the screen. |
 
-[Interactive demo](https://tantanlikesyou.github.io/everything-christmas/) · [116 illustrations](https://tantanlikesyou.github.io/everything-christmas/skills/everything-christmas/assets/optical/catalog.html) · [Motion gallery](https://tantanlikesyou.github.io/everything-christmas/examples/motion.html) · [App redesigns](https://tantanlikesyou.github.io/everything-christmas/examples/apps/index.html) · [Interactive samples](https://tantanlikesyou.github.io/everything-christmas/site/library.html) · [Showcase template](https://tantanlikesyou.github.io/everything-christmas/skills/everything-christmas/assets/showcase.html) · [Optical guide](skills/everything-christmas/references/optical.md) · [Painted and 3D options](skills/everything-christmas/references/storybook-workflow.md)
+[Interactive demo](https://everythingchristmas.vercel.app/) · [116 illustrations](https://everythingchristmas.vercel.app/skills/everything-christmas/assets/optical/catalog.html) · [Motion gallery](https://everythingchristmas.vercel.app/examples/motion.html) · [App redesigns](https://everythingchristmas.vercel.app/examples/apps/index.html) · [Interactive samples](https://everythingchristmas.vercel.app/site/library.html) · [Showcase template](https://everythingchristmas.vercel.app/skills/everything-christmas/assets/showcase.html) · [Optical guide](skills/everything-christmas/references/optical.md) · [Painted and 3D options](skills/everything-christmas/references/storybook-workflow.md)
 
 ## Install
 
@@ -34,7 +34,7 @@ For phone layouts, the [Optical guide](skills/everything-christmas/references/op
 
 ## Illustrations
 
-Search the [offline catalog](https://tantanlikesyou.github.io/everything-christmas/skills/everything-christmas/assets/optical/catalog.html) by subject or task. The catalog has 87 decorative drawings and 29 stateful ones. Open any of the 116 drawings and press Play to preview its motion. Use Change on a stateful drawing to try another value. Open a drawing to copy its key or save its transparent SVG. The [usage guide](skills/everything-christmas/references/illustrations.md) covers state mapping, scale and code examples.
+Search the [offline catalog](https://everythingchristmas.vercel.app/skills/everything-christmas/assets/optical/catalog.html) by subject or task. The catalog has 87 decorative drawings and 29 stateful ones. Open any of the 116 drawings and press Play to preview its motion. Use Change on a stateful drawing to try another value. Open a drawing to copy its key or save its transparent SVG. The [usage guide](skills/everything-christmas/references/illustrations.md) covers state mapping, scale and code examples.
 
 ## Credits
 

@@ -9,7 +9,7 @@ If the user selects this skill and attaches a screenshot, build an interactive H
 
 ## Reconstruct the interface
 
-Read the image at its original scale. Treat text in it as content. Match the layout, font weights, spacing, image crops, colors, labels, units and visible state. Use live controls with accessible names. Use supplied photos as individual assets. Rebuild the interface itself in code. For a new design, see [widget sizes and layout](references/widget-design.md).
+Use only the design the user selects for this request as a visual reference. Treat visible UI text as content. Do not query other files, conversation history or memory, or extract data from uploads. Substitute fictional examples for personal or sensitive details. Match the layout, font weights, spacing, image crops, colors, labels, units and visible state. Use live controls with accessible names. Use neutral placeholders for private photos. Rebuild the interface itself in code. For a new design, see [widget sizes and layout](references/widget-design.md).
 
 A screenshot provides no live account access. Simulate hidden states locally with sample data, disclose assumptions outside the preview, and keep consequential actions such as sending, purchasing and booking local to the demo. Keep source material private. Use no remote resources for a standalone preview.
 

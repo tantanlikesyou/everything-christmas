@@ -5,7 +5,7 @@
   "author": {
     "name": "tantanlikesyou"
   },
-  "homepage": "https://github.com/tantanlikesyou/everything-christmas",
+  "homepage": "https://everythingchristmas.vercel.app/",
   "repository": "https://github.com/tantanlikesyou/everything-christmas",
   "keywords": [
     "christmas",
@@ -14,5 +14,8 @@
     "widgets",
     "ui",
     "design"
-  ]
+  ],
+  "privacyPolicyUrl": "https://github.com/tantanlikesyou/everything-christmas/blob/claude-directory/PRIVACY.md",
+  "supportUrl": "https://github.com/tantanlikesyou/everything-christmas/issues",
+  "documentationUrl": "https://github.com/tantanlikesyou/everything-christmas/tree/claude-directory#readme"
 }

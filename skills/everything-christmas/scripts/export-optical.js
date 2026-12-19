@@ -13,7 +13,7 @@ const dest = process.argv[2];
 if (!dest) throw new Error('Expected an output directory');
 fs.mkdirSync(dest, {recursive:true});
 const papers = {
-  carillon:'pine',drummer:'pink',globeScene:'pink',fireplace:'gold',cardinal:'ice',fir:'navy',
+  sleighRide:'ice',carillon:'pine',drummer:'pink',globeScene:'pink',fireplace:'gold',cardinal:'ice',fir:'navy',
   weather:'pink',nap:'navy',lights:'pink',cookie:'gold',chorus:'pine',cover:'black',post:'blue',
   railway:'navy',flight:'red',dial:'blue',matches:'pine',brew:'ice',kettle:'pink',baubles:'black',
   wreath:'ice',parcel:'pink',book:'red',activity:'plum',todo:'milk',moon:'plum',drifts:'blue',
@@ -21,7 +21,7 @@ const papers = {
 };
 for (const name of O.scenes) {
   const paper = O.palette[papers[name]];
-  const width = ['cover','railway','flight','trim','tiles'].includes(name) ? 400 : 200;
+  const width = ['cover','railway','flight','sleighRide','trim','tiles'].includes(name) ? 400 : 200;
   const drawing = name === 'pony' ? O.at(O.pony(),100,100,.95) : O[name]();
   const out = O.svg(O.rect(0,0,width,200,paper)+drawing,width)
     .replace('<svg ', '<svg width="'+width*3+'" height="600" ')

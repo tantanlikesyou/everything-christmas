@@ -1,4 +1,4 @@
-@scope (html) to ([data-app=headspace],[data-app=todoist]){.eco-levels{box-shadow:0 1px 12px #16162217}
+@scope (html) to ([data-app=headspace],[data-app=todoist]){
 .eco-grid{max-width:2100px;gap:20px}
 .eco-card{height:852px;--eco-paper:#fff;--eco-ink:#17171a;--muted:#626266;--wash:#f1f1f1;--line:#dedee0;--accent:#007080;--weight:600;font:400 16px/1.2 system-ui,sans-serif;letter-spacing:-.26px;border-radius:34px}
 .eco-card[data-level=festive]{--eco-paper:var(--eco-milk);--eco-ink:var(--eco-berry);--wash:#ffe3e4;--line:#610d2225;--accent:var(--eco-pine);--muted:#71505b;--weight:650;font:500 15px/1.2 var(--eco-type);letter-spacing:.012em}
@@ -27,7 +27,7 @@
 .rail{display:flex;align-items:center;overflow-x:auto}
 .scroll{overflow-y:auto}
 .eco-card [aria-pressed=true]{font-weight:var(--weight)}
-.eco-card[data-level=minimal] .art{display:none}
+.eco-card[data-level=original] .art{display:none}
 .art{display:block;pointer-events:none}
 @media(max-width:640px){.eco-board{padding-top:10px;gap:12px}.eco-grid{gap:16px}}
 
@@ -454,7 +454,7 @@
 .trial-nav{position:absolute;bottom:0;display:flex;left:0;right:0;background:var(--sheet,#fff);box-shadow:0 -2px 4px #00000009}
 .trial-nav button{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;font-size:11px;font-weight:650;position:relative}
 .trial-art{display:block;pointer-events:none}
-[data-level=minimal] .trial-art{display:none}
+[data-level=original] .trial-art{display:none}
 .eco-card[data-level=festive]{font-family:var(--eco-type);letter-spacing:.012em;font-weight:530}
 .eco-card[data-level=festive] .trial-bar{font-family:system-ui}
 .trial-cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:#110b184f;z-index:20}
@@ -747,7 +747,7 @@ body.eco-phones.excerpt{display:block;height:374px;min-height:0;padding:0;margin
 .excerpt [data-app=headspace] .hs-play{top:197px;gap:5px;width:auto}
 .excerpt .eco-card[data-app=headspace][data-level] .hs-play .trial-art{width:158px;height:118px;translate:0}
 .excerpt [data-app=headspace] .hs-disc{width:56px;height:56px}
-.excerpt [data-app=headspace][data-level=minimal] .hs-disc{width:90px;height:90px}
+.excerpt [data-app=headspace][data-level=original] .hs-disc{width:90px;height:90px}
 .excerpt .hs-track{top:295px}
 
 .excerpt [data-app=todoist] .td-top{height:66px;padding:18px 22px 0;text-align:left;font-size:31px}

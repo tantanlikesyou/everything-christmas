@@ -58,7 +58,7 @@ function app(id,title,body,setup){
    $('.scrim button').focus({preventScroll:true})
    motion.play($('section'),[{translate:'0 32px',opacity:0},{translate:'0 0',opacity:1}],250)
   }
-  const on={}, festive=()=>card.dataset.level==='festive',minimal=()=>card.dataset.level==='minimal'
+  const on={}, festive=()=>card.dataset.level==='festive',original=()=>card.dataset.level==='original'
   card.onclick=e=>{
    if(e.target===layer)return hide()
    const t=e.target.closest('button')
@@ -68,7 +68,7 @@ function app(id,title,body,setup){
    if(on[k])on[k](t)
   }
   card.onkeydown=e=>{if(e.key==='Escape'&&!layer.hidden)hide()}
-  return setup({card,$,get,on,show,hide,festive,minimal})
+  return setup({card,$,get,on,show,hide,festive,original})
  }
 }
 
@@ -90,18 +90,18 @@ ${btn('add','Add to Cart','<span class="art box"></span><span>Add to Cart</span>
 <div class="azshare">${btn('share','Share',icon('share',18)+'Share')}<p>Share this page with your friends.</p></div>
 </div>
 ${nav([['home','Home'],['user','Account'],['cart','Cart',icon('cart',27)+'<b>0</b>'],['menu','Menu'],['assistant','Assistant',image('assistant',25,25)]])}`,
-({$,on,show,hide,get,minimal,festive})=>{
+({$,on,show,hide,get,original,festive})=>{
  let quantity=0
  function paint(){
   $('[data-key=cart] b').textContent=quantity
   get('cart').setAttribute('aria-label','Cart, '+quantity)
   $('.primary b').textContent=quantity?'× '+quantity:''
-  if(minimal()){$('.box').replaceChildren();$('.gifts').replaceChildren();return}
+  if(original()){$('.box').replaceChildren();$('.gifts').replaceChildren();return}
   const pack=(x,y,z,angle,paper,ribbon)=>at(anim(rect(-32,-18,64,47,paper)+rect(-36,-24,72,14,paper)+rect(-6,-24,12,53,ribbon)+at(O.tie(ribbon,ribbon),0,-24,.67),'present'),x,y,z,angle)
   $('.box').innerHTML=festive()?svg(pack(49,53,1,-8,fill('fir'),red),100,90):svg(pack(48,52,1,9,fill('bar'),'#015e7a'),96,88)
   $('.gifts').innerHTML=festive()?O.prints.draw('cart'):''
  }
- function update(delta){quantity=Math.max(0,Math.min(99,quantity+delta));paint();if(festive())appPlayer($('.gifts'),'cart').play();motion.pop($('.primary b'));motion.pop(get('cart'));if(!minimal())$('.screen').querySelectorAll('.eco-present').forEach((p,i)=>motion.play(p,[{translate:'0 -14px',rotate:'-14deg'},{translate:'0 4px',rotate:'8deg'},{translate:'0',rotate:'0deg'}],480,'0 0',i*55))}
+ function update(delta){quantity=Math.max(0,Math.min(99,quantity+delta));paint();if(festive())appPlayer($('.gifts'),'cart').play();motion.pop($('.primary b'));motion.pop(get('cart'));if(!original())$('.screen').querySelectorAll('.eco-present').forEach((p,i)=>motion.play(p,[{translate:'0 -14px',rotate:'-14deg'},{translate:'0 4px',rotate:'8deg'},{translate:'0',rotate:'0deg'}],480,'0 0',i*55))}
  on.add=()=>update(1)
  on.cart=()=>show('Cart',quantity?shirt+'\n$'+(12.99*quantity).toFixed(2)+'\n'+btn('minus','Remove one','−')+' '+quantity+' '+btn('plus','Add one','+'):'Your cart is empty.')
  on.minus=()=>{update(-1);on.cart()};on.plus=()=>{update(1);on.cart()}
@@ -135,7 +135,7 @@ ${line('M0 232H393M0 294H393M0 355H393','currentColor',.6,'stroke-dasharray="2 2
 </div>
 <div class="accounts"><div class="total"><b>Cash</b><b>$6,575.40</b></div>${account(0)}${account(1)}<div class="total"><b>Investments</b><b>$508.83</b></div>${account(2)}</div>
 ${nav([['home','Home'],['compass','Explore'],['transfer','Transfers'],['gift','Rewards'],['user','Profile']])}`,
-({$,on,show,minimal,festive})=>{
+({$,on,show,original,festive})=>{
  const slider=$('.primary')
  function draw(){
   const age=+slider.value,x=(age-26)/66*393,f=festive()
@@ -144,7 +144,7 @@ ${nav([['home','Home'],['compass','Explore'],['transfer','Transfers'],['gift','R
   $('[data-key=info] span').textContent=label;slider.setAttribute('aria-valuetext',label)
   const ink=f?gold:'#504db1',cx=Math.min(393-(f?65:34),Math.max(f?133:78,x))
   const inset=document.body.classList.contains('excerpt')
-  const start=inset?24:6,goal=inset&&minimal()?Math.max(24,Math.min(369,x)):x
+  const start=inset?24:6,goal=inset&&original()?Math.max(24,Math.min(369,x)):x
   const marker=dot(x,y,4,ink)+line('M'+x+' '+y+'L'+goal+' '+(y-28),ink,2)
   const plain=(u,v,goal)=>at(dot(0,0,16,goal?'#5ac5ab':ink)+dot(0,0,14,'white')+at(line(icons[goal?'spark':'wallet'],navy,2),-7,-7,.62),u,v)
   const toy=O.create({blue:f?red:'#42318b',ice:f?milk:'#a6ccfa',red:f?pink:'#504db1',gold:f?gold:'#de87c6'})
@@ -152,7 +152,7 @@ ${nav([['home','Home'],['compass','Explore'],['transfer','Transfers'],['gift','R
   const hills=anim(O.stars(milk,[[140,208,9],[83,272,5],[226,185,6],[272,238,10],[190,251,4]]),'twinkles')+O.trees(16,350,37,ice)+O.trees(79,350,24,ice)+times(13,j=>{const [a,b]=samples[4+j*2];return dot(a,b+9,3,[pink,mint,gold][j%3])})
   if(f&&!$('.trail').firstChild)$('.trail').innerHTML=O.library.draw('fir',1); if(!f)$('.trail').replaceChildren()
   const wallet=inset&&x<65?'':plain(start,327,false)+line('M'+start+' 343V355',ink,2)
-  $('.cursor').innerHTML=svg((f?hills:wallet)+marker+(minimal()?plain(goal,y-28,true):line('M'+x+' '+(y-28)+'L'+cx+' '+(y-22),ink,1.5,'stroke-dasharray="3 4"')+horse),393,394)
+  $('.cursor').innerHTML=svg((f?hills:wallet)+marker+(original()?plain(goal,y-28,true):line('M'+x+' '+(y-28)+'L'+cx+' '+(y-22),ink,1.5,'stroke-dasharray="3 4"')+horse),393,394)
  }
  slider.oninput=draw;slider.onchange=()=>{const horse=$('.eco-horse');if(!horse)return;
  motion.rotate(horse,[-12,9,-6,4,-2,0],1180,'0 60px');
@@ -228,7 +228,7 @@ function shell(card,name,html){
    const slot=q('.trial-art');
    controller?.destroy();
    const mode=card.dataset.level;
-   if(mode==='minimal'){slot.replaceChildren();return}
+   if(mode==='original'){slot.replaceChildren();return}
    const subject=mode==='medium'?key:(key==='turntable'?'bear':'hare');
    slot.innerHTML=O.catalog.items.find(x=>x.key===subject).source==='extra'?O.extra.draw(subject,fraction,active):O.library.draw(subject,fraction);
    controller=appPlayer(slot,subject);
@@ -341,13 +341,10 @@ const review=document.querySelector('select');
 const args=new URLSearchParams(location.search);
 // The unstyled app is the original screen in the product comparison.
 const excerpt=args.has('embed') && args.has('excerpt');
-const initial=excerpt || location.hash==='#original' ? 'minimal' : location.hash.slice(1)||'festive';
+const initial=excerpt ? 'original' : location.hash.slice(1);
 if(excerpt)document.body.classList.add('excerpt');
 const demo=opt.showcase(order.map(k=>opt.appMounts[k]),initial);
-if(args.has('embed')){
- document.body.classList.add('embedded');
- document.querySelector('#vs button').textContent='Original';
-}
+if(args.has('embed'))document.body.classList.add('embedded');
 if(review){
  const grid=document.querySelector('main');
  function pick(key){
@@ -360,7 +357,7 @@ if(review){
  review.onchange=()=>pick(review.value);
  if(excerpt || (args.has('embed') && args.has('comparison'))){
   document.querySelector('.chooser').style.display='none';
-  const modes=['minimal','medium','festive'];
+  const modes=['original','medium','festive'];
   const origin=location.protocol==='file:'?'*':location.origin;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let paused=false,transition,revision=0;

@@ -832,16 +832,11 @@ function heroApps(){
 }
 if(demo){$('#levels').remove();heroApps();}
 
-const apps=[
-  ['Wealthfront','Keep the age slider and net worth chart interactive.','Drag the age slider on the chart.'],
-  ['Headspace','Keep the meditation timer and duration options.','Change the meditation duration.'],
-  ['Todoist','Keep the task list and checkboxes working.','Check off a task.'],
-  ['Amazon','Keep the cart quantities editable.','Add the shirt to the cart.']
-];
-let current=0,reset,phoneLevel=2;
+const apps=['Wealthfront','Headspace','Todoist','Amazon'];
+let current=0,phoneLevel=0;
 function updatePhone(){
   frame.contentWindow?.postMessage({
-    type:'ec-excerpt',app:apps[current][0].toLowerCase(),level:phoneLevel
+    type:'ec-excerpt',app:apps[current].toLowerCase(),level:phoneLevel
   },location.protocol==='file:'?'*':location.origin);
 }
 if(demo){
@@ -853,19 +848,16 @@ if(demo){
 }
 frame.src=frame.dataset.src+(demo?'&comparison':'');
 function describe(){
-  const [name,prompt,hint]=apps[current];
+  const name=apps[current];
   $('.picker strong').textContent=name;
   frame.title='Interactive '+name+' example';
-  $('#hint').textContent=hint;
-  $('#prompt span').textContent='Use Everything Christmas to recreate this '+name+' screenshot as a festive HTML preview. '+prompt;
-  $('#prompt b').textContent='Copy prompt';
 }
 describe();
 $('.picker').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
   current=(current+(i?1:-1)+apps.length)%apps.length;
   describe();
   if(demo){updatePhone();return}
-  const key=apps[current][0].toLowerCase();
+  const key=apps[current].toLowerCase();
   const menu=frame.contentDocument?.querySelector('select');
   if(menu){menu.value=key;menu.dispatchEvent(new Event('change'))}
   else frame.src='../examples/apps/index.html?app='+key+'&embed&animate';
@@ -874,46 +866,18 @@ new ResizeObserver(([entry])=>{
   const {width,height}=entry.contentRect;
   frame.style.setProperty('--zoom',Math.min(width/440,height/(demo?890:996)));
 }).observe(frame.parentNode);
-$('#prompt').onclick=async()=>{
-  const content=$('#prompt span');
-  let copied=false;
-  try{await navigator.clipboard.writeText(content.textContent);copied=true}
-  catch{
-    const sel=window.getSelection();
-    sel.selectAllChildren(content);
-    copied=document.execCommand('copy');
-    if(copied)sel.removeAllRanges();
-  }
-  $('#prompt b').textContent=copied?'Copied':'Select and copy text';
-  clearTimeout(reset);
-  reset=setTimeout(()=>$('#prompt b').textContent='Copy prompt',1900);
-};
 const docs=['https://support.claude.com/en/articles/12512180-use-skills-in-claude','https://help.openai.com/en/articles/20001066-skills-in-chatgpt','https://developers.openai.com/codex/skills/'];
 const promptDialog=$('#agent-prompt'),promptText=promptDialog.querySelector('textarea');
-const copyButtons=[...document.querySelectorAll('.copy-skill')];
-const agentNames=['Claude','ChatGPT','Other agents'];
+const copySetup=$('#dialog-copy');
 let copiedTimer;
-function setupPrompt(i){
+function setupPrompt(){
   const archive=$('#install a[download]').href;
-  const destination=[
-    'Use a Claude artifact for the interactive HTML preview if available.',
-    'Return an interactive HTML preview in ChatGPT if available, plus a standalone HTML file.',
-    'Create a standalone HTML preview in the current project and tell me where to open it.'
-  ][i];
-  const source=/^https?:/.test(archive)?
-    'Fetch the skill ZIP from '+archive+' and extract it in a temporary workspace.':
-    'Look for everything-christmas.zip next to the site folder in this project and extract it in a temporary workspace.';
-  return [
-    'Use Everything Christmas to turn my screenshot into a working Christmas version. After setup, if I have not attached a screenshot or specified an interface, ask me for one.',
-    'Handle setup for me. If the skill is already available, use it. Otherwise, '+source+' Read everything-christmas/SKILL.md and its Optical guide. Use the bundled assets. If you can install a skill in this project, do so without replacing an existing installation. Otherwise use it for this task only.',
-    'Keep the layout, content and working controls. Show Original, Medium and Festive in one preview. Preserve state when switching. Use the original screen first, illustrate one control for Medium, then extend the Christmas palette, Allo type and animated illustrations across the screen for Festive. Make the artwork respond to the controls and respect reduced motion.',
-    'If the archive is inaccessible, tell me and build a standalone approximation with original vector artwork using these directions. Keep my screenshot and data private. Test the main interaction and tell me what you verified and whether the skill was installed.',
-    destination
-  ].join('\n\n');
+  const source=/^https?:/.test(archive)?archive:'everything-christmas.zip next to the site folder in this project';
+  return 'Install the Everything Christmas skill from '+source+'. Keep any existing installation. If you can’t install it, show me how.';
 }
 function resetCopy(){
   clearTimeout(copiedTimer);
-  copyButtons.forEach(button=>button.querySelector('span').textContent='Copy prompt');
+  copySetup.querySelector('span').textContent='Copy prompt';
 }
 function showPrompt(){
   if(!promptDialog.open)promptDialog.showModal();
@@ -921,32 +885,31 @@ function showPrompt(){
   promptText.select();
 }
 $('#see-prompt').onclick=showPrompt;
-for(const button of copyButtons)button.onclick=async()=>{
-  const text=promptText.value;
-  let success=false;
-  try{await navigator.clipboard.writeText(text);success=true}
+copySetup.onclick=async()=>{
+  try{await navigator.clipboard.writeText(promptText.value)}
   catch{
-    if(text!==promptText.value)return;
-    const wasOpen=promptDialog.open;
-    showPrompt();
-    try{success=document.execCommand('copy')}catch{}
-    if(success&&!wasOpen)promptDialog.close();
+    promptText.focus();
+    promptText.select();
+    let copied=false;
+    try{copied=document.execCommand('copy')}catch{}
+    if(!copied){
+      copySetup.querySelector('span').textContent='Select and copy';
+      return;
+    }
   }
-  if(text!==promptText.value)return;
   resetCopy();
-  button.querySelector('span').textContent=success?'Copied!':'Select and copy';
-  if(!success)$('#dialog-copy span').textContent='Select and copy';
+  copySetup.querySelector('span').textContent='Copied!';
   copiedTimer=setTimeout(resetCopy,2100);
 };
 function selectAgent(i){
   resetCopy();
-  promptText.value=setupPrompt(i);
-  $('#agent-title').textContent=i===2?'Agent prompt':agentNames[i]+' prompt';
+  $('#agent-title').textContent=i===2?'Agent setup':$('#agents').children[i].textContent+' setup';
   [...presents.children].forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
   [...$('.guide').children].forEach((p,j)=>p.hidden=j!==i);
   $('.help').href=docs[i];
   $('.help').textContent=['Claude','ChatGPT','Codex'][i]+' setup guide ↗';
 }
+promptText.value=setupPrompt();
 choices('#agents',selectAgent);
 selectAgent(0);
 

@@ -1,6 +1,6 @@
 # Widget design rules
 
-Use these when you design the minimal version yourself. When the user gives you a design, their measurements win.
+Use these when you design the original version yourself. When the user gives you a design, their measurements win.
 
 ## Sizes (points, as CSS px at 1x)
 

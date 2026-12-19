@@ -2,40 +2,24 @@
 
 Paths in this guide are relative to the skill root. Use only for the painted style.
 
-You take a piece of UI and return it in three versions: **Minimal** (the widget itself, with nothing Christmas about it), **Medium** (one part repainted in a storybook style) and **Festive** (Medium, wrapped in bold Christmas paper or cloth). The festive one is the same widget, with the same layout, type, colours and data. **One part of it is repainted** in a storybook style, it **moves a little while it waits**, and it **answers a touch in its own way**.
-
-The owner of this skill has said plainly what they want, and the rules below come from their feedback:
-
-- "The really big goal is to elevate the existing widgets, not turning the background into a different one."
-- "Add subtle motion for Christmas elements."
-- "Pay more attention and spend time crafting the details for core CTA like buttons, switch."
-- "Each touch and each interaction should feel unique, special and festive", in a way that is "elegant, creative and celebrating".
-- On the showcase page: "just the widgets and three words": Minimal, Medium, Festive. "Absolutely no text" besides them.
+Use the same preview rules as SKILL.md. Keep the page to the widgets and one selector labeled **Original**, **Medium**, **Festive**. Open on Original.
 
 ## From an image to a showcase
 
-The usual request is an image: a screenshot, a Dribbble shot, a photo of a sketch. Take it through these six stages, and show the person a picture at the end of each one that changes something they can see.
+1. Measure the source at its original scale. Identify each widget's data, controls and the part that carries its meaning. Record any inferred states separately.
+2. Rebuild Original faithfully. Run `node scripts/runtest.js page.html --ref the-image.png --ref-scale 2 --out runtest` using the actual pixel ratio. Compare the sheet to the source and correct drift. Report any problems in the supplied UI separately.
+3. Copy `assets/storybook.html` with the kit files next to it. Replace the sample styles and entries in `WIDGETS`. Supply each widget's `original` and `festive` markup, its Festive paper (`wrap`) and a `build()` function. Store changing values in shared `state` and call `changed()` after edits. Scope sizes and type to the widget's own class so sample defaults never win.
+4. Test the whole showcase with `node scripts/runtest.js page.html --phone`. Include `--gl` for painted 3D. Check geometry, touch feedback and contrast at each level, then switch modes with edited data.
 
-1. **Analyse the image.** Say what you see before you build: which widgets (one image often holds several), each one's size, margins, type sizes and weights, colours (sample them), the data it shows, what it does when touched, and the one part that carries the meaning (step 2 of the method). If something cannot be read from the image (a hidden state, a number cut off), choose and say so.
-2. **Rebuild it, then run the visual test.** Build the minimal version exactly (step 1 of the method), then run `node scripts/runtest.js page.html --ref the-image.png --out runtest`. Give each card the class `w` (the kit's card class) or pass `--sel` with your own; when nothing matches, the test says so. It presses each card's control (its first button, switch or focusable part; the card itself when it is the control), screenshots it at rest, held down, just after release and settled, checks text size, contrast and touch targets, and writes `runtest/sheet.png` with the original beside your rebuild at the same scale (`--ref-scale` is the image's pixel ratio, 2 for a retina screenshot). Look at the sheet and fix any drift from the original. Flaws the original itself has (a 28 px button, grey text that fails contrast) belong to stage 3: note them here and fix them there.
-3. **Make it better, carefully.** Critique the plain version against `references/widget-design.md`: hierarchy, spacing on a 4 px grid, contrast, 44 px targets, the missing states (pressed, focus, disabled, empty), a number that should be tabular, a label that wraps. Improve what is weak and keep what makes it theirs: its layout, its palette and its character stay. List each change in a sentence, then run the visual test again. If the person asked for a faithful copy, skip this stage.
-4. **Make it festive.** The method below, at the level they asked for, or all three.
-5. **Test it again.** Run `scripts/runtest.js` on the showcase page (add `--gl` if it uses the 3D option, `--phone` for a phone width). On the showcase it steps through Minimal, Medium and Festive and checks the widgets in each, contrast over the papers included. Every widget must answer a touch in its own way; the sheet shows whether it does.
-6. **Put it in the showcase.** Copy `assets/storybook.html` with the kit files next to it, delete its three sample widgets and their styles, and fill `WIDGETS` with yours: each widget's minimal and festive markup, its Festive paper (`wrap`) and a `build()` that wires it. The page is only the widgets on a plain grey ground and, above them, three words: Minimal, Medium, Festive. Choosing one morphs every widget into that version on a spring. Add no other text to the page: no title, no captions, no labels. Keep each widget's changing values in the shared `state` that `build()` receives and call `changed()` after a change, so the three versions always show the same numbers. The page's `.w`, `.hd`, `.big` and `.sub` are sample defaults: style a measured design from its own card class (`.w.steps .big`) so they never win. Keep review files local unless sharing is requested.
-
-For a single control or a quick idea, stages 2 to 4 are enough. Keep the effort in proportion.
-
-## How festive: three versions
-
-The owner wants the amount of Christmas to be a setting with three positions: **Minimal**, **Medium** and **Festive**. From an image, or whenever a showcase is asked for, build all three without asking. For a single widget or control with no level named, build Medium beside its Minimal and offer Festive (`references/levels.md` shows how to switch between them).
+## Three versions
 
 | Version | What changes | What stays |
 |---|---|---|
-| **Minimal** | Nothing. The widget as it is (improved in stage 3 if that stage ran), with no Christmas colour, snow, glint or sparks. It is the baseline the other two are judged against. | Everything. |
-| **Medium** (default) | One part is repainted in the storybook style, it moves a little, and it has its own touch reply and finale. This is the method below. | The card, its colours, type, data and footprint. |
-| **Festive** | Medium, and then the card's own colours change to bold Christmas ones: deep red wrapping paper with tonal stripes, pine-green tartan, or snow-print paper with a candy-cane edge. Never a flat colour or a plain gradient: the card should read as a material. Snow sits on the card's top edge, holly hangs on its corner, snow falls inside. Go far; this level is meant to be loud. | Layout, sizes, data and legibility. Text must still pass contrast on the new colour. |
+| **Original** | Nothing. Preserve the source without extra effects. | Everything. |
+| **Medium** | Repaint one meaningful element. Give it a quiet idle motion and a response to touch. | Card, colours, type, data and footprint. |
+| **Festive** | Add a patterned paper or cloth surface to Medium with coordinated colours and seasonal trim. | Layout, sizes, data and legibility. |
 
-`Craft.level(card, 'high', { wrap: 'velvet' })` dresses the Festive card in one of the papers in `assets/wrap.js` (the older `{ theme: 'red' | 'green' | 'snow' }` still works); `Craft.level(card, 'medium')` clears any level. Minimal gets no call at all. The limits in step 3 ("one change", "keep the card") are the rules for **Medium**; Festive relaxes "keep the card" on purpose but keeps every other limit. The kit also has a quieter **Low** (`Craft.level(card, 'low')`: the plain widget with its main mark in Christmas colour, a breath of snow and sparks on touch) for someone who asks for something subtle; it is not one of the three.
+Apply `Craft.level(card, 'high', { wrap: 'velvet' })` only to the Festive copy. Medium uses the painted part alone. Original gets no Craft effects. Step 3 below describes Medium. Festive also changes the card surface.
 
 **Check contrast at every level.** Festive colour is where legibility is lost. Body and secondary text must reach 4.5:1 against the card, and large numerals 3:1. The usual failures are the grey secondary text designers pick by eye (`#8A8A8E` on white is 3.4:1; use about `#66666D` on light cards and `#A9A9AF` on dark), white text on a bright red (keep the red at `#B41A26` or deeper), and a red or green mark left on a card that has turned the same colour (turn it white or gold, or put a dark disc behind it). Measure it in the browser instead of judging by eye; `references/levels.md` has a snippet. A field is two surfaces, not one: resting it sits on the card, focused it turns white. Check the placeholder and the typed text against both, at every level; on a red or green Festive card the light ink that reads at rest disappears the moment the field is focused unless you switch it back to dark there.
 
@@ -43,11 +27,11 @@ The owner wants the amount of Christmas to be a setting with three positions: **
 
 Work through these in order. Most of the quality comes from steps 1 to 3, before you write any code.
 
-### 1. Build the minimal version first, exactly
+### 1. Build Original first
 
 If the user gave you a design (a screenshot, code, a description), reproduce it faithfully: same size, margins, type sizes, weights, colours, button sizes. Measure, don't estimate. If they only named a kind of widget, design a good plain one (read `references/widget-design.md` for sizes and type).
 
-The festive version starts as a **copy of the minimal markup and CSS**. This is what stops you redrawing their layout by accident. Everything you do next is a change to that copy.
+The festive version starts as a **copy of the original markup and CSS**. This is what stops you redrawing their layout by accident. Everything you do next is a change to that copy.
 
 ### 2. Find the one part that carries the meaning
 
@@ -76,7 +60,7 @@ These are examples of the thinking, not a menu. **Paint something that belongs t
 Each of these was a real failure in testing.
 
 - **One change.** Repaint the one part. Do not also add falling snow, a sprig in the corner, twinkling stars and a garland. If the card feels bare, the repainted part is not good enough yet; improve it instead of adding a second thing.
-- **Same footprint, same weight.** The painted part takes the space and the visual weight of what it replaces. A 2 px chart line becomes a 2 px line, not a 6 px snow ridge. A 20 px checkbox becomes a 20 px ornament. A 44 px button stays 44 px. Check by flipping between minimal and festive: only the one part should seem to change.
+- **Same footprint, same weight.** The painted part takes the space and the visual weight of what it replaces. A 2 px chart line becomes a 2 px line, not a 6 px snow ridge. A 20 px checkbox becomes a 20 px ornament. A 44 px button stays 44 px. Check by flipping between Original and Medium: only the one part should seem to change.
 - **Keep the card.** The card's background, corner radius, type and colours stay. Never swap the background for a scene.
 - **Data stays exact.** A chart that people read numbers from must keep its line, scale and colours. Then the festive touch moves to the points on it (see the Stock example in `references/examples.md`).
 - **Text-only cards get nothing pasted on.** Work on the type itself: snow settled on the tops of numerals or capitals (they share a height, lowercase does not), or one key word lit like a window. See the Alarm example.
@@ -97,7 +81,7 @@ Buttons, switches, sliders, steppers, checkboxes, tabs and fields are where peop
 
 ### 7. Check it in a browser
 
-Open the page, press everything, and look at a zoomed screenshot mid-press. Compare minimal and festive side by side for size drift. Test at a phone width and with reduced motion. Fix what you see before you show it.
+Open the page, press everything, and look at a zoomed screenshot mid-press. Compare Original and Festive side by side for size drift. Test at a phone width and with reduced motion. Fix what you see before you show it.
 
 Check more than one engine when you can; Chromium alone hides real faults. Four that this kit was caught by, so you do not repeat them (and a fifth that every engine agrees on):
 
@@ -134,13 +118,11 @@ Give every `clipPath` and `mask` an id that is unique to its card (a counter in 
 - `references/painter.md`: painting in the storybook style (palette, brush filter, the scene painter, loose pieces, and how to paint a new piece of your own). Read it when you need to paint.
 - `references/motion.md`: idle motion classes and one-shot flourishes. Read it for every widget.
 - `references/controls.md`: the crafted controls and the standard for new ones. Read it when the UI has anything pressable.
-- `references/widget-design.md`: sizes, margins and type for widgets, from Apple's and Android's guidance. Read it when you design the minimal version yourself.
+- `references/widget-design.md`: sizes, margins and type for widgets, from Apple's and Android's guidance. Read it when you design the original version yourself.
 - `references/levels.md`: the three festivity levels, how to build each, how to switch between them, and how a widget morphs from one level to the next (no wipes, no parts flying in). Read it whenever a level is mentioned.
 - `references/examples.md`: eighty-seven worked widgets, each as one line of idea, idle motion, touch reply and finale. Skim it for the level of invention expected, then do something of your own.
-- `assets/example.html`: one complete small page (a minimal and festive pair, plus controls) to start from.
+- `assets/example.html`: one reading widget with a shared counter. Keep `optical/levels.js` and `optical/theme.css` alongside the painted kit for this example.
 
 ## What to hand back
 
-When they started from an image: the contact sheets from the visual test (original beside rebuild, then improved, then the showcase), a short list in your reply of what you improved and why, and the showcase page with every widget as Minimal, Medium and Festive. Otherwise: the showcase page with their widgets, or for a single control the Minimal and Medium pair side by side. Explanations go in your reply, never on the page. Use sample data that suits the season. If the user asked for a single component, return just that pair.
-
-Keep your own effort in proportion: one widget is one repainted part, one or two motions and one reply. Do not build a village for a checkbox.
+Deliver the working showcase and keep comparisons and explanations in the reply. For a single requested component, return that component directly.

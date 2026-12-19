@@ -15,7 +15,7 @@
   <nav class="wrap" aria-label="Main">
     <a href="#top" aria-label="Everything Christmas, back to top" class="mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 1 10 19h6L5 31h8L1 44h46L35 31h8L32 19h6Z"/><path fill="#fff9ef" d="M24 13q0 13 12 13-12 0-12 13 0-13-12-13 12 0 12-13"/></svg></a>
     <a href="#features">Features</a><a href="#how">How it works</a>
-    <a class="cta" href="#install">Try the skill <span>↓</span></a>
+    <a class="cta" href="#install">Get the skill <span>↓</span></a>
     <button id="motion" aria-label="Pause motion"></button>
   </nav>
   <div class="intro wrap">
@@ -67,13 +67,7 @@
   <section id="how" class="wrap split">
     <div class="copy">
       <h2>How it <strong>works</strong></h2>
-      <ol>
-        <li>Attach an app screenshot in a chat with the skill enabled.</li>
-        <li>Tell your agent what to keep and how festive to make it.
-          <button id="prompt"><span></span><b>Copy prompt</b></button>
-        </li>
-        <li>Open the HTML preview and try the controls. <span id="hint"></span></li>
-      </ol>
+      <p>Tag <a href="#install">Everything Christmas</a> and attach a screenshot.</p>
     </div>
     <div id="example">
       <div class="picker"><button aria-label="Previous app">←</button><strong aria-live="polite">Wealthfront</strong><button aria-label="Next app">→</button></div>
@@ -83,25 +77,24 @@
   <section id="install">
     <div class="wrap">
       <div id="presents" hidden></div>
-      <h2>Tell your agent to turn <br><strong>everything <em>Christmas</em></strong></h2>
+      <h2>Get the <strong>skill</strong></h2>
       <div id="agents" class="choices" role="group" aria-label="Agent">
         <button aria-pressed="true"><i></i>Claude</button><button><i></i>ChatGPT</button><button>Other agents</button>
       </div>
       <div id="agent-guide" class="guide" aria-live="polite">
-        <p>Paste into Claude with your screenshot.</p>
-        <p hidden>Paste into ChatGPT with your screenshot.</p>
-        <p hidden>Paste into your agent with your screenshot.</p>
+        <p>Upload the ZIP to Claude under Customize → Skills.</p>
+        <p hidden>Upload the ZIP to ChatGPT under Skills → Add.</p>
+        <p hidden>Unzip the folder into your agent’s skills directory.</p>
       </div>
-      <button class="cta copy-skill" id="copy-skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy prompt</span></button>
+      <a class="cta" href="../everything-christmas.zip" download>Download ZIP <span>↓</span></a>
       <div class="prompt-links">
-        <button id="see-prompt" aria-haspopup="dialog">View prompt</button>
-        <a href="../everything-christmas.zip" download>Download ZIP ↓</a>
+        <a class="help" href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Claude setup guide ↗</a>
+        <button id="see-prompt" aria-haspopup="dialog">Setup prompt</button>
       </div>
       <dialog id="agent-prompt" aria-labelledby="agent-title">
-        <form method="dialog"><h3 id="agent-title">Claude prompt</h3><button aria-label="Close prompt">×</button></form>
-        <textarea aria-label="Prompt" readonly></textarea>
-        <button class="cta copy-skill" id="dialog-copy"><span aria-live="polite">Copy prompt</span></button>
-        <a class="help" href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Claude setup guide ↗</a>
+        <form method="dialog"><h3 id="agent-title">Claude setup</h3><button aria-label="Close prompt">×</button></form>
+        <textarea aria-label="Setup prompt" readonly></textarea>
+        <button class="cta" id="dialog-copy"><span aria-live="polite">Copy prompt</span></button>
       </dialog>
     </div>
     <div class="trimmings" aria-hidden="true"></div>

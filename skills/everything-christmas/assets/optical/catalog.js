@@ -1,7 +1,14 @@
 // Optional lookup table. Classic scripts work from file:// and in an offline browser.
 (function(O){
 'use strict';
-const rows=`#Audio
+const rows=`#Christmas Eve
+santa|Santa Claus|waving greeting hello welcome profile
+reindeerTeam|Reindeer squad|deer team group friends family invite
+santaSleigh|Santa’s sleigh|deer reindeer squad team flight travel delivery gifts shipping
+chimney|Santa in the chimney|boots rooftop delivery home surprise
+santaMail|Letter to Santa|mail inbox email reading wishlist messages
+santaSack|Santa’s sack|gifts toys presents shopping bag rewards
+#Audio
 microphone|Studio mic|voice recording dictation podcast
 radio|Radio|broadcast live station tuner
 headset|Headphones|listening audio output sound
@@ -132,7 +139,7 @@ for(const row of rows.split('\n')){
  const source=['library','extra','prints'].find(id=>(O[id]?.names||O[id]?.keys||[]).includes(key));
  if(!source||byKey.has(key))throw Error('Check Optical scripts or duplicate key '+key);
  const item=Object.freeze({key,label,category,uses,source,interactive:source!=='prints',
-   width:small.has(key)?64:120,sample:samples[key]??1,dark:dark.has(key)});
+   width:small.has(key)?64:key==='santaSleigh'?180:120,sample:samples[key]??1,dark:dark.has(key)});
  items.push(item);byKey.set(key,item);
 }
 function search(query=''){

@@ -95,6 +95,61 @@ function mount(slot,key){
 }
 
 // One score is one short, silent performance. Time is normalized to [0,1].
+add('santa',2310,(fx,t)=>{
+ const {select,move,spark}=fx;
+ const hello=pulse(t,.08,.32,.85),rock=wave(t,3);
+ move(select('salute'),0,0,13*rock+2*hello,0,-3*hello);
+ move(select('santa-head'),0,22,7*hello,0,-1*hello);
+ move(select('pompom'),0,0,0,0,3*wave(t,2));
+ move(select('whiskers'),0,0,0,0,-1.8*beat(t,.39,.3));
+ blink(fx,select('santa-eye')[1],0,0,t,.37);
+ spark(177,41,9,t,.25);spark(25,94,11,t,.54,gold)
+});
+add('reindeerTeam',2530,(fx,t)=>{
+ const {select,move}=fx,heads=select('buck-head'),bells=select('sleigh-bell'),eyes=select('buck-eyes');
+ select('buck').forEach((buck,j)=>{
+  const start=[.04,.39,.21][j],hop=beat(t,start+.08,.35),nod=beat(t,.67+j*.045,.21);
+  move(buck,0,44,0,0,3*beat(t,start,.13)-8*hop);
+  move(heads[j],0,14,[9,-9,6][j]*hop,0,3*nod);
+  move(bells[j],0,0,42*spring(t,start+.15,.26,4)+14*nod);
+  if(j)blink(fx,eyes[j],0,-5,t,start+.37)
+ });
+ fx.spark(107,99,8,t,.6,gold)
+});
+add('santaSleigh',2930,(fx,t)=>{
+ const {select,move,shift,spark}=fx,legs=select('stride');
+ const rise=pulse(t,.15,.49,.89);
+ shift(select('convoy'),0,6*beat(t,.03,.26)-14*rise);
+ select('runner').forEach((runner,j)=>{
+  const stride=sin(t*6*pi+j*.84)*sin(pi*t);
+  move(runner,23,-7,3*stride,0,-3*stride);
+  for(let k=0;k<4;k++)move(legs[4*j+k],0,0,[24,-24,-19,21][k]*stride)
+ });
+ move(select('santa-sled'),51,-29,-6*wave(t,1));
+ spark(130,92,9,t,.13);spark(87,112,7,t,.34,gold);spark(42,133,8,t,.48)
+});
+add('chimney',2130,({move,select,spark},t)=>{
+ const sink=pulse(t,.36,.65,.9);
+ move(select('tumble'),100,81,0,0,15*sink-4*beat(t,.1,.25));
+ select('boot').forEach((boot,j)=>move(boot,0,0,15*wave(t,3),0,(j?-6:6)*wave(t,2)));
+ spark(49,65,11,t,.57);spark(159,64,9,t,.64)
+});
+add('santaMail',2480,(fx,t)=>{
+ const {move,select}=fx;
+ const read=pulse(t,.06,.32,.92),scan=wave(t,1);
+ move(select('envelope'),0,0,-8*read,0,-7*read);
+ move(select('santa-head'),0,10,6*read+5*scan,0,3*read);
+ move(select('santa-eye'),0,0,0,3*scan,1.8*read,1,1-.96*beat(t,.66,.096));
+ fx.spark(151,45,10,t,.59,gold)
+});
+add('santaSack',2280,({move,select,spark},t)=>{
+ const peek=pulse(t,.14,.42,.88);
+ move(select('toy'),0,16,15*peek,0,10*beat(t,.02,.24)-9*peek);
+ move(select('cane'),0,0,12*spring(t,.19,.38,3.5));
+ move(select('toys'),0,0,-5*wave(t),0,-5*beat(t,.15,.42));
+ move(select('ribbon').at(-1),0,0,17*spring(t,.25,.32,4));
+ spark(66,23,8,t,.28);spark(132,20,10,t,.44)
+});
 add('microphone',1860,({s,move,set,draw,spark,select},t)=>{
  const capsule=select('capsule')[0],grill=kids(capsule);
  const nod=keys(t,0,0,.10,-8,.23,16,.37,-11,.48,8,.58,-4,.70,4,.87,0)+3*spring(t,.7);

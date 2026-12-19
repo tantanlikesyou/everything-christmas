@@ -94,9 +94,9 @@ Format: **Widget** (card). *Repainted part.* Idle motion. Touch reply. Finale.
 
 ## The same widget at three levels
 
-- **Steps.** Low: the plain ring turns pine green, snow drifts, sparks on tap. Medium: the ring is a wreath with bulbs. Very festive: the wreath on a deep red card with snow on top and holly on the corner.
-- **Gift list.** Low: the plain bar turns red. Medium: the bar is a ribbon with a loose tail. Very festive: the ribbon on a snow-white card with a candy-cane edge and deep red numerals.
-- **Stock.** Low: only the shared touches, because the colours are data. Medium: the latest point is a bulb and the high a star. Very festive: a green card, and the line turns white so it still reads.
+- **Steps.** Original keeps the progress ring. Medium turns it into a wreath with bulbs. Festive adds deep red paper and a holly corner.
+- **Gift list.** Original keeps the progress bar. Medium turns it into a ribbon with a loose tail. Festive adds snow-white paper, a candy-cane edge and deep red numerals.
+- **Stock.** Original keeps the chart. Medium turns the latest point into a bulb and the high into a star. Festive adds a green card while preserving data colours and contrast.
 
 ## Patterns worth noticing
 

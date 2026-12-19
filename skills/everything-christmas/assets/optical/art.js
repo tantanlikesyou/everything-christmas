@@ -175,6 +175,84 @@ function create(overrides={}){
  path('M0 183Q74 141 152 180T404 148V200H0Z','#b5dbff')+trees(w-186,195,49,pine)+
  stars(milk,[[w-35,25,9],[w-93,43,6],[w-66,22,4]])+times(i*7,j=>dot((j*71+133)%w,(j*47+40)%175,2,milk))
  }
+ // The nose is the origin for both Santa's hat and his beard.
+ function santaHead(glasses=false){
+ const face='#ffbd89';
+ const moustache=path('M0 0C-13 -13 -24 8 -37 2C-31 20 -9 22 0 9C9 22 31 20 37 2C24 8 13 -13 0 0',milk);
+ return anim(
+ path('M-38 -9Q-56 -56 -13 -59C23 -65 45 -58 66 -26Q48 -36 36 -18Z',red)+
+ path('M37 -28Q38 -40 31 -47Q45 -41 51 -33Z',brown)+
+ at(anim(dot(0,0,13,milk)+shine(0,0,9,gold),'pompom'),64,-24)+
+ dot(0,-1,39,milk)+oval(0,-7,33,28,face)+
+ path('M-38 -5C-56 0 -47 23 -36 23C-38 38 -23 45 -15 41Q0 62 15 41C27 46 40 33 36 23C51 21 50 -2 38 -5L21 6H-21Z',milk)+
+ oval(0,11,11,11,brown)+oval(0,18,7,3,pink)+
+ times(2,j=>at(oval(0,0,7,5,'#ff745c'),j?24:-24,-1))+
+ times(2,j=>at(anim(oval(0,0,3.1,4,brown),'santa-eye'),j?13:-13,-10))+
+ line('M-20 -16Q-16 -21 -10 -18M10 -18Q16 -21 20 -16',milk,4)+
+ (glasses?line('M-34 -11L-25 -8M-5 -7Q0 -10 5 -7M25 -8L34 -11',navy,2.3)+
+ times(2,j=>dot(j?15:-15,-6,10,'none').replace('/>',stroke(navy,2.2)+'/>')):'')+
+ path('M-37 2Q-25 28 0 11Q25 28 37 2L0 0Z',ice)+anim(moustache,'whiskers')+
+ oval(0,0,9,7,red)+oval(-2,-2,3,1.5,pink)+
+ path('M-40 -21Q-49 -27 -41 -37Q-3 -49 36 -36Q45 -33 40 -20Q0 -30 -40 -21',milk)+
+ sprig(-29,-28,.51,-18),'santa-head')
+ }
+ function santaWave(){
+ const glove=path('M-12 0V-13L-23 -27C-28 -36 -19 -42 -13 -32V-42C-13 -64 17 -64 17 -42V-25Q17 -12 11 -6V0Z',pine)+
+ star(2,-32,11,gold,8,.4)+rect(-16,-12,32,14,fill('mint'),4);
+ return stars(gold,[[19,47,9],[148,22,12],[179,121,8]])+
+ path('M31 136Q31 78 91 78Q129 79 136 102L157 95Q169 124 143 136Z',red)+
+ at(anim(glove,'salute'),150,112,.96,16)+at(santaHead(),86,81,1,-7)
+ }
+ function reindeerTeam(){
+ // Antler tips, heads and bells are in each individual deer's local space.
+ function buck(x,y,z,angle,coat,scarf,nose,smile){
+ const antlers=line('M-11 -19Q-28 -35 -20 -53M-22 -39Q-30 -40 -29 -48M-16 -26Q-11 -32 -11 -43M11 -19Q28 -35 20 -53M22 -39Q30 -40 29 -48M16 -26Q11 -32 11 -43',brown,5);
+ const ears=path('M-13 -11Q-19 -29 -36 -23Q-36 -4 -13 -11M13 -11Q19 -29 36 -23Q36 -4 13 -11',coat)+
+ line('M-28 -18L-20 -14M28 -18L20 -14',pink,3);
+ const eyes=smile?line('M-14 -3Q-10 -10 -6 -3M6 -3Q10 -10 14 -3',brown,3.2):oval(-10,-5,2.6,3.6,brown)+oval(10,-5,2.6,3.6,brown);
+ return at(anim(
+ path('M-34 43Q-30 27 -15 14L-14 2H14L15 14Q30 27 34 43Q0 52 -34 43Z',coat)+
+ path('M-11 20Q-15 34 -7 47H7Q15 34 11 20Z',milk)+
+ rect(-22,20,44,12,scarf,6)+at(anim(dot(0,6,7,gold)+line('M0 10V13',brown,2)+dot(0,8,2,brown),'sleigh-bell'),0,28)+
+ anim(at(antlers,0,0,nose===red ? .79 : 1)+ears+path('M-22 0C-30 -39 30 -39 22 0C20 32 -20 32 -22 0Z',coat)+
+ times(3,j=>oval(j*6-6,j===1?-18:-15,1.7,2.7,milk))+
+ anim(eyes,'buck-eyes')+oval(0,11,17,12,milk)+line('M-4 14Q0 18 4 14',brown,1.6)+
+ oval(0,6,9,6.5,nose)+oval(-2,4,2.6,1.5,milk),'buck-head'),'buck'),x,y,z,angle)
+ }
+ return stars(milk,[[12,124,9],[182,121,8],[107,13,7]])+
+ buck(43,65,.84,-10,'#d65b2e',blue,brown,true)+buck(157,65,.84,10,'#ff932a',pine,brown,false)+
+ buck(100,96,1,0,'#e87932',fill('mint'),red,false)
+ }
+ function santaFlight(){
+ // Local joints keep each pair of hooves attached through the stride.
+ function runner(x,y,coat,collar,lead){
+ const leg=(x,y,angle,color)=>at(anim(path('M-6 -3L6 -3L3 30H-3Z',color)+rect(-3,26,7,8,brown,1),'stride'),x,y,1,angle);
+ const head=line('M25 -28Q18 -48 5 -52M18 -42L19 -56M14 -47L4 -44M26 -29L34 -54M31 -45L42 -50',brown,4.4)+
+ path('M13 -8Q12 -26 22 -35Q32 -44 42 -33L54 -27Q56 -14 34 -16L22 4Z',coat)+
+ path('M24 -31Q10 -43 4 -32Q10 -25 24 -31',coat)+dot(33,-29,2.9,brown)+dot(53,-26,5.5,lead?red:brown)+
+ line('M14 -17L27 -7',collar,7)+dot(25,-5,4.5,gold);
+ return at(anim(leg(-23,3,28,brown)+leg(14,4,-25,brown)+
+ path('M-31 -4Q-46 -6 -44 -19Q-34 -18 -28 -10',milk)+
+ oval(-6,0,32,14,coat)+head+leg(-24,3,61,coat)+leg(14,2,-68,coat)+
+ path('M-21 -13Q-7 -17 6 -13V-3A13.5 12 0 0 1 -21 -3Z',collar)+
+ star(-8,-5,9,gold,6,.4)+dot(-8,-5,2,milk),'runner'),x,y,.83,-10)
+ }
+ const sleigh=path('M-37 -12C-76 -28 -46 -66 -32 -60L-40 -74L-14 -70L-22 -56Q-4 -42 -7 -12Z',pine)+
+ line('M-34 -60L-22 -56',gold,5)+star(-34,-37,11,gold,6,.38)+
+ rect(-11,-44,53,43,red,19)+at(santaHead(),14,-55,.59,9)+
+ line('M28 -21L51 -29',red,16)+dot(53,-30,9,pine)+
+ line('M-32 7L-40 25M26 8L22 25M-59 25H38C78 25 76 -9 61 0Q55 4 61 9',brown,6)+
+ path('M-61 -34Q-22 -10 29 -15Q50 -17 54 -27Q55 11 22 14H-28Q-51 11 -61 -34',red)+
+ line('M-61 -34Q-22 -10 29 -15Q50 -17 54 -27',gold,5)+times(4,j=>star(-33+21*j,-3,8,milk,4,.4));
+ return anim(line('M107 121Q158 135 196 126Q247 122 282 97Q334 82 367 57',pine,3)+line('M107 121Q158 151 196 126Q250 136 282 97Q342 92 367 57',red,2.3)+
+ at(anim(sleigh,'santa-sled'),64,151,.86,-6)+
+ runner(176,134,'#d65b2e',blue,false)+runner(262,105,'#ff932a',pine,false)+runner(347,65,'#d65b2e',blue,true),'convoy')
+ }
+ function sleighRide(){
+ return stars(milk,[[28,30,11],[152,46,5],[131,67,10],[282,24,12],[331,151,9],[373,119,5]])+
+ at(path('M-11 -34A36 36 0 1 0 35 8A33 33 0 0 1 -11 -34',gold),215,42,.84,-12)+
+ path('M0 204Q92 177 194 190Q301 203 400 145V205Z',milk)+santaFlight()
+ }
  function flight(){
  const fur=milk;
  const antler='M20 -34C11 -58 -22 -42 -34 -72M-18 -55Q-19 -69 -15 -72M-28 -62L-42 -61M19 -41Q-9 -67 11 -80M4 -64L-7 -76M7 -56L17 -67';
@@ -398,9 +476,9 @@ function create(overrides={}){
  beads(-48,-11,96,9,9)+times(3,j=>at(anim(globe(colors[(k+j)%4],colors[(k+j+1)%4],(k*2+j)%5),'bulb'),(j-1)*34,j===1?-26:-14,.19)),100,143-32*k,1.09-.19*k))+
  at(anim(star(0,0,24,gold,8,.42)+star(0,0,14,red,8,.32)+dot(0,0,4,milk),'topper'),100,32)
  }
- const draw={carillon,drummer,globeScene,fireplace,cardinal,fir,weather:snowfield,nap,lights,cookie,chorus,cover,post,railway,flight,dial,matches,brew,kettle,baubles,wreath,parcel,book,activity,todo,moon,drifts,sun,pony,calendar,trim,tiles};
+ const draw={sleighRide,carillon,drummer,globeScene,fireplace,cardinal,fir,weather:snowfield,nap,lights,cookie,chorus,cover,post,railway,flight,dial,matches,brew,kettle,baubles,wreath,parcel,book,activity,todo,moon,drifts,sun,pony,calendar,trim,tiles};
  return Object.freeze({...draw,scenes:Object.freeze(Object.keys(draw)),palette:colors,svg,
-  anim,at,group,path,line,dot,oval,rect,stroke,spin,rot,times,fill,star,shine,stars,burst,trees,
+  santaHead,santaWave,reindeerTeam,santaFlight,anim,at,group,path,line,dot,oval,rect,stroke,spin,rot,times,fill,star,shine,stars,burst,trees,
   sprig,flower,beads,stamp,bloom,spray,hanging,globe,jewel,drop,tie,check,bird,cap});
 }
 global.ChristmasOptical={create,...create()};

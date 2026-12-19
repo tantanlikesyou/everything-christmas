@@ -1,6 +1,7 @@
 // One DOM tree per widget. A repaint keeps form state, tab order and focus intact.
-globalThis.ChristmasOptical.showcase = function showcase(mounts, initial = 'minimal') {
-  const modes = ['minimal', 'medium', 'festive'];
+globalThis.ChristmasOptical ??= {};
+globalThis.ChristmasOptical.showcase = function showcase(mounts, initial = 'original') {
+  const modes = ['original', 'medium', 'festive'];
   const bar = document.getElementById('vs');
   const host = document.querySelector('.eco-grid');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,6 +19,7 @@ globalThis.ChristmasOptical.showcase = function showcase(mounts, initial = 'mini
   views.forEach(({el}) => observer.observe(el));
   let level;
   function select(mode) {
+    if (mode === 'minimal') mode = 'original'; // Older callers can still return to the source.
     if (mode === level || !modes.includes(mode)) return;
     const first = !level;
     level = mode;
@@ -54,6 +56,6 @@ globalThis.ChristmasOptical.showcase = function showcase(mounts, initial = 'mini
     bar.append(btn);
     return btn;
   });
-  select(modes.includes(initial) ? initial : 'minimal');
+  select(modes.includes(initial) ? initial : 'original');
   return {select, destroy(){observer.disconnect();bar.replaceChildren();host.replaceChildren()}};
 };

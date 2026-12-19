@@ -4,11 +4,11 @@ Turn a screenshot or working interface into an interactive Christmas version. Th
 
 | Level | Treatment |
 | --- | --- |
-| Minimal | Rebuild the source layout, values and behavior. |
+| Original | Preserve the source layout, type, colors, values and behavior. |
 | Medium | Illustrate one working control. |
 | Festive | Extend the illustration, color and type across the screen. |
 
-[Interactive demo](site/index.html) · [110 illustrations](skills/everything-christmas/assets/optical/catalog.html) · [Motion gallery](examples/motion.html) · [App redesigns](examples/apps/index.html) · [Interactive samples](site/library.html) · [Showcase template](skills/everything-christmas/assets/showcase.html) · [Optical guide](skills/everything-christmas/references/optical.md) · [Painted and 3D options](skills/everything-christmas/references/storybook-workflow.md)
+[Interactive demo](site/index.html) · [116 illustrations](skills/everything-christmas/assets/optical/catalog.html) · [Motion gallery](examples/motion.html) · [App redesigns](examples/apps/index.html) · [Interactive samples](site/library.html) · [Showcase template](skills/everything-christmas/assets/showcase.html) · [Optical guide](skills/everything-christmas/references/optical.md) · [Painted and 3D options](skills/everything-christmas/references/storybook-workflow.md)
 
 ## Use this build
 
@@ -20,13 +20,13 @@ Download [everything-christmas.zip](everything-christmas.zip). For folder instal
 - **Codex** — Extract into `.agents/skills/` in the project.
 - **Other agents** — Place the extracted folder in the directory your agent uses for Agent Skills.
 
-Start a new session, attach a screenshot and ask for a Christmas version at all three levels. Screenshots supply visible content. The agent simulates missing interactions locally.
+Tag Everything Christmas and attach a screenshot. No extra prompt is needed. The preview opens on Original. Use the single selector above the interface to switch levels without losing your changes. Screenshots supply visible content. The agent simulates missing interactions locally.
 
 For phone layouts, the [Optical guide](skills/everything-christmas/references/optical.md) covers responsive screen sizing and animated parts for quantities, messages and charts.
 
 ## Illustrations
 
-Search the [offline catalog](skills/everything-christmas/assets/optical/catalog.html) by subject or task. The catalog has 81 decorative drawings and 29 stateful ones. Open any of the 110 drawings and press Play to preview its motion. Use Change on a stateful drawing to try another value. Open a drawing to copy its key or save its transparent SVG. The [usage guide](skills/everything-christmas/references/illustrations.md) covers state mapping, scale and code examples.
+Search the [offline catalog](skills/everything-christmas/assets/optical/catalog.html) by subject or task. The catalog has 87 decorative drawings and 29 stateful ones. Open any of the 116 drawings and press Play to preview its motion. Use Change on a stateful drawing to try another value. Open a drawing to copy its key or save its transparent SVG. The [usage guide](skills/everything-christmas/references/illustrations.md) covers state mapping, scale and code examples.
 
 ## Development
 

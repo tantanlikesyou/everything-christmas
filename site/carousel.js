@@ -176,8 +176,8 @@
       incoming.animate([{opacity:0,scale:.94},{opacity:1,scale:1.018,offset:.68},{opacity:1,scale:1}],
                        {duration:480,easing:'ease-out'});
     });
-    transform.querySelector('span').textContent = festive ? 'Back to minimal' : 'Turn Christmas';
-    byId('status').textContent = festive ? 'All widgets festive' : 'All widgets minimal';
+    transform.querySelector('span').textContent = festive ? 'Back to original' : 'Turn Christmas';
+    byId('status').textContent = festive ? 'All widgets festive' : 'All widgets original';
   };
   Movement.install();
   if(all||location.hash==='#festive')transform.click();

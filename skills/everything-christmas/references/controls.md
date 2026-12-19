@@ -6,7 +6,7 @@ Controls are the parts people press, so they carry the feeling of the whole desi
 
 Every control, from the kit or new, meets all of these:
 
-- **Size and place unchanged.** A switch is still 51 by 31, a primary button still at least 44 tall, in the same position as the minimal version. The touch target is at least 44 by 44 even when the visible part is smaller (use an invisible `::after` inset).
+- **Size and place unchanged.** A switch is still 51 by 31, a primary button still at least 44 tall, in the same position as the original version. The touch target is at least 44 by 44 even when the visible part is smaller (use an invisible `::after` inset).
 - **Every state designed**: rest, hover, pressed, focus-visible, disabled, and on/off or busy/done where they apply.
 - **Depth from light.** A top highlight, a bottom shade, and a shadow tinted with the control's own colour. No flat fills, no black shadows.
 - **Press gives, release springs.** Down in under 100 ms (scale .93 to .975, or a 1.5 px dip). Back on `var(--v-spring)` in about half a second.

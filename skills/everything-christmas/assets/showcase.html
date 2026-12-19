@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="optical/theme.css">
 <style>
 .eco-sample{height:200px;width:200px;--eco-paper:white}
+.eco-sample:not([data-level=festive]){font:500 15px/1.15 system-ui,sans-serif;letter-spacing:normal}
 .eco-sample button{width:100%;height:100%;text-align:left;position:relative;padding:16px;display:flex;flex-direction:column;align-items:start;gap:5px}
 .eco-sample .eco-number{font-size:40px}
 .eco-sample small{font-size:14px}
@@ -12,7 +13,7 @@
 .eco-sample[data-level=festive]{--eco-paper:var(--stock);--eco-ink:var(--ink)}
 .eco-sample[data-level=festive] .eco-place{width:130px;height:130px;right:0;bottom:0}
 .eco-sample[data-level=festive] .eco-number{font-size:45px}
-.eco-sample[data-level=minimal] .eco-place{width:64px;height:64px;bottom:16px;right:16px}
+.eco-sample[data-level=original] .eco-place{width:64px;height:64px;bottom:16px;right:16px}
 .eco-sample .eco-place>svg{height:100%;width:100%}
 </style>
 <body class="eco-board">
@@ -39,7 +40,7 @@ function sample(title, stock, ink, key, read, draw, symbol) {
       const [value,caption] = read(step);
       number.textContent = value;
       detail.textContent = caption;
-      slot.innerHTML = level === 'minimal' ? plain(symbol) : O.svg(draw(step));
+      slot.innerHTML = level === 'original' ? plain(symbol) : O.svg(draw(step));
       if(key === 'lights'){
         button.setAttribute('role','switch');
         button.setAttribute('aria-checked',String(step % 2 === 0));
@@ -48,7 +49,7 @@ function sample(title, stock, ink, key, read, draw, symbol) {
     button.onclick = () => {
       step++;
       paint(card.dataset.level);
-      if(card.dataset.level !== 'minimal') O.motion.respond(slot,key, key === 'lights' ? step % 2 === 0 : step);
+      if(card.dataset.level !== 'original') O.motion.respond(slot,key, key === 'lights' ? step % 2 === 0 : step);
     };
     return paint;
   };

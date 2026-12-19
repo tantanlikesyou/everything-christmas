@@ -4,7 +4,7 @@
      node scripts/runtest.js <page.html or URL> [--out dir] [--ref original.png] [--ref-scale 2] [--sel ".w"] [--control selector] [--phone] [--gl]
 
    Cards are found with --sel (default ".w", the kit's card class: give your card that class, or pass --sel).
-   On the showcase page (assets/showcase.html) the test steps through Minimal, Medium and Festive and checks
+   On the showcase page (assets/showcase.html) the test steps through Original, Medium and Festive and checks
    the widgets in each. For every card it saves four pictures: at rest, held down on its control, just after
    release, and settled 1.6 s later (long enough for most finales). The control pressed is the card's first
    button, switch, slider, checkbox, input or focusable element; a card with none is pressed near its middle.
@@ -52,13 +52,19 @@ const CTRL = 'button,[role=button],[role=switch],[role=slider],[role=checkbox],[
 
   /* the showcase's three words, if this is the showcase */
   const versions = await p.$$eval('#vs [role=radio]', bs => bs.map(x => x.textContent.trim()));
+  if (await p.locator('#vs').count()) {
+    const selected = await p.locator('#vs [role=radio][aria-checked=true]').allTextContents();
+    if (versions.join('|') !== 'Original|Medium|Festive' || selected.join('|') !== 'Original') {
+      errors.push('Expected Original, Medium, Festive with Original selected on load');
+    }
+  }
   const passes = versions.length ? versions : [''];
   const report = { page: target, errors, cards: [], smallText: [], lowContrast: [], smallTargets: [], shots: 0 };
   const shots = [];
 
   for (let v = 0; v < passes.length; v++) {
     const tag = passes[v], pre = tag ? tag.toLowerCase() + '-' : '';
-    if (tag) { await p.click(`#vs [role=radio]:nth-of-type(${v + 1})`); await p.mouse.move(5, 5); await p.waitForTimeout(1800); }
+    if (tag) { await p.locator('#vs [role=radio]').nth(v).click(); await p.mouse.move(5, 5); await p.waitForTimeout(1800); }
 
     /* checks that need the live page */
     const audit = await p.evaluate(([sel, VIS, CTRL]) => {

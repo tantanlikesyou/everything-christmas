@@ -124,6 +124,9 @@ globalThis.ChristmasOptical.motion=(()=>{
   case 'reading':play(first('.eco-pageleaf'),[{opacity:1,transform:'scaleX(1)'},{opacity:1,transform:'scaleX(-.97)',offset:.86},{opacity:0,transform:'scaleX(-1)'}],610);break;
   case 'budget':many('.eco-present',(n,k)=>play(n,[{translate:'0 0'},{translate:'0 -25px',rotate:k?'9deg':'-9deg'},{translate:'0 0',rotate:'0deg'}],590,'100px 130px',128*k));break;
   case 'advent':rotate(first('.eco-rocker'),[0,16,-11,6,-2,0],1140,'0 62px');break;
+  case 'sleighRide':
+   play(first('.eco-convoy'),[{translate:'0 0'},{translate:'0 6px',offset:.19},{translate:'0 -10px',offset:.53},{translate:'0 0'}],1420);
+   many('.eco-stride',(leg,j)=>{const a=[23,-23,-17,17][j%4];rotate(leg,[0,a,-a,a,-a,0],1200,'0 0',Math.floor(j/4)*70)});break;
   case 'sleigh':play(first('.eco-comet'),[{translate:'0 0'},{translate:'-14px 7px',offset:.23},{translate:'21px -9px',offset:.6},{translate:'0 0'}],1130);break;
   case 'train':{
    const trip=first('.eco-express')?.getAnimations()[0];

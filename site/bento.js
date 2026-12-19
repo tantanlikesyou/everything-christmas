@@ -44,7 +44,7 @@
   if(flight){
     gallery=motionTile(query.get('motion')==='parade'?'parade':'spotlight',arrow);
   }else{
-    gallery = iconLink('bc-gallery','../examples/motion.html#ornaments','110 illustrations','<div class="bc-art"></div>');
+    gallery = iconLink('bc-gallery','../examples/motion.html#ornaments',O.catalog.items.length+' illustrations','<div class="bc-art"></div>');
     const artKey = apps?'fir':'ornaments';
     gallery.href='../examples/motion.html#'+artKey;
     gallery.firstChild.innerHTML=O.library.draw(artKey,.56);

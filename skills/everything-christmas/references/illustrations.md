@@ -1,18 +1,20 @@
 # Optical illustrations
 
-Use [the catalog](../assets/optical/catalog.html) locally. It provides 110 distinct subjects. The [index](../assets/optical/catalog.js) is also readable as text. Each row has a key, label and use cases separated by pipes. Category lines start with #. These are the same drawings available in the SVG exporter. The larger scenes and specialized parts in [Optical](optical.md) are separate.
+Use [the catalog](../assets/optical/catalog.html) locally. It provides 116 distinct subjects. The [index](../assets/optical/catalog.js) is also readable as text. Each row has a key, label and use cases separated by pipes. Category lines start with #. These are the same drawings available in the SVG exporter. The larger scenes and specialized parts in [Optical](optical.md) are separate.
 
 ## Selection
 
 1. Name the action, available width and background. Search one or two words, e.g. `voice recording`, `favorite`, `lap`, `billing`, `delivery`, `reading` or `time`. Try a shorter term if needed. Check both object and character choices. Pick a subject the interaction explains.
 2. Use one subject per dense screen. At 64–95 CSS px start with a compact mark such as a receipt, battery, mic, heart tag or magnifier. Reserve about 120–180 px for characters and narrative art. For a smaller slot simplify to part of the silhouette or keep the native control. Never cover faces, product photos, prices, map labels or charts. Preserve native buttons, focus, labels and tap bounds.
 3. Give the silhouette two dominant inks and a smaller accent. Keep a strong light/dark boundary against its surroundings. Use peppermint spirals for a reel, checks for knit or paper, straight bands on edges and curved bands on round forms. Let some areas stay solid. Start with saturated ink on light paper, or milk and gold on deep blue. For a set vary silhouette and pattern, even when two actions are similar.
-4. Keep Minimal faithful. In Medium use one compact cue. In Festive expand the same visual idea and add at most one related detail. Pair static pieces with the host's existing feedback. Use an interactive piece for stateful illustration. Keep numbers, selected status and errors visible in the UI. Never imply delivery, payment, recording or success until the host reports that state.
+4. Keep Original faithful. In Medium use one compact cue. In Festive expand the same visual idea and add at most one related detail. Pair static pieces with the host's existing feedback. Use an interactive piece for stateful illustration. Keep numbers, selected status and errors visible in the UI. Never imply delivery, payment, recording or success until the host reports that state.
 
 ## Use cases
 
 | App surface | Object or character | Placement |
 | --- | --- | --- |
+| Greetings and group invitations | santa, reindeerTeam | Leave room for the waving mitten and antlers. |
+| Wishlists and delivery | santaMail, santaSack, chimney, santaSleigh | Use the sleigh at 180 px or wider. |
 | Voice chooser or audio | microphone, radio, cassette, bear | Keep the voice name and Start button separate. The playback art can sit above Play. |
 | Shopping or saved rooms | bag, cart, tag, key, robin | Anchor the charm at the save action. Let the photo remain visible. |
 | Task list | gingerbread, hare, fir | Use unused space below the active list. Never push the primary action offscreen. |
@@ -28,7 +30,7 @@ Load classic scripts from `assets/optical/` in this order.
 
 - `art.js` supplies the geometry. `theme.css` sizes decorative SVGs and provides Allo. If you skip the theme, size the SVG to the host yourself.
 - `motion.js` is optional for action feedback. Load it before the interactive modules. Include `extra.css` for playback.
-- `library.js` provides 19 interactive drawings described in [Optical](optical.md). `extra.js` provides the ten below. `prints.js` provides 81 decorative illustrations. All three modules support optional motion.
+- `library.js` provides 19 interactive drawings described in [Optical](optical.md). `extra.js` provides the ten below. `prints.js` provides 87 decorative illustrations. All three modules support optional motion.
 - `catalog.js` follows all three drawing modules for discovery. In production copy just the base and the selected module plus any motion support needed. No network calls are required.
 
 ```js
@@ -65,7 +67,7 @@ Run `node scripts/export-optical.js /path/to/output` from the skill folder to ex
 
 ## Motion
 
-Open any drawing in the offline catalog and press Play. Use Change for the 29 stateful drawings. All 110 subjects have individual timing and return to their starting pose. Use the mouse for skating, the squirrel for saving an item and the owl for a study break. The receipt unrolls without asserting that payment succeeded. The snow cloud represents a snowy forecast.
+Open any drawing in the offline catalog and press Play. Use Change for the 29 stateful drawings. All 116 subjects have individual timing and return to their starting pose. Use the mouse for skating, the squirrel for saving an item and the owl for a study break. The receipt unrolls without asserting that payment succeeded. The snow cloud represents a snowy forecast.
 
 Load `art.js`, the selected drawing module (`prints.js`, `library.js` or `extra.js`), then `performance.js` in a browser. Call the following once in a dedicated illustration slot. Bind playback to an existing action. Keep the slot fixed with enough space around the SVG for movement.
 

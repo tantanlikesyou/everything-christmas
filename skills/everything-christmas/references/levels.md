@@ -2,27 +2,15 @@
 
 Three levels, so the person can choose how much Christmas they want. All three keep the widget's layout, sizes and data.
 
-## Low: nice touches on top
+## Original
 
-Start from the **minimal** card. Do not repaint anything and do not add objects.
-
-1. **Recolour the one main mark** (the progress, the bar, the ring, the active state, the accent) with a Christmas colour. Use the variables `Craft.level` sets on the card: `var(--vf-accent)` red, `var(--vf-accent2)` green, `var(--vf-gold)`. They are already adjusted for light and dark cards. Colour one thing, two at most. Text stays as it was.
-2. **Give that mark one small motion**: a glow that breathes, a 2 px bob, a slow twinkle.
-3. Call `Craft.level(card, 'low')`. It adds four slow snowflakes, a soft glint that crosses the card every ten seconds, and sparks where the card is touched.
-
-```css
-.steps.vf-low .progress{stroke:var(--vf-accent2)}                 /* the ring turns pine green */
-.sleep.vf-low .bar.on{background:var(--vf-accent2)}
-.timer.vf-low .level{background:var(--vf-accent)}                 /* the level turns red */
-```
-
-Charts read for exact values keep their colours even at Low; they get only the generic touches.
+Show the source as supplied. Use the original controls, colours and typography. Leave off all Craft treatments. Returning here must preserve changed values.
 
 ## Medium: the storybook version
 
-The method in SKILL.md: one repainted part, quiet motion, a reply of its own. `Craft.level(card, 'medium')` clears any other level; wrap.js, when loaded, also gives a Medium card a faint card-stock grain (`.w.fx`, `Craft.stock`) so it does not read as plastic.
+Follow the painted workflow with one repainted part, quiet motion, a reply of its own. `Craft.level(card, 'medium')` clears any other level; wrap.js, when loaded, also gives a Medium card a faint card-stock grain (`.w.fx`, `Craft.stock`) so it does not read as plastic.
 
-## Very festive: bold Christmas colours
+## Festive: bold Christmas colours
 
 Start from the **Medium** card, then change the card itself.
 
@@ -48,47 +36,15 @@ Start from the **Medium** card, then change the card itself.
 
 Options: `{ snow: 10 }` number of flakes, `{ cap: false }`, `{ sprig: false }`, `{ sheen: false }`. The holly sprig sits on the top right corner; when a button already holds that corner, wrap.js leaves the sprig off and keeps only the snow cap, so the button stays clear. Move the button, or accept the cap alone.
 
-## Controls at each level
+## Switching levels
 
-At Low, keep the widget's own plain buttons and toggles: recolour them, and give each a small festive reply (a few sparks, a ripple) from `references/motion.md`. Kit controls belong to Medium and Very festive. If a Low card does hold kit controls, set `data-vc-level="low"` on it and they drop their painted trim.
+Use the selector in `assets/storybook.html`. Its three positions are Original, Medium and Festive in that order. Only the selected version is visible and interactive. Keep all copies bound to the same state.
 
-The crafted controls follow the nearest ancestor that carries `data-vc-level`:
+- **Original** uses the supplied interface and no kit effects.
+- **Medium** uses the painted element. Leave `data-vc-level` unset for standard painted controls.
+- **Festive** uses the same painted element plus the paper. Set `data-vc-level="high"` on that copy for candy stripes and deeper snow on kit controls.
 
-- `data-vc-level="low"`: the painted trim comes off (no snow on the button, no night sky in the switch; the switch turns pine green), while the spring, the sparks and the colour stay.
-- no attribute: Medium, as built.
-- `data-vc-level="high"`: candy stripes (the switch track, the slider fill, a stripe across the button) and deeper snow on the button. Inside a red card buttons turn green and inside a green card they turn red, so the main action never disappears into the card.
-
-Set it on the page, a section or a single card: `section.dataset.vcLevel = 'high'`.
-
-## A switch on the page
-
-```html
-<div role="group" aria-label="How festive">
-  <button data-l="low">Low</button><button data-l="medium" aria-pressed="true">Medium</button><button data-l="high">Very festive</button>
-</div>
-```
-
-Low starts from the plain widget and the other two from the storybook one, so build two cards per widget (a plain one and a storybook one) and show one of them:
-
-```js
-function setLevel(lv) {
-  for (const w of widgets) {
-    w.plain.classList.toggle('off', lv !== 'low'); w.story.classList.toggle('off', lv === 'low');
-    Craft.level(w.plain, lv === 'low' ? 'low' : 'medium');
-    Craft.level(w.story, lv === 'high' ? 'high' : 'medium', { theme: w.theme });
-  }
-}
-```
-
-`Craft.level` can be called again at any time; it removes what the last call added.
-
-Hide the unused card with a class, not `hidden` or `display:none`: painted pieces on the page share gradients, and a card that is not rendered can take the fills away from the visible one. Give the rule two classes so it beats the card's own size rule:
-
-```css
-.w.off{visibility:hidden;position:absolute;width:0;height:0;padding:0;overflow:hidden}
-```
-
-The level's snow and glint clip themselves to the card's rounded corners, so the card does not need `overflow:hidden`; the snow cap and sprig of Very festive sit outside it on purpose.
+The snow and glint clip themselves to the card's rounded corners. The snow cap and sprig sit outside it.
 
 ## Changing level in front of someone
 
@@ -125,7 +81,7 @@ What it does, and what to keep if you write your own:
 - State that moves by itself (a countdown, a robot working across a room, a call timer) runs on the clock in every copy, shown or hidden. Pause only the decoration when a card is off screen; if the state pauses too, the copies drift apart and the widget jumps when the level changes.
 - Pause idle motion on the copies that are not showing (`animation-play-state:paused`), or three cards' worth of snow and sway keeps running behind the one in view.
 
-For the morph the hidden cards must keep their layout, so hide them with `visibility:hidden` at full size (stacked with `position:absolute`), not with the zero-size rule above.
+For the morph the hidden cards must keep their layout, so hide them with `visibility:hidden` at full size (stacked with `position:absolute`).
 
 ## Backgrounds are materials
 

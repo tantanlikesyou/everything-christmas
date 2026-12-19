@@ -12,7 +12,18 @@ Turn a screenshot or working interface into an interactive Christmas version. Th
 
 ## Install
 
-For Claude Code, Codex, or another supported agent, run this in your project and select your agent.
+### Claude Code plugin
+
+Run these commands in your terminal.
+
+```sh
+claude plugin marketplace add tantanlikesyou/everything-christmas
+claude plugin install everything-christmas@everything-christmas
+```
+
+### Agent skill
+
+For Codex, Claude Code or another supported agent, run this in your project and select your agent.
 
 ```sh
 npx skills add tantanlikesyou/everything-christmas
@@ -24,7 +35,7 @@ Download [everything-christmas.zip](https://github.com/tantanlikesyou/everything
 
 - **Claude** — Enable code execution in Settings → Capabilities. Upload the ZIP in Customize → Skills.
 - **ChatGPT** — If [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) is available in your workspace, select Add → Upload from your computer and choose the ZIP.
-- **Claude Code** — Extract into `.claude/skills/` in the project or load this repository with `claude --plugin-dir .`.
+- **Claude Code** — Extract into `.claude/skills/` in the project.
 - **Codex** — Extract into `.agents/skills/` in the project.
 - **Other agents** — Place the extracted folder in the directory your agent uses for Agent Skills.
 
@@ -36,6 +47,8 @@ For phone layouts, the [Optical guide](skills/everything-christmas/references/op
 
 Search the [offline catalog](https://everythingchristmas.vercel.app/skills/everything-christmas/assets/optical/catalog.html) by subject or task. The catalog has 87 decorative drawings and 29 stateful ones. Open any of the 116 drawings and press Play to preview its motion. Use Change on a stateful drawing to try another value. Open a drawing to copy its key or save its transparent SVG. The [usage guide](skills/everything-christmas/references/illustrations.md) covers state mapping, scale and code examples.
 
-## Credits
+## License
+
+You may install and use the plugin or skill. All other rights in the original work are reserved. See the [license](LICENSE).
 
 [Allo license](skills/everything-christmas/assets/optical/Allo-OFL.txt). `three.min.js` is a subset of [three.js](https://threejs.org) r187, MIT License, © 2010–2026 three.js authors.

@@ -1,90 +1,46 @@
-# everything-christmas
+# Everything Christmas
 
-A Claude skill that turns any widget into a Christmas one.
+Turn a screenshot or working interface into an interactive Christmas version. The default Optical style uses original SVG illustrations and Allo. Each level shares the same controls and state.
 
-Drop in an image of a widget, a card, a control or a whole screen. Claude analyses it, rebuilds it, runs a visual test, improves it, makes it festive and puts it in a showcase website. The festive version keeps your layout, type and data. One part of it is repainted in a storybook style, it moves a little while it waits, and it answers a touch in its own way.
+| Level | Treatment |
+| --- | --- |
+| Minimal | Rebuild the source layout, values and behavior. |
+| Medium | Illustrate one working control. |
+| Festive | Extend the illustration, color and type across the screen. |
 
-![Twenty widgets before and after, with the painted 3D option](docs/before-after-3d.jpg)
+[Interactive demo](site/index.html) · [110 illustrations](skills/everything-christmas/assets/optical/catalog.html) · [Motion gallery](examples/motion.html) · [App redesigns](examples/apps/index.html) · [Interactive samples](site/library.html) · [Showcase template](skills/everything-christmas/assets/showcase.html) · [Optical guide](skills/everything-christmas/references/optical.md) · [Painted and 3D options](skills/everything-christmas/references/storybook-workflow.md)
 
-## Three levels of festive
+## Use this build
 
-| Level | What changes |
-|---|---|
-| **Minimal** | Your widget as it is, with nothing Christmas about it. |
-| **Medium** | One part is repainted as a small storybook scene. A progress ring becomes a wreath, a bar becomes a paper chain, a kettle icon becomes a kettle. It has quiet motion and a touch reply of its own. |
-| **Festive** | The card itself is wrapped in painted paper or cloth (velvet, tartan, kraft, knit, gilt and more), with snow on its edge and a sprig on its corner. |
+Download [everything-christmas.zip](everything-christmas.zip). For folder installs, keep `SKILL.md` directly inside `everything-christmas/`.
 
-Contrast is checked at every level.
+- **Claude** — Enable code execution in Settings → Capabilities. Upload the ZIP in Customize → Skills.
+- **ChatGPT** — If [Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) is available in your workspace, select Add → Upload from your computer and choose the ZIP.
+- **Claude Code** — Extract into `.claude/skills/` in the project or load this repository with `claude --plugin-dir .`.
+- **Codex** — Extract into `.agents/skills/` in the project.
+- **Other agents** — Place the extracted folder in the directory your agent uses for Agent Skills.
 
-## What it does with an image
+Start a new session, attach a screenshot and ask for a Christmas version at all three levels. Screenshots supply visible content. The agent simulates missing interactions locally.
 
-1. **Analyse** the image: the widgets in it, their sizes, type, colours and data, and the one part that carries the meaning.
-2. **Rebuild** each widget exactly, then **run the visual test**. A script presses every card and photographs it at rest, held down and after release. It also checks text size, contrast and touch targets, and lays it all out beside your original image.
-3. **Improve** the plain version with care: spacing, hierarchy, contrast, missing states. It keeps what makes the design yours.
-4. **Make it festive** at the level you ask for, or all three.
-5. **Test again.**
-6. **Showcase**: a page with nothing but the widgets on a plain grey ground and three words above them: Minimal, Medium, Festive. Choosing one morphs every widget into that version on a spring.
+For phone layouts, the [Optical guide](skills/everything-christmas/references/optical.md) covers responsive screen sizing and animated parts for quantities, messages and charts.
 
-There is also a **painted 3D option**. The repainted part becomes a real lit three.js object, given a gouache finish so it looks made rather than plastic. Every 3D object answers a touch with its own flourish: snow from the cold ones, coins from the money ones, notes from the musical ones, confetti, marshmallows, sparks.
+## Illustrations
 
-![Each widget answers a touch in its own way](docs/touch.jpg)
+Search the [offline catalog](skills/everything-christmas/assets/optical/catalog.html) by subject or task. The catalog has 81 decorative drawings and 29 stateful ones. Open any of the 110 drawings and press Play to preview its motion. Use Change on a stateful drawing to try another value. Open a drawing to copy its key or save its transparent SVG. The [usage guide](skills/everything-christmas/references/illustrations.md) covers state mapping, scale and code examples.
 
-## Install
+## Development
 
-### Claude Code
+The ZIP contains only [the skill folder](skills/everything-christmas/). Keep review screenshots and generated demos outside the archive. Match both plugin versions, rebuild the ZIP, then run the visual check from the repository root with Node, Playwright and Chromium.
 
-Inside a Claude Code session:
-
-```
-/plugin marketplace add tantannguyenai/everything-christmas
-/plugin install everything-christmas@everything-christmas
+```sh
+node skills/everything-christmas/scripts/runtest.js skills/everything-christmas/assets/showcase.html --out runtest
 ```
 
-Or from a terminal:
+Inspect `runtest/sheet.png` and `runtest/report.json`. Test each primary action separately and check that switching levels preserves state. Use `--phone` to audit control sizes, overflow and selector overlap at 320 and 390 px and `--control` to select a specific control.
 
-```
-claude plugin marketplace add tantannguyenai/everything-christmas
-claude plugin install everything-christmas@everything-christmas
-```
-
-Then start a new session.
-
-You can also copy `skills/everything-christmas` into `~/.claude/skills/` (just for you) or into `.claude/skills/` of a project (for everyone working in it). If you open a session in a clone of this repository, the skill is already there.
-
-### Claude apps (web and desktop)
-
-Download [`everything-christmas.zip`](everything-christmas.zip). In Claude, open Customize, then Skills, and upload it (code execution must be on in Settings, Capabilities). Then start a new chat.
-
-## Try it
-
-Start a new session and drop in a screenshot of any widget:
-
-> Make this a Christmas widget
-
-> Turn these into festive widgets at all three levels and put them in a showcase
-
-> Make this music player festive, the Festive version, with the 3D option
-
-The skill also triggers on "make it festive", "holiday version", "add some magic" and similar requests, and works on single controls: buttons, switches, sliders, steppers.
-
-## What's inside
-
-```
-skills/everything-christmas/
-  SKILL.md              the method, the rules and the workflow from image to showcase
-  references/           painting, motion, controls, levels, widget sizes, 3D, 87 worked examples
-  assets/
-    village.js          the storybook painter (brush filter, scenes, pieces)
-    craft.js            38 hand-finished controls, idle motions, touch flourishes, levels, the morph
-    wrap.js, tex/       the Festive papers and cloth
-    showcase.html       the showcase website template
-    example.html        a small starter page
-    three.min.js, shade.js, gl3d.js   the painted-3D option, with 20 worked recipes
-  scripts/runtest.js    the visual run test (Playwright)
-```
-
-The visual test needs Node and Playwright with Chromium (`npm i playwright && npx playwright install chromium`, if they are not already there).
+- `node site/build.cjs /tmp/landing.html` creates an offline landing page with the current ZIP embedded. The carousel is a separate demo.
+- `node skills/everything-christmas/scripts/export-optical.js /tmp/plates` exports the default drawings as SVG.
 
 ## Credits
 
-`three.min.js` is a subset of [three.js](https://threejs.org) r187, MIT License, © 2010–2026 three.js authors.
+[Allo license](skills/everything-christmas/assets/optical/Allo-OFL.txt). `three.min.js` is a subset of [three.js](https://threejs.org) r187, MIT License, © 2010–2026 three.js authors.

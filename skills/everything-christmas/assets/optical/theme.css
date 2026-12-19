@@ -1,0 +1,60 @@
+@font-face{font-family:Allo;src:url(AlloVariableFriendly.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Allo;src:url(Allo-SemiBoldOblique.woff2) format('woff2');font-weight:600;font-style:italic;font-display:swap}
+.eco-board,.eco-card{
+ --eco-milk:#fffaf0;--eco-ink:#100f15;--eco-paper:#fffaf0;--eco-red:#fa3222;--eco-berry:#610d22;--eco-blue:#173be7;--eco-ice:#98d6ff;
+ --eco-pink:#ff8fc5;--eco-hot:#fe35b5;--eco-mint:#3df2bf;--eco-pine:#004537;--eco-gold:#ffee37;
+ --eco-navy:#0b2052;--eco-inset:20px;--eco-gap:12px;--eco-type:Allo,system-ui,sans-serif;
+}
+.eco-board{margin:0;min-height:100svh;background:#f4f4f5;color:#100f15;font:520 15px/1.2 var(--eco-type);
+ display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:36px;padding:40px 12px;box-sizing:border-box}
+.eco-levels{display:flex;background:white;box-shadow:0 1px 4px #0001;border-radius:32px;padding:4px;gap:2px}
+.eco-levels button,.eco-card button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;touch-action:manipulation}
+.eco-levels button{height:44px;min-width:86px;padding:0 17px;border-radius:26px;letter-spacing:.012em;transition:background .18s,color .18s}
+.eco-levels [aria-checked=true]{color:white;background:#141318}
+.eco-grid{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;max-width:1040px;width:100%}
+.eco-card{position:relative;isolation:isolate;box-sizing:border-box;border-radius:24px;overflow:hidden;flex:none;
+ font:550 15px/1.15 var(--eco-type);background:var(--eco-paper);color:var(--eco-ink);letter-spacing:.012em;
+ box-shadow:0 5px 14px -8px #23172f30,0 1px 2px #23213008}
+.eco-card *{box-sizing:border-box}
+.eco-card button{padding:0;min-height:44px;min-width:44px}
+.eco-card button:active:not(:disabled){scale:.97}
+.eco-card button:disabled{opacity:.5;cursor:default}
+.eco-board :focus-visible,.eco-card :focus-visible{outline:3px solid #1386ff;outline-offset:-3px}
+.eco-card [hidden]{display:none!important}
+.eco-number{font-variant-numeric:tabular-nums;font-weight:760;line-height:.96;letter-spacing:.004em}
+.eco-art{pointer-events:none;display:block;width:100%;height:100%;overflow:hidden}
+.eco-pageleaf,.eco-zzz{opacity:0}
+.eco-doze .eco-zzz{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .eco-flame,.eco-tongue{animation:eco-flicker .73s ease-in-out alternate infinite;transform-origin:0 -8px}
+ .eco-express{animation:eco-cross 15s linear -7.5s infinite}
+ .eco-comet,.eco-rocker{animation:eco-rock 4s ease-in-out infinite alternate}
+ .eco-rocker{transform-origin:0 56px}
+ .eco-doze .eco-snoozer{animation:eco-rest 2s ease-in-out infinite alternate}
+ .eco-offscreen .eco-art *{animation-play-state:paused!important}
+}
+@keyframes eco-flicker{to{transform:scale(.94,1.09) skewX(6deg)}}
+@keyframes eco-cross{from{transform:translateX(-330px)}to{transform:translateX(350px)}}
+@keyframes eco-rock{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes eco-rest{to{transform:scale(1.015,1.03)}}
+@media(max-width:640px){
+ .eco-board{padding:24px 0;gap:24px}.eco-grid{gap:16px}
+ .eco-levels button{padding:0 10px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.eco-board *{transition:none!important}.eco-card button:active:not(:disabled){scale:1}}
+/* Full phone galleries. The level picker owns a row outside the scrolling region. */
+.eco-board.eco-phones {
+  height:100vh;height:100dvh;min-height:0;padding:0;gap:0;
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+  align-items:stretch;justify-items:center;
+}
+.eco-phones .eco-levels {position:static;margin:12px auto}
+.eco-phones .eco-grid {
+  align-content:flex-start;align-items:flex-start;min-height:0;max-width:none;
+  padding:4px 0 24px;box-sizing:border-box;overflow:auto;scroll-padding-block:4px;
+}
+.eco-phones .eco-card {width:min(100%,var(--eco-source-width,393px));container-type:inline-size}
+@media(max-width:400px) {
+  .eco-phones .eco-levels {margin:7px auto}
+  .eco-phones .eco-levels button {min-width:80px}
+}

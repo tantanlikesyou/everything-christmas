@@ -8,8 +8,8 @@
     {
       "name": "everything-christmas",
       "source": "./",
-      "description": "Turn any widget, card, control or screenshot into an interactive Christmas version: painted storybook style, minimal, medium and festive versions, a visual run test and a showcase website.",
-      "version": "1.1.0"
+      "description": "Turn screenshots and widgets into interactive Christmas UI with original Optical illustrations, responsive motion and a Minimal, Medium and Festive showcase. Includes painted storybook and 3D options.",
+      "version": "1.8.0"
     }
   ]
 }

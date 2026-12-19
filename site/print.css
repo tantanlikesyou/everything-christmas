@@ -1,0 +1,137 @@
+#bite{position:absolute;inset:5% 0 7% 29%;border-radius:45%}
+#cookies .copy{pointer-events:none}
+.imprint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#ec-belt .press{display:block;padding:0;isolation:isolate;background:var(--stock);color:var(--inkcolor);box-shadow:0 8px 16px -8px #2d17395c}
+#ec-belt .press:after{display:none}
+.face{position:absolute;inset:0;isolation:isolate;padding:13px;line-height:1.04;font-size:15px;font-weight:550;letter-spacing:.006em;background:var(--stock)}
+.face strong{display:block;font-size:30px;margin-top:3px;font-weight:570;letter-spacing:.006em}
+.face .detail{font-size:13px}
+.press-activity strong,.press-lock strong,.press-advent strong,.press-sleep strong,.press-screen strong,.press-depth strong,.press-cups strong{font-size:22px}
+.press-activity .detail{display:block;margin-top:11px;line-height:1.35;font-size:12px;width:56px}
+.press-nap .detail,.press-bake .detail{display:grid;place-items:center;background:#fff3d9;color:#111d50;border-radius:50%;width:25px;height:25px;font-size:12px;margin-top:4px}
+.press-bake .detail{font-size:20px}
+.press-music .legend,.press-clock .legend{position:absolute;bottom:9%;width:100%;left:0;text-align:center}
+.press-clock .legend{bottom:7%}
+.press-calendar strong{font-size:54px}
+.press-kettle .imprint{left:11%;top:9%;width:90%;height:90%}
+.press-weather .imprint{height:88%;top:12%}
+.press-lights strong{font-size:23px}
+.press-mail .legend{font-size:14px}
+.fleck{display:block;position:absolute;pointer-events:none;width:12px;height:12px;z-index:8;background:currentColor;clip-path:polygon(50% 0,60% 39%,100% 50%,60% 61%,50% 100%,40% 60%,0 50%,40% 40%)}
+@keyframes rock{0%,100%{transform:translate(-5px,0) rotate(-7deg)}50%{transform:translate(5px,0) rotate(7deg)}}
+@keyframes trainride{from{transform:translateX(-330px)}to{transform:translateX(350px)}}
+@keyframes arc{0%,100%{transform:translate(-11px,4px) rotate(-3deg)}50%{transform:translate(7px,-6px) rotate(2deg)}}
+@keyframes stride{to{transform:rotate(13deg)}}
+@keyframes kindle{to{transform:scale(.93,1.13) skewX(6deg)}}
+@keyframes rest{to{transform:scale(1.02,1.06)}}
+@keyframes swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.rocker{animation:rock 4.3s ease-in-out infinite;transform-origin:0 55px}
+.express{animation:trainride 15s linear -7.5s infinite}
+.comet,.postcard{animation:arc 5s ease-in-out infinite;transform-origin:60% 54%}
+.gallop{animation:stride 1.3s ease-in-out infinite alternate}
+.flame,.steam{animation:kindle .77s ease-in-out infinite alternate;transform-origin:0 -12px}
+.steam{transform-origin:0 -58px}
+.doze .snoozer{animation:rest 2s ease-in-out infinite alternate;transform-origin:0 43px}
+.pendant{animation:swing 3.6s ease-in-out infinite alternate;transform-origin:0 -52px}
+.biscuit{transform-box:fill-box;transform-origin:center}
+body:has(#music[aria-pressed=true]) .v0{transform:translateY(var(--song0,0px))}
+body:has(#music[aria-pressed=true]) .v1{transform:translateY(var(--song1,0px))}
+.wing{transform-origin:-13px 3px}
+body:has(#music[aria-pressed=true]) .v0 .wing{transform:rotate(var(--beak0,0deg))}
+body:has(#music[aria-pressed=true]) .v1 .wing{transform:rotate(var(--beak1,0deg))}
+body.all .board{display:block;width:100%;padding:0}
+body.all main>*:not(.ec-demo),.all .ec-controls,.all .pair[aria-hidden=true]{display:none!important}
+body.all main .ec-demo{display:block;width:100%;height:auto;background:none;overflow:visible;border-radius:0}
+.all #ec-window,.all #ec-stage,.all #ec-belt{display:block;width:100%;overflow:visible;margin:0;padding:0;mask:none;touch-action:auto;cursor:default;zoom:1!important}
+.all #ec-belt{display:grid;grid-template-columns:repeat(auto-fit,170px);padding:24px 0;justify-content:center;gap:17px;max-width:1340px;margin:auto;will-change:auto}
+.all #ec-belt .pair{margin:0}
+@media(max-width:560px){.all #ec-belt{gap:10px;zoom:min(1,calc(100vw / 365px))!important}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+
+
+body{background:#faf9f6;color:#fffaf0}
+.board{--gap:clamp(7px,.81vw,12px)}
+.board>*{border-radius:clamp(13px,1.5vw,22px)}
+.board header{background:#100f15;color:#fffaf0}
+.paper header h1{color:inherit;letter-spacing:.006em;font-size:7.38cqw;font-weight:770;line-height:.98}
+header em{color:#ff9bc5}
+header h1,header p{margin-left:5.8cqw}
+header p{width:45%;color:inherit;font-size:3.23cqw;line-height:1.2;letter-spacing:.006em}
+.board footer{background:#ff8fc5;color:#100f15;gap:4.3cqw}
+.board footer:before,.board footer:after{display:none}
+.board footer h2{font-size:5.8cqw;font-weight:665}
+.ec-agents button{width:21cqw;font-weight:555}
+.board .ec-demo{background:#f8d3e0}
+.board .ec-demo:before{opacity:.54;background:repeating-conic-gradient(from 18deg at 50% 120%,#fff5ef 0 7deg,transparent 7deg 14deg);mask-image:linear-gradient(to top,black,transparent 90%)}
+#ec-transform,#agent .ec-download{background:#141118;color:#fff;border:0;box-shadow:0 2px 4px #2000111f}
+#ec-pause{background:#fff;color:#100f15;border:none}
+#train{background:#172da6}
+#sleigh{background:#fa3222}
+#lights{background:#ff8fc5;color:#110e16}
+.switch{background:#151219;box-shadow:none}
+.switch:before{background:#ffee37}
+#lights[aria-checked=false]{background:#a9aed1}
+#lights[aria-checked=false] .switch{background:#464562}
+#music{background:#004537;color:#fffaf0}
+.track .disc{background:#fffaf0;color:#004537}
+#music .track{font-size:5.4cqw;font-weight:570}
+#cat{background:#0b2052;cursor:pointer}
+#alps{background:#ffb2d4;color:#100f15}
+#bird{background:#173be7;color:#fffaf0}
+#cookies{--stock:#ffee37;background:var(--stock);color:#100f15}
+#knit .imprint{width:400%;height:100%}
+#train .copy{top:3cqw;gap:0}
+#train strong{font-size:9cqw;font-weight:650}
+#train #date{font-size:2.52cqw}
+#sleigh strong,#alps strong{font-weight:690}
+#sleigh .copy{top:5cqw}
+.face{font-weight:585;padding:14px;line-height:1.04}
+.face strong{font-weight:690;letter-spacing:.006em}
+#ec-belt .press{box-shadow:0 5px 10px -6px #35142f45;border-radius:18px}
+.press-clock .legend{bottom:6%}
+.press-screen strong{font-size:21px}
+.press-calendar .face{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0}
+.press-calendar .legend{font-size:14px;position:absolute;top:12.2%;color:#100f15}
+.press-calendar strong{font-size:64px;line-height:.9;color:#fffaf0;letter-spacing:.006em;transform:translateY(8px);font-weight:810}
+.press-tasks .imprint{top:0}
+.press-activity .detail{line-height:1.18}
+.press-activity strong{font-size:20px}
+.press-nap .detail,.press-bake .detail{font-size:14px}
+.press-bake .detail{font-size:21px}
+.press-air strong,.press-bake strong{font-size:38px}
+.press-cups strong{font-size:24px}
+.press-mail .legend{display:block;text-align:center}
+.press-bake .detail{margin-top:1px}
+.cut body{background:#f8f5ee}
+.cut .board header{background:#acc9ee;color:#0b2052}
+.cut header em{color:#ac0e2e}
+.cut .board .ec-demo{background:repeating-linear-gradient(90deg,#dfeafa 0 4.5%,#f5f8ff 4.5% 9%)}
+.cut .board .ec-demo:before{display:none}
+.cut #ec-transform{background:#c01636}
+.cut #train{background:#163780}
+.cut #sleigh{background:#610d22}
+.cut #lights{background:#acc9ee}
+.cut #music{background:#ffb2cb;color:#610d22}
+.cut #music .disc{background:#610d22;color:#fff}
+.cut #bird{background:#c01636}
+.cut #alps{background:#acc9ee}
+.cut #cat{background:#234c98}
+.cut #cookies{--stock:#ffca84}
+.cut .board footer{background:#fff9e9}
+.cut .press-calendar .legend{top:32%;color:#610d22}
+.cut .press-calendar strong{font-size:55px;color:#c01636;transform:translateY(21px)}
+.cut .press-calendar .imprint{top:0}
+body.all main .ec-demo,.cut body.all main .ec-demo{background:transparent}
+.all .ec-demo:after,.all .ec-demo:before{display:none}
+.all .board .ec-demo{min-height:100vh;align-content:center}
+.all #ec-stage{touch-action:auto!important}
+@media(max-width:395px){.all #ec-belt{zoom:.87!important}}
+@media(max-width:330px){.all #ec-belt{zoom:.8!important}}
+.lower{transform-origin:29px -29px}
+body:has(#music[aria-pressed=true]) .v0 .lower{transform:rotate(var(--beak0,0deg))}
+body:has(#music[aria-pressed=true]) .v1 .lower{transform:rotate(var(--beak1,0deg))}
+.zzz{opacity:0}
+.doze .zzz{opacity:1;animation:floatnote 2s ease-in-out infinite alternate}
+body:has(#music[aria-pressed=true]) .notes{animation:floatnote .7s ease-in-out infinite alternate}
+@keyframes floatnote{to{translate:0 -8px}}
+@media(max-width:480px){header p{font-size:3.65cqw;width:47%}.paper header h1{font-size:7.28cqw}}

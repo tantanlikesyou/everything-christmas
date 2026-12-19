@@ -760,3 +760,36 @@ body.eco-phones.excerpt{display:block;height:374px;min-height:0;padding:0;margin
  html:has(.excerpt)::view-transition-new(root){animation:unveil-app .52s cubic-bezier(.25,.8,.3,1) both;mix-blend-mode:normal}
 }
 @keyframes unveil-app{from{clip-path:circle(0% at 55% 55%)}to{clip-path:circle(82% at 55% 55%)}}
+
+/* The landscape demo lives in an 800 × 563 inner display. */
+body.duo.eco-phones.embedded{padding:0;min-height:0;height:100vh;overflow:hidden}
+.duo.embedded.eco-phones .eco-grid{width:800px;height:563px;border-radius:0;box-shadow:none}
+body.duo.eco-phones .eco-grid .eco-card{width:800px;max-width:none;height:563px!important}
+.duo :is(.status,.trial-bar){padding:0 34px;height:52px}
+.duo [data-app=headspace] .trial-view{
+  background:radial-gradient(ellipse 100% 210px at 35% 565px,var(--c4) 99.8%,transparent 100%),
+    radial-gradient(ellipse 125% 605px at 65% 825px,var(--c3) 99.85%,transparent 100%),
+    radial-gradient(ellipse 100% 450px at 44% 552px,var(--c2) 99.85%,transparent 100%),var(--c1)
+}
+.duo .hs-close{top:55px;right:18px}
+.duo .hs-head{width:50%;top:157px;font-size:20px}
+.duo .hs-head h1{font-size:46px;line-height:1.16;margin:10px 0 25px}
+.duo .hs-controls button{font-size:17px}
+.duo [data-app=headspace] .hs-play{left:74%;top:249px;width:44%;gap:28px}
+.duo .hs-play .hs-disc{width:88px;height:88px}
+.duo [data-level=festive] .hs-play .trial-art{height:213px;width:284px}
+.duo .hs-track{top:414px;left:54px;right:54px;font-size:17px}
+.duo .hs-tools{top:492px;left:17%;right:17%}
+.duo .trial-sheet{width:60%;margin:auto auto 0}
+.duo .td-list{height:348px;padding-inline:50px}
+.duo .td-items{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+.duo [data-level=festive] .td-list{padding-right:365px}
+.duo [data-level=festive] .td-items{display:block}
+.duo [data-app=todoist][data-level=festive] .td-list .trial-art{position:absolute;top:103px;right:35px;width:295px;height:261px}
+.duo .eco-card footer{height:66px}
+.duo .projection{position:absolute;top:55px;left:0;width:393px;container-type:inline-size}
+.duo .accounts{position:absolute;top:69px;left:394px;right:0}
+.duo [data-app=wealthfront][data-level=festive] .screen{background:linear-gradient(90deg,#0b2052 393px,var(--eco-paper) 393px)}
+.duo .azbody{height:378px;padding:0 58px}
+.duo .azhead input{flex:1}
+.duo [data-level=festive] .gifts{width:155px}

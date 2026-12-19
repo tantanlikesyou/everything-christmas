@@ -281,10 +281,12 @@ function motionTile(mode,arrow){
   function spotlight(){
     // Each print has its own paper and ink. Leave room for the silhouette's motion.
     const scenes=[
+      ['santa','#ffb6d6'],['reindeerTeam','#ffdd65'],['santaSleigh','#9ae9cf'],
       ['bear','#152f90'],['hare','#ffb6d6'],['ornaments','#101429'],['stag','#ffdd65'],
       ['gingerbread','#a2daff'],['hound','#a0efca'],['turntable','#ffa2ce'],['fir','#570f34'],
       ['locomotive','#ffa98b'],['whale','#b6b0ff'],['accordion','#9ae9cf'],['gondola','#ffd3e7'],
       ['guard','#ffdd65'],['musicBox','#b2c2ff'],['squirrel','#a6dbff'],['chime','#ffb6d6'],
+      ['chimney','#bcbaff'],['santaMail','#a2daff'],['santaSack','#ffa98b'],
       ['owl','#ffde7d'],['van','#adeacb'],['poinsettia','#ffb6d6'],['dove','#10296d'],
       ['robin','#ffc19c'],['hearth','#bcbaff'],['camera','#ffdc63'],['festoon','#591239']
     ];
@@ -353,7 +355,7 @@ function motionTile(mode,arrow){
 
   function parade(){
     // Alternate keys between two lanes. Only visible pieces need an SVG rig.
-    const lead=['hare','locomotive','guard','hound','gingerbread','turntable','stag','fir',
+    const lead=['santa','reindeerTeam','hare','locomotive','guard','hound','gingerbread','turntable','stag','fir',
       'bear','gondola','sled','whale','jumper','chime','poinsettia','squirrel','owl','hearth',
       'chalet','ribbon','skate','pudding','camera','van','fox','musicBox','mitten','wreathCheck'];
     const keys=[...new Set([...lead,...motion.keys])];

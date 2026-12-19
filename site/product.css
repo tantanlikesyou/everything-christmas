@@ -938,3 +938,63 @@ html.paused #instrument::before{transition:none}
 @media(min-width:761px) and (max-width:960px) and (max-height:620px){
  .demo [data-edition] .hero-paper .print-ne{width:16vw}
 }
+
+/* Santa flies behind the hanging ornaments, above the app picker. */
+.paper-flight{inset:0;opacity:var(--flight,0)}
+.paper-flight svg{
+  --span:clamp(62px,75svh - 235px,min(31vw,40svh));
+  position:absolute;width:var(--span);left:50%;top:max(16px,min(12.2svh - 30px,17svh - 52px));
+  translate:-50% -50%;transform:rotate(13deg);
+}
+@keyframes sleigh-pass{
+  from{translate:calc(-50% - 50vw - var(--span) * .8) -50%}
+  to{translate:calc(-50% + 50vw + var(--span) * .8) -50%}
+}
+@keyframes sleigh-arc{
+  0%,100%{transform:translateY(21svh) rotate(12deg)}
+  15%{transform:translateY(18svh) rotate(-4deg) scale(.86)}
+  35%{transform:translateY(0) rotate(10deg) scale(.88)}
+  50%{transform:translateY(4px) rotate(13deg)}
+  60%{transform:translateY(0) rotate(16deg)}
+  71%{transform:translateY(clamp(3svh,18svh - 65px,6svh)) rotate(36deg) scale(.78)}
+  85%{transform:translateY(17svh) rotate(21deg) scale(.86)}
+}
+@keyframes deer-stride{from{rotate:var(--stride)}to{rotate:calc(-1 * var(--stride))}}
+@keyframes sleigh-spark{from{scale:.25}to{scale:1.1}}
+@media(prefers-reduced-motion:no-preference){
+  .flying .paper-flight svg{animation:sleigh-pass 9s cubic-bezier(.3,.46,.7,.54) -1.4s infinite,
+    sleigh-arc 9s ease-in-out -1.4s infinite}
+  .flying .eco-stride{animation:deer-stride .36s ease-in-out var(--lag) infinite alternate}
+  .flying .eco-twinkle{animation:sleigh-spark .56s ease-in-out infinite alternate}
+  .paper-flight g:nth-child(even)>.eco-twinkle{animation-delay:-.56s}
+}
+@media(min-width:761px){
+  [data-edition=stripes] .print-nw svg{transform-origin:top left}
+  [data-edition=stripes] .print-ne svg{transform-origin:top right}
+  [data-edition=stripes] :is(.print-nw,.print-ne) svg{scale:calc(1 - var(--flight,0) * .32)}
+}
+@keyframes sleigh-mobile{
+  0%{transform:translate(-56vw,10px) rotate(3deg)}
+  40%{transform:translate(-5vw,2px) rotate(10deg)}
+  60%{transform:translate(5vw,-2px) rotate(13deg)}
+  100%{transform:translate(66vw,-6px) rotate(9deg)}
+}
+@media(max-width:760px){
+  [data-edition=stripes] .print-nw{opacity:calc(1 - var(--flight,0))}
+  .paper-flight{
+    --start:calc(4.5vw + 40px);
+    --end:calc(4.5vw + 98px);
+    mask-image:linear-gradient(90deg,transparent var(--start),black calc(var(--start) + 12px),
+      black calc(100% - var(--end) - 12px),transparent calc(100% - var(--end)));
+  }
+  .paper-flight svg{
+    --span:min(91vw - 152px,26svh);
+    left:calc(50% - 29px);top:clamp(36px,6.3svh,62px)
+  }
+}
+@media(max-width:760px) and (min-height:741px) and (max-height:965px){
+  .paper-flight svg{--span:min(91vw - 152px,21svh);top:5svh}
+}
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+  .flying .paper-flight svg{animation:sleigh-mobile 6.5s linear -2s infinite}
+}

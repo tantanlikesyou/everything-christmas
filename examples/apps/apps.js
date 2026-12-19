@@ -361,6 +361,32 @@ if(review){
   const origin=location.protocol==='file:'?'*':location.origin;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let paused=false,transition,revision=0;
+  const santa=args.has('santa');
+  let previous;
+  if(santa){
+   document.body.classList.add('duo');
+   grid.style.touchAction='pan-y pinch-zoom';
+   grid.style.userSelect='none';
+   let start,swiped=false;
+   grid.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary || e.button!==0)return;
+    swiped=false;
+    if(e.target.closest('input,textarea,[role=slider]'))return;
+    start={x:e.clientX,y:e.clientY,id:e.pointerId};
+   });
+   window.addEventListener('pointermove',e=>{
+    if(!start || start.id!==e.pointerId || !e.buttons)return;
+    const dx=e.clientX-start.x;
+    if(Math.abs(dx)<36 || Math.abs(dx)<Math.abs(e.clientY-start.y)*1.3)return;
+    swiped=true;
+    start=null;
+    parent.postMessage({type:'ec-santa-swipe',direction:Math.sign(dx)},origin);
+   });
+   for(const name of ['pointerup','pointercancel','blur'])window.addEventListener(name,()=>start=null);
+   grid.addEventListener('click',e=>{
+    if(swiped && e.detail){e.preventDefault();e.stopImmediatePropagation();swiped=false}
+   },true);
+  }
   for(const event of ['pointerdown','keydown','focusin']){
    grid.addEventListener(event,()=>parent.postMessage({type:'ec-interaction'},origin),true);
   }
@@ -371,11 +397,35 @@ if(review){
     if(paused)transition?.skipTransition();
     return;
    }
+   if(santa && e.data?.type==='ec-wipe'){
+    if(previous){
+     const {direction,progress}=e.data;
+     const amount=Math.max(0,Math.min(progress,1))*100+'%';
+     previous.style.clipPath=direction>0?'inset(0 0 0 '+amount+')':'inset(0 '+amount+' 0 0)';
+     if(progress>=1){previous.remove();previous=null}
+    }
+    return;
+   }
    if(e.data?.type!=='ec-excerpt')return;
    const {app,level}=e.data;
    if(!order.includes(app)||!Number.isInteger(level)||!modes[level])return;
    const changed=review.value!==app;
    transition?.skipTransition();
+   if(santa){
+    previous?.remove();
+    previous=null;
+    // Only the outgoing pixels are disposable. Keep the live app and its state.
+    if(!changed && e.data.wipe && !paused){
+     previous=grid.cloneNode(false);
+     previous.append(grid.querySelector('article:not([hidden])').cloneNode(true));
+     previous.inert=true;
+     previous.style.cssText='position:fixed;inset:0;margin:auto;pointer-events:none;z-index:10;box-shadow:none';
+     document.body.append(previous);
+    }
+    if(changed)pick(app);
+    demo.select(modes[level]);
+    return;
+   }
    if(changed)pick(app);
    const current=++revision;
    const paint=()=>{if(current===revision)demo.select(modes[level])};

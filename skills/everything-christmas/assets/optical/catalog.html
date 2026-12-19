@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optical illustrations</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1600px;padding:0 clamp(14px,3.4vw,56px) 64px;background:#faf9f5;color:#19161a;font:550 16px/1.23 Allo,system-ui;letter-spacing:.012em}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:26px 0 20px}
+h1{font-size:clamp(26px,3.5vw,44px);margin:0 auto 0 0;letter-spacing:-.025em}
+output{font-size:16px;color:#59535b;vertical-align:middle}
+button,select,input,a{color:inherit;font:inherit;letter-spacing:inherit;border:0;background:transparent;padding:0}
+select,button,a{cursor:pointer}
+input,select,.action{border-radius:26px;min-height:44px;background:white;box-shadow:0 0 0 1px #24162424 inset;padding:0 16px;max-width:100%;min-width:0}
+input{width:226px}
+a.action{display:inline-flex;align-items:center;text-decoration:none;background:#181518;color:white}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:22px 14px}
+main button{text-align:left;min-width:0}
+main button:hover{text-decoration:underline;text-underline-offset:4px}
+figure{aspect-ratio:1.26;margin:0 0 10px;border-radius:15px;display:grid;place-items:center}
+dialog figure svg.eco-art{overflow:visible;width:86%}
+figure svg.eco-art{width:91%;height:auto}
+main span{padding-left:3px}
+dialog{max-width:min(440px,95vw);width:100%;border:0;border-radius:22px;background:#faf9f5;padding:18px;color:inherit}
+dialog::backdrop{background:#17121899}
+footer{flex-wrap:wrap}nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2{font-size:23px;margin:0}
+#close{font-size:26px;width:44px;height:44px}
+code{font-size:14px}
+p{color:#48424b}
+body:has(dialog[open]){overflow:hidden}
+:focus-visible{outline:3px solid #173be7;outline-offset:3px}
+@media(max-width:900px){h1{width:100%}input{flex:1 0 100%}select{flex:1}header{padding:17px 0}}
+@media(max-width:390px){footer .action{padding-inline:8px;font-size:13px}}
+@media(max-width:550px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}main button{font-size:14px}select,.action{padding-inline:11px;font-size:15px}figure{border-radius:12px}}
+</style>
+<header><h1>Illustrations <output aria-live="polite"></output></h1><input type="search" placeholder="Search by use or name" aria-label="Search illustrations"><select id="category" aria-label="Category"><option value="">All categories</option></select><select id="type" aria-label="Type"><option value="">All types</option><option value="Static">Decorative</option><option>Interactive</option></select></header>
+<main></main>
+<dialog><nav><h2></h2><button id="close" aria-label="Close">×</button></nav><figure></figure><code></code><p></p><footer><button class="action" id="replay" hidden>Play</button><button class="action" id="state">Change</button><button class="action" id="copy">Copy key</button><a class="action">Save SVG</a></footer></dialog>
+<script src="art.js"></script>
+<script src="library.js"></script>
+<script src="extra.js"></script>
+<script src="prints.js"></script>
+<script src="catalog.js"></script>
+<script src="performance.js"></script>
+<script>
+const O=ChristmasOptical,C=O.catalog,q=s=>document.querySelector(s),sheet=q('dialog'),search=q('input'),cat=q('#category'),type=q('#type');
+const paper=['#ffb4cf','#ffdd80','#a4eed2','#a4d7ff','#ffbba6','#cfc0ff'];
+const colors=new Map(C.items.map((x,j)=>[x.key,x.dark?'#15307e':paper[(j*5+Math.floor(j/7))%paper.length]]));
+for(const c of new Set(C.items.map(x=>x.category)))cat.add(new Option(c,c));
+let player;
+const replay=q('#replay');
+function show(x){
+ const fig=q('dialog figure'),link=q('dialog a'),copy=q('#copy');
+ fig.style.background=colors.get(x.key);
+ const state=q('#state');
+ state.hidden=!x.interactive;
+ let value=x.sample,playing=false;
+ function paint(user=false){
+   player?.destroy();
+   fig.innerHTML=x.source==='extra'?O.extra.draw(x.key,value,playing):C.draw(x.key,value);
+   player=O.performance.mount(fig,x.key);
+   const svg=fig.innerHTML;
+   if(user)player.play();
+   link.download=x.key+'.svg';
+   link.href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg width="600" height="450" ').replaceAll(/var\(--eco-paper,[^)]+\)/g,'#fffaf0'));
+ }
+ state.onclick=()=>{
+   const count=({fir:6,festoon:6,hare:3,gingerbread:3,gondola:4,stag:4,chef:2,carton:2,latch:6,ornaments:2,stocking:1,robin:1,key:1,seal:1,wreathCheck:1,chime:1,pudding:1})[x.key]||4;
+   value=((Math.round(value*count)+1)%(count+1))/count;
+   playing=!playing;paint(true);
+ };
+ paint();q('h2').textContent=x.label;q('code').textContent=x.source+'.js / '+x.key;
+ q('p').textContent=(x.interactive?'Interactive':'Decorative')+' · '+x.category+' · '+x.width+' px+';
+
+ copy.textContent='Copy key';copy.onclick=async()=>{try{await navigator.clipboard.writeText(x.key);copy.textContent='Copied'}catch{copy.textContent=x.key;const range=document.createRange();range.selectNodeContents(copy);getSelection().removeAllRanges();getSelection().addRange(range)}};
+ replay.hidden=false;
+ replay.onclick=()=>{player.stop();player.play(1,true)};
+ sheet.showModal();
+}
+sheet.onclose=()=>{player?.destroy();player=null;replay.onclick=null;q('dialog figure').replaceChildren()};
+q('#close').onclick=()=>sheet.close();
+function update(){
+ const list=C.search(search.value).filter(x=>(!cat.value||x.category===cat.value)&&(!type.value||(x.interactive===(type.value==='Interactive'))));
+ q('output').textContent=list.length;
+ const main=q('main');main.replaceChildren();
+ for(const item of list){
+ const btn=document.createElement('button');btn.innerHTML='<figure style="background:'+colors.get(item.key)+'">'+C.draw(item.key)+'</figure><span>'+item.label+'</span>';btn.onclick=()=>show(item);main.append(btn)
+ }
+ if(!list.length)main.textContent='No results';
+}
+search.oninput=cat.onchange=type.onchange=update;update();
+</script></html>

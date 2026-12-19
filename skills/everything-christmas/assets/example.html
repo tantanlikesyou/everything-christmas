@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas storybook starter</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="optical/theme.css">
+<style>
+.eco-reading{width:170px;height:170px;--eco-paper:white;font-family:system-ui,sans-serif}
+.eco-reading button{position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:16px;text-align:left}
+.eco-reading.vf-high :is(.hd,.sub){color:var(--vf-mute)}
+.eco-reading[data-level=original] .bau,.eco-reading:not([data-level=original]) .mark{display:none}
+.hd{font-size:14px;font-weight:500;color:#66666D}
+.big{font:600 52px/1 system-ui,sans-serif;letter-spacing:-.03em;margin-top:auto;font-variant-numeric:tabular-nums}
+.sub{font-size:13px;color:#66666D;margin-top:2px}
+/* the one part that differs: a 44px ring in Original, a 44px bauble in Medium and Festive */
+.mark{position:absolute;right:16px;top:16px;width:44px;height:44px}
+.mark circle{fill:none;stroke-width:5}
+.bau{position:absolute;right:16px;top:8px;width:44px;height:54px;overflow:visible;transform-origin:50% 4px}
+.bau .lit{opacity:var(--k,0);transition:opacity .8s}
+</style>
+</head>
+<body class="eco-board">
+<nav id="vs" class="eco-levels" role="radiogroup" aria-label="Version"></nav>
+<main class="eco-grid"></main>
+<script src="village.js"></script>
+<script src="craft.js"></script>
+<script src="optical/levels.js"></script>
+<script>
+function reading(card) {
+  const goal = 30, C = 2 * Math.PI * 19.5;
+  let n = 12;
+  card.classList.add('eco-reading');
+  card.innerHTML = `<button type="button">
+    <span class="hd">Reading</span><strong class="big"></strong><span class="sub">of 30 pages</span>
+    <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5" stroke="#ECECEE"/><circle class="pr" cx="22" cy="22" r="19.5" stroke="#111" stroke-linecap="round" stroke-dasharray="${C}" transform="rotate(-90 22 22)"/></svg>
+    <svg class="bau vm-sway" style="--a:2deg;--d:5.3s" viewBox="0 0 44 54" aria-hidden="true">
+         <g filter="url(#vbrushS)"><path d="M22 1v6" stroke="#C9A24B" stroke-width="1.2"/><rect x="18" y="6" width="8" height="5" rx="1.4" fill="#D9A94E"/><circle cx="22" cy="31" r="20" fill="#E1E5F5"/></g>
+         <g class="lit"><circle cx="22" cy="31" r="38" fill="url(#vhalo)"/><circle cx="22" cy="31" r="20" fill="url(#vwin)"/></g>
+         <ellipse cx="15" cy="22" rx="5" ry="3" fill="#fff" opacity=".8" transform="rotate(-35 15 22)"/></svg>
+  </button>`;
+  const bauble = card.querySelector('.bau');
+  function render() {
+    card.querySelector('.big').textContent = n;
+    card.querySelector('.pr').style.strokeDashoffset = C * (1 - n / goal);
+    bauble.style.setProperty('--k', n / goal);
+  }
+  card.querySelector('button').onclick = () => {
+    n = n >= goal ? 0 : Math.min(goal, n + 6);
+    render();
+    if (card.dataset.level !== 'original') Craft.swing(bauble, 9);
+  };
+  render();
+  return level => Craft.level(card, level === 'festive' ? 'high' : 'medium', {theme:'snow'});
+}
+ChristmasOptical.showcase([reading], location.hash.slice(1));
+</script>
+</body>
+</html>

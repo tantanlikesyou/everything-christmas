@@ -1,0 +1,11 @@
+@keyframes pressRoll{to{transform:rotate(360deg)}}
+@keyframes pressBob{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+@keyframes pressLift{0%{transform:translateY(3px)}65%{transform:translateY(-5px)}100%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:no-preference){
+ [data-playing=true] .eco-reel{animation:pressRoll 2.3s linear infinite}
+ [data-playing=true] .eco-nod{animation:pressBob 1.8s ease-in-out infinite}
+ [data-playing=true] .eco-note{animation:pressLift 1.8s ease-in-out infinite}
+ [data-playing=true] .eco-note:last-child{animation-delay:-.9s}
+}
+
+.eco-art{display:block;pointer-events:none;width:100%;height:100%}

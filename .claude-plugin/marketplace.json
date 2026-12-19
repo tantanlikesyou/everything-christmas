@@ -1,0 +1,15 @@
+{
+  "name": "everything-christmas",
+  "owner": {
+    "name": "tantanlikesyou"
+  },
+  "description": "Everything Christmas: a skill that turns any widget into an interactive Christmas one.",
+  "plugins": [
+    {
+      "name": "everything-christmas",
+      "source": "./",
+      "description": "Turn screenshots and widgets into interactive Christmas UI with original Optical illustrations, responsive motion and a showcase with Original, Medium and Festive. Includes painted storybook and 3D options.",
+      "version": "1.8.19"
+    }
+  ]
+}

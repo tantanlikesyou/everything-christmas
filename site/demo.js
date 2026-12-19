@@ -12,7 +12,7 @@ function mountWidget(widget, index, state = {}, copies = []) {
   stage.append(pair);
   const cards = [...pair.querySelectorAll('.w')];
   const changed = () => copies.forEach(copy => {
-    copy.renders.forEach((render, i) => render(copy.pair === pair && i === Number(festive)));
+    copy.renders.forEach((render, i) => render(copy.pair === pair && copy.cards[i].parentElement.classList.contains("cur")));
   });
   const renders=[widget.build(cards[0],{state,changed,festive:false}),Press.mount(index,cards[1],cards[0],state,changed)];
   renders.forEach(render => render(false));
@@ -74,7 +74,20 @@ function refresh(){connections.forEach(fn=>fn())}
 document.addEventListener('click',refresh);setInterval(refresh,500);
 const size=new ResizeObserver(([entry])=>{
  const {width,height}=entry.contentRect;
- const scale=Math.min(1.31,Math.max(.86,(height-148)/170),width<565?1.04:width/645);
+ if (document.body.dataset.bento === 'carousel') {
+   stage.style.zoom = Math.min(2.15, Math.max(1.13, width / 742), height / 245);
+   stage.style.setProperty('--pitch','204px');
+   return;
+ }
+ if (document.body.dataset.flight) {
+   const scale = Math.min(1.19,(height-104)/183, width<550 ? 1.08 : width/612);
+   stage.style.zoom = scale;
+   stage.style.setProperty('--pitch',Math.max(201,width/scale/3)+'px');
+   return;
+ }
+ const scale=document.body.dataset.bento==='widgets' && width<565 ?
+   Math.min(1.1,(height-110)/170) :
+   Math.min(1.31,Math.max(.86,(height-148)/170),width<565?1.04:width/645);
  stage.style.zoom=scale;
  stage.style.setProperty('--pitch',Math.max(215,width/scale/3)+'px')
 });

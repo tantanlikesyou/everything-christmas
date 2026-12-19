@@ -1,3 +1,9 @@
+const players=new WeakMap();
+function appPlayer(slot,key){
+ const svg=slot.querySelector('svg.eco-art');
+ if(!players.has(svg))players.set(svg,ChristmasOptical.performance.mount(slot,key));
+ return players.get(svg);
+}
 (()=>{
 'use strict'
 const O=ChristmasOptical,{red,blue,ice,pink,gold,pine,milk,navy,brown,mint,black,green,hot}=O.palette
@@ -95,7 +101,7 @@ ${nav([['home','Home'],['user','Account'],['cart','Cart',icon('cart',27)+'<b>0</
   $('.box').innerHTML=festive()?svg(pack(49,53,1,-8,fill('fir'),red),100,90):svg(pack(48,52,1,9,fill('bar'),'#015e7a'),96,88)
   $('.gifts').innerHTML=festive()?O.prints.draw('cart'):''
  }
- function update(delta){quantity=Math.max(0,Math.min(99,quantity+delta));paint();if(festive())O.performance.mount($('.gifts'),'cart').play();motion.pop($('.primary b'));motion.pop(get('cart'));if(!minimal())$('.screen').querySelectorAll('.eco-present').forEach((p,i)=>motion.play(p,[{translate:'0 -14px',rotate:'-14deg'},{translate:'0 4px',rotate:'8deg'},{translate:'0',rotate:'0deg'}],480,'0 0',i*55))}
+ function update(delta){quantity=Math.max(0,Math.min(99,quantity+delta));paint();if(festive())appPlayer($('.gifts'),'cart').play();motion.pop($('.primary b'));motion.pop(get('cart'));if(!minimal())$('.screen').querySelectorAll('.eco-present').forEach((p,i)=>motion.play(p,[{translate:'0 -14px',rotate:'-14deg'},{translate:'0 4px',rotate:'8deg'},{translate:'0',rotate:'0deg'}],480,'0 0',i*55))}
  on.add=()=>update(1)
  on.cart=()=>show('Cart',quantity?shirt+'\n$'+(12.99*quantity).toFixed(2)+'\n'+btn('minus','Remove one','−')+' '+quantity+' '+btn('plus','Add one','+'):'Your cart is empty.')
  on.minus=()=>{update(-1);on.cart()};on.plus=()=>{update(1);on.cart()}
@@ -137,18 +143,21 @@ ${nav([['home','Home'],['compass','Explore'],['transfer','Transfers'],['gift','R
   const label=age===26?'$7,084 today':(age===92?'$420M':y>354.8?'≈$7K':'≈$'+Math.round((355-y)/123*420)+'M')+' net worth at '+age
   $('[data-key=info] span').textContent=label;slider.setAttribute('aria-valuetext',label)
   const ink=f?gold:'#504db1',cx=Math.min(393-(f?65:34),Math.max(f?133:78,x))
-  const marker=dot(x,y,4,ink)+line('M'+x+' '+y+'V'+(y-28),ink,2)
+  const inset=document.body.classList.contains('excerpt')
+  const start=inset?24:6,goal=inset&&minimal()?Math.max(24,Math.min(369,x)):x
+  const marker=dot(x,y,4,ink)+line('M'+x+' '+y+'L'+goal+' '+(y-28),ink,2)
   const plain=(u,v,goal)=>at(dot(0,0,16,goal?'#5ac5ab':ink)+dot(0,0,14,'white')+at(line(icons[goal?'spark':'wallet'],navy,2),-7,-7,.62),u,v)
   const toy=O.create({blue:f?red:'#42318b',ice:f?milk:'#a6ccfa',red:f?pink:'#504db1',gold:f?gold:'#de87c6'})
   const horse=at(anim(toy.pony(),'horse'),cx,y-(f?50:38),f?.56:.32,-8)
-  const hills=O.stars(milk,[[140,208,9],[83,272,5],[226,185,6],[272,238,10],[190,251,4]])+O.trees(16,350,37,ice)+O.trees(79,350,24,ice)+times(13,j=>{const [a,b]=samples[4+j*2];return dot(a,b+9,3,[pink,mint,gold][j%3])})
+  const hills=anim(O.stars(milk,[[140,208,9],[83,272,5],[226,185,6],[272,238,10],[190,251,4]]),'twinkles')+O.trees(16,350,37,ice)+O.trees(79,350,24,ice)+times(13,j=>{const [a,b]=samples[4+j*2];return dot(a,b+9,3,[pink,mint,gold][j%3])})
   if(f&&!$('.trail').firstChild)$('.trail').innerHTML=O.library.draw('fir',1); if(!f)$('.trail').replaceChildren()
-  $('.cursor').innerHTML=svg((f?hills:plain(6,327,false)+line('M6 343V355',ink,2))+marker+(minimal()?plain(x,y-28,true):line('M'+x+' '+(y-28)+'L'+cx+' '+(y-22),ink,1.5,'stroke-dasharray="3 4"')+horse),393,394)
+  const wallet=inset&&x<65?'':plain(start,327,false)+line('M'+start+' 343V355',ink,2)
+  $('.cursor').innerHTML=svg((f?hills:wallet)+marker+(minimal()?plain(goal,y-28,true):line('M'+x+' '+(y-28)+'L'+cx+' '+(y-22),ink,1.5,'stroke-dasharray="3 4"')+horse),393,394)
  }
  slider.oninput=draw;slider.onchange=()=>{const horse=$('.eco-horse');if(!horse)return;
  motion.rotate(horse,[-12,9,-6,4,-2,0],1180,'0 60px');
  motion.rotate(horse.firstElementChild,[-24,16,-9,6,0],1020,'48px 9px');
- if(festive())O.performance.mount($('.trail'),'fir').play()}
+ if(festive())appPlayer($('.trail'),'fir').play()}
  on.goals=on.info=()=>show('Goals',$('[data-key=info] span').textContent+'\n\nToday · $7,084\nAge 92 · $420M')
  accounts.forEach(([key,title,info,balance])=>on[key]=()=>show(title,balance+'\n'+info))
  on.home=()=>{slider.value=92;draw()}
@@ -222,7 +231,7 @@ function shell(card,name,html){
    if(mode==='minimal'){slot.replaceChildren();return}
    const subject=mode==='medium'?key:(key==='turntable'?'bear':'hare');
    slot.innerHTML=O.catalog.items.find(x=>x.key===subject).source==='extra'?O.extra.draw(subject,fraction,active):O.library.draw(subject,fraction);
-   controller=O.performance.mount(slot,subject);
+   controller=appPlayer(slot,subject);
    if(action)controller.play();
  }
  return {q,open,choose,bind,dismiss,share,draw};
@@ -237,6 +246,8 @@ function headspace(card){
   <div class="hs-tools">${['share','info','output','settings'].map((key,i)=>button(['Share','About','Audio output','Playback speed'][i],'hs-'+key,icon(key,22,2.2))).join('')}</div>`);
  const range=q('.hs-track input'),play=q('.hs-play');
  const time=seconds=>Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+ const durations=document.body.classList.contains('excerpt')?[180,300,600]:[276,300,600];
+ range.max=durations[0];
  let playing=false,timer=0,start,elapsed=33,speed=1;
  function paint(action=false,progressOnly=false){
   play.setAttribute('aria-label',playing?'Pause':'Play');
@@ -267,7 +278,7 @@ function headspace(card){
  range.oninput=()=>{elapsed=+range.value;start=performance.now();if(elapsed>=range.max)run(false);else paint()};
  bind('.hs-close',()=>{run(false);choose('Perspective',['Resume','Restart'],i=>{if(i===1)elapsed=0;run(true)})});
  bind('.hs-guide',()=>choose('Meditation',['Andy','Unguided'],i=>{q('.hs-guide img').hidden=!!i;q('.hs-guide span').textContent=i?'Unguided':'Andy'}));
- bind('.hs-length',()=>choose('Duration',['3 mins','5 mins','10 mins'],i=>{q('.hs-length span').textContent=[3,5,10][i]+' mins';range.max=[276,300,600][i];elapsed=0;run(false)}));
+ bind('.hs-length',()=>choose('Duration',['3 mins','5 mins','10 mins'],i=>{q('.hs-length span').textContent=[3,5,10][i]+' mins';range.max=durations[i];elapsed=0;run(false)}));
  bind('.hs-share',()=>share('Perspective · '+q('.hs-guide span').textContent+' · '+q('.hs-length span').textContent));
  bind('.hs-info',()=>open('Perspective','<p>Meditation · '+time(+range.max)+'</p><p>Silent playback preview</p>'));
  bind('.hs-output',()=>choose('Audio output',['This device · Silent preview']));
@@ -328,7 +339,15 @@ const opt=ChristmasOptical;
 const order=['amazon','wealthfront','headspace','todoist'];
 const review=document.querySelector('select');
 const args=new URLSearchParams(location.search);
-const demo=opt.showcase(order.map(k=>opt.appMounts[k]),location.hash.slice(1)||'festive');
+// The unstyled app is the original screen in the product comparison.
+const excerpt=args.has('embed') && args.has('excerpt');
+const initial=excerpt || location.hash==='#original' ? 'minimal' : location.hash.slice(1)||'festive';
+if(excerpt)document.body.classList.add('excerpt');
+const demo=opt.showcase(order.map(k=>opt.appMounts[k]),initial);
+if(args.has('embed')){
+ document.body.classList.add('embedded');
+ document.querySelector('#vs button').textContent='Original';
+}
 if(review){
  const grid=document.querySelector('main');
  function pick(key){
@@ -339,4 +358,84 @@ if(review){
  }
  pick(order.includes(args.get('app'))?args.get('app'):order[0]);
  review.onchange=()=>pick(review.value);
+ if(excerpt || (args.has('embed') && args.has('comparison'))){
+  document.querySelector('.chooser').style.display='none';
+  const modes=['minimal','medium','festive'];
+  const origin=location.protocol==='file:'?'*':location.origin;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=false,transition,revision=0;
+  for(const event of ['pointerdown','keydown','focusin']){
+   grid.addEventListener(event,()=>parent.postMessage({type:'ec-interaction'},origin),true);
+  }
+  addEventListener('message',e=>{
+   if(e.source!==parent || e.origin!==location.origin)return;
+   if(e.data?.type==='ec-motion'){
+    paused=e.data.paused;
+    if(paused)transition?.skipTransition();
+    return;
+   }
+   if(e.data?.type!=='ec-excerpt')return;
+   const {app,level}=e.data;
+   if(!order.includes(app)||!Number.isInteger(level)||!modes[level])return;
+   const changed=review.value!==app;
+   transition?.skipTransition();
+   if(changed)pick(app);
+   const current=++revision;
+   const paint=()=>{if(current===revision)demo.select(modes[level])};
+   if(!changed && !paused && !reduced.matches && document.startViewTransition &&
+      grid.querySelector('article:not([hidden])').dataset.level!==modes[level]){
+    transition=document.startViewTransition(paint);
+   }else paint();
+  });
+ }
+
+}
+
+// Share the illustration rig with real interactions and never start app actions.
+if(args.has('embed') && args.has('animate')){
+ const roles={
+   wealthfront:['.trail','fir'],amazon:['.gifts','cart'],
+   headspace:['.trial-art','bear'],todoist:['.trial-art','hare']
+ };
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let visible=false,paused=false,timer,playing;
+ function rest(){
+   clearTimeout(timer);
+   playing?.stop();
+   playing=null;
+   document.body.classList.remove('ambient');
+ }
+ function schedule(delay=320){
+   rest();
+   const card=document.querySelector('article:not([hidden])[data-level="festive"]');
+   if(!visible || document.hidden || reduced.matches || paused || !card)return;
+   const [selector,key]=roles[card.dataset.app];
+   function perform(){
+     const slot=card.querySelector(selector);
+     if(slot?.querySelector('svg.eco-art')){
+       playing=appPlayer(slot,key);
+       playing.play(.88);
+     }
+     document.body.classList.add('ambient');
+     timer=setTimeout(perform,4700);
+   }
+   timer=setTimeout(perform,delay);
+ }
+ new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;
+   schedule();
+ }).observe(document.body);
+ new MutationObserver(records=>{
+   if(records.some(r=>r.target.matches('article')))schedule();
+ }).observe(document.querySelector('main'),{subtree:true,attributes:true,attributeFilter:['hidden','data-level']});
+ addEventListener('message',e=>{
+   if(e.source!==parent || e.origin!==location.origin || e.data?.type!=='ec-motion')return;
+   paused=e.data.paused;
+   schedule();
+ });
+ document.addEventListener('visibilitychange',()=>schedule());
+ reduced.addEventListener('change',()=>schedule());
+ for(const event of ['pointerdown','keydown','input']){
+   document.addEventListener(event,()=>schedule(3600),true);
+ }
 }

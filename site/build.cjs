@@ -12,7 +12,9 @@ function embed(file) {
   return 'data:' + type + ';base64,' + read(file).toString('base64');
 }
 const {version} = require('../.claude-plugin/plugin.json');
+// The standalone board has no sibling product page or app frames.
 const html = source('index.html')
+  .replace(/<script data-site-route>[\s\S]*?<\/script>/, '')
   .replace('<head>', () => '<head>\n<!--' + source('../skills/everything-christmas/assets/optical/Allo-OFL.txt') + '-->\n')
   .replace(/<link rel="stylesheet" href="([^"]+)">/g, (_,file) =>
     '<style>' + source(file).replace(/url\(([^()\s]+)\)/g, (_,asset) => 'url(' + embed(asset) + ')') + '</style>')

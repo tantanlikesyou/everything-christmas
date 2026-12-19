@@ -141,11 +141,114 @@ const Movement=(()=>{
   case 'mail':rotate(first('.seal'),[0,380,360],820,'0 7px');break;
   }
  }
+ // One gesture per visit. Child controls and the moving carousel share the tile's
+ // boundary, so passing between cards never retriggers a whole scene.
+ function tileFeedback(head){
+  const board=head.closest('.board'),pause=$('ec-pause');
+  const hover=matchMedia('(any-hover: hover)');
+  const enabled=()=>!reduced.matches && pause.dataset.paused!=='true';
+  const reset=[];
+  function watch(tile,gesture){
+   let inside=false;
+   function update(){
+    const on=enabled() && (inside || tile.matches(':focus-visible,:has(:focus-visible)'));
+    if(on===tile.classList.contains('bc-over'))return;
+    tile.classList.toggle('bc-over',on);
+    if(on)gesture();
+   }
+   tile.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='touch'||!hover.matches||e.buttons)return;
+    inside=true;update();
+   });
+   function leave(){inside=false;update()}
+   tile.addEventListener('pointerleave',leave);
+   tile.addEventListener('pointercancel',leave);
+   tile.addEventListener('focusin',update);
+   tile.addEventListener('focusout',()=>queueMicrotask(update));
+   reset.push(leave);
+  }
+  function stop(){
+   if(enabled())return;
+   reset.forEach(leave=>leave());
+   each(board,'header svg *, .bc-flurry svg, .bc-glints svg, .bc-postmark *, .bc-frames svg.eco-art, #music svg *',node=>active.get(node)?.cancel());
+  }
+  reduced.addEventListener('change',stop);
+  new MutationObserver(stop).observe(pause,{attributeFilter:['data-paused']});
+  function shine(root,selector){
+   each(root,selector,(node,i)=>{
+    node.style.transformBox='fill-box';
+    play(node,[{scale:'1',rotate:'0deg'},{scale:'.6',rotate:'15deg'},
+     {scale:'1.5',rotate:'65deg'},{scale:'1',rotate:'90deg'}],560,'center',i*48,'ease-in-out')
+   });
+  }
+
+  watch(head,()=>{
+   const horse=head.querySelector('.eco-toy');
+   if(horse){
+    rotate(horse,[0,16,-8,4,-2,0],1190,'0px 63px');
+    rotate(horse.firstElementChild,[0,-21,11,-6,0],810,'48px 9px',85);
+    shine(head,'.eco-art > g:nth-child(-n+7) > path');
+   }else wind(head);
+  });
+  const demo=board.querySelector('.ec-demo');
+  watch(demo,()=>{
+   // Snow blows up from the two banks. Keep the active card and controls clear.
+   each(demo,'.bc-flurry > svg',(node,i)=>{
+    const x=(i%2?1:-1)*(12+i%4*6),rise=28+i%5*10;
+    play(node,[
+     {translate:'0 6px',rotate:'0deg',opacity:0},
+     {translate:x+'px -'+rise*.7+'px',rotate:'38deg',opacity:1,offset:.38},
+     {translate:-x*.5+'px -'+rise+'px',rotate:'83deg',opacity:.9,offset:.68},
+     {translate:-x+'px -'+rise*.68+'px',rotate:'120deg',opacity:0}
+    ],840+i%4*72,'center',i%5*47,'ease-out');
+   });
+  });
+  const phone=$('bc-phone');
+  watch(phone,()=>{
+   each(phone,'.bc-glints > svg',(node,i)=>{
+    play(node,[{scale:'0',opacity:0,rotate:'-30deg'},{scale:'1.2',opacity:1,rotate:'0deg',offset:.38},
+     {scale:'.75',opacity:1,rotate:'30deg',offset:.62},{scale:'0',opacity:0,rotate:'60deg'}],
+     670,'center',i*76,'ease-out');
+   });
+  });
+  const footer=board.querySelector('footer');
+  watch(footer,()=>{
+   shine(footer,'.bc-postmark > g:not(:first-child) > path');
+   each(footer,'.bc-postmark path',(line,i)=>{
+    play(line,[{strokeDashoffset:'0'},{strokeDashoffset:'-1.4'}],540,'0 0',i*45,'ease-in-out');
+   });
+  });
+
+  const reel=$('bc-gallery');
+  watch(reel,()=>{
+   each(reel,'[data-art] > svg.eco-art',(art,i)=>{
+    play(art,[{scale:'1'},{scale:'1.09',offset:.38},{scale:'.985',offset:.77},{scale:'1'}],
+      540,'center',i*24,'ease-in-out');
+   });
+  });
+  const music=$('music');
+  watch(music,()=>{
+   if(music.getAttribute('aria-pressed')==='true')return;
+   each(music,'.voice',(bird,i)=>{
+    const delay=i*135;
+    rotate(bird,[0,-4,9,-3,0],710,'0 25px',delay);
+    rotate(bird.querySelector('.wing'),[0,20,-10,12,0],630,'-13px 3px',delay);
+    rotate(bird.querySelector('.lower'),[0,24,0,17,0],520,'29px -29px',delay+90);
+   });
+   play(music.querySelector('.notes'),[
+    {translate:'0 0',rotate:'0deg'},{translate:'0 -10px',rotate:'12deg'},
+    {translate:'0 2px',rotate:'-6deg'},{translate:'0 0',rotate:'0deg'}
+   ],740,'100px 34px',115,'ease-in-out');
+  });
+  // Hand the beaks and wings back to the live score on the first click.
+  music.addEventListener('click',()=>each(music,'.voice,.wing,.lower,.notes',el=>active.get(el)?.cancel()));
+ }
  function install(){
   const head=css('header'),button=head.querySelector('.nudge');
   button.onclick=e=>wind(head,e.clientX>head.getBoundingClientRect().right-85?-1:1);
   let last=0;
-  button.onpointermove=e=>{if(e.pointerType==='mouse'&&Math.abs(e.movementX)>2&&performance.now()-last>660){last=performance.now();wind(head,Math.sign(e.movementX))}};
+  if(document.body.dataset.flight)tileFeedback(head);
+  else button.onpointermove=e=>{if(e.pointerType==='mouse'&&Math.abs(e.movementX)>2&&performance.now()-last>660){last=performance.now();wind(head,Math.sign(e.movementX))}};
   for(const [id,key] of [['train','train'],['sleigh','sleigh'],['alps','alps'],['lights','lights'],['cookies','bake']]){
    $(id).addEventListener('click',()=>requestAnimationFrame(()=>respond($(id),key)))
   }

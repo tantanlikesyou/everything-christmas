@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Everything Christmas Skill</title>
 <link rel="icon" href="data:,">
+<script data-site-route>
+  // The product page embeds this board at ?layout=carousel.
+  const route = new URLSearchParams(location.search);
+  const boardLayout = ['board','carousel','widgets','apps','star','snow'].includes(route.get('layout'));
+  if (!boardLayout && !route.has('all') && !route.has('new') && location.hash !== '#festive') {
+    location.replace('product.html' + location.search + location.hash);
+  }
+</script>
 <link rel="stylesheet" href="widgets.css">
 <link rel="stylesheet" href="gallery.css">
 <link rel="stylesheet" href="tiles.css">
@@ -12,6 +20,7 @@
 <link rel="stylesheet" href="board.css">
 <link rel="stylesheet" href="print.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="bento.css">
 </head>
 <body>
 <main class="board">
@@ -82,7 +91,7 @@
 <p>For Codex, use <code>.agents/skills/</code> in your project. For GitHub Copilot, use <code>.github/skills/</code>.</p>
 <p>Visual tests require Node, Playwright and Chromium.</p>
 </div>
-<a class="ec-download" href="../everything-christmas.zip" download="everything-christmas.zip">Download v1.8.0 (.zip)</a>
+<a class="ec-download" href="../everything-christmas.zip" download="everything-christmas.zip">Download v1.8.17 (.zip)</a>
 </dialog>
 <script src="ink.js"></script>
 <script src="knit.js"></script>
@@ -92,4 +101,11 @@
 <script src="movement.js"></script>
 <script src="press.js"></script>
 <script src="demo.js"></script>
+<script src="../skills/everything-christmas/assets/optical/art.js"></script>
+<script src="../skills/everything-christmas/assets/optical/library.js"></script>
+<script src="../skills/everything-christmas/assets/optical/prints.js"></script>
+<script src="../skills/everything-christmas/assets/optical/extra.js"></script>
+<script src="../skills/everything-christmas/assets/optical/catalog.js"></script>
+<script src="../skills/everything-christmas/assets/optical/performance.js"></script>
+<script src="bento.js"></script>
 <script src="carousel.js"></script></body></html>

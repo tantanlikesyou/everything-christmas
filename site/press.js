@@ -34,7 +34,7 @@ const Press=(()=>{
  function frame(now){
  requestAnimationFrame(frame);if(document.hidden||reduced.matches||now-last<32)return;
  const dt=Math.min(.07,(now-last)/1000);last=now;
- if(!document.body.classList.contains('all'))drawKnit(dt);
+ if(!document.body.classList.contains('all') && document.body.dataset.bento!=='carousel')drawKnit(dt);
  if(!playing)return;
  const t=audio.currentTime-songOrigin;
  const j=notes.findIndex(n=>n.at<=t&&t<n.at+n.duration);
@@ -105,6 +105,7 @@ const Press=(()=>{
  function render(touched){
  const token=[s.index,s.n,j===1?$('time').textContent+!!end:j===2?playing:j===3?cookies+'-'+bites:j===5?lit:j===7?letters.length:j===19?$('days').textContent:''].join('/');
  if(token===previous)return;previous=token;
+ el.dataset.pose=s.index||0;
  const [art,title,num,detail]=print(j,s);
  if(graphic!==art){draw(face,art);graphic=art}
  face.querySelector('.legend').textContent=title;face.querySelector('strong').textContent=num??'';face.querySelector('.detail').innerHTML=detail||'';

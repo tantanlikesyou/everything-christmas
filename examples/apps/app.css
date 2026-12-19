@@ -704,3 +704,59 @@
 .eco-card[data-app=amazon][data-level=festive] .azbody [data-key=more]{margin-top:-3px}
 .eco-card[data-app=amazon][data-level=festive] .azshare{padding-top:27px}
 }
+
+/* Keep the live app and version switcher available inside the bento. */
+body.eco-phones.embedded {background:transparent;display:flex;flex-direction:column;align-items:center;gap:18px;justify-content:center}
+.embedded .chooser {display:contents}
+.embedded .chooser select {display:none}
+.embedded.eco-phones .eco-grid {padding:0;flex:none;overflow:hidden;width:393px;height:852px;border-radius:44px;box-shadow:0 0 0 6px #131322,0 0 0 8px #69687d,0 22px 45px -15px #0005}
+.embedded.eco-phones #vs {order:-1;margin:0 0 12px;font-size:20px}
+.embedded.eco-phones #vs button {font-size:20px;min-height:52px;min-width:115px}
+.embedded .eco-card {border-radius:0}
+
+@media(prefers-reduced-motion:no-preference){
+ .ambient [data-level=festive] .eco-horse{transform-origin:0px 60px;animation:toy-rock 4.7s ease-in-out infinite}
+ .ambient [data-level=festive] .eco-horse>path:first-child{transform-origin:48px 9px;animation:toy-tail 4.7s ease-in-out infinite}
+ .ambient .eco-twinkles>*,.ambient .cursor svg>circle[r="3"]{transform-box:fill-box;transform-origin:center;animation:tree-lights 2.8s ease-in-out infinite}
+ .ambient .cursor svg :is(.eco-twinkles>*,circle[r="3"]):nth-child(2n){animation-delay:-.66s}
+ .ambient .cursor svg :is(.eco-twinkles>*,circle[r="3"]):nth-child(3n){animation-delay:-1.32s}
+ .ambient .cursor svg :is(.eco-twinkles>*,circle[r="3"]):nth-child(5n){animation-delay:-2s}
+}
+@keyframes toy-rock{0%,63%,100%{rotate:0deg}10%{rotate:-6deg}25%{rotate:14deg}39%{rotate:-5deg}52%{rotate:4deg}}
+@keyframes toy-tail{0%,61%,100%{rotate:0deg}15%{rotate:12deg}29%{rotate:-22deg}42%{rotate:10deg}54%{rotate:-4deg}}
+@keyframes tree-lights{0%,65%,100%{opacity:1;scale:1}24%{opacity:.28;scale:.56}45%{opacity:1;scale:1.35}}
+
+/* Product hero. Keep the real screens' controls and confine each to one section. */
+body.eco-phones.excerpt{display:block;height:374px;min-height:0;padding:0;margin:0;overflow:hidden}
+.excerpt .chooser,.excerpt :is(.status,.trial-bar,.hs-close,.hs-tools,.trial-nav,.accounts,footer,.td-top div,.td-add){display:none!important}
+.excerpt.eco-phones .eco-grid{display:block;width:393px;height:374px;margin:0;border-radius:0;box-shadow:none}
+.excerpt.eco-phones .eco-card{width:393px;max-width:none;height:374px!important;overflow:hidden}
+.excerpt .projection{height:374px;position:relative;border:0}
+.excerpt .projection .net{padding-top:32px}
+.excerpt .projection :is(.guide,.ticks){top:-20px}
+.excerpt .projection input{top:157px}
+
+.excerpt [data-app=headspace] .trial-view{
+ background:radial-gradient(ellipse 144% 180px at 50% 464px,var(--c4) 99.6%,transparent 100%),
+ radial-gradient(ellipse 170% 365px at 50% 536px,var(--c3) 99.8%,transparent 100%),
+ radial-gradient(ellipse 235% 475px at 50% 546px,var(--c2) 99.8%,transparent 100%),var(--c1)
+}
+.excerpt .hs-head{top:17px}
+.excerpt .hs-head>div:first-child{display:none}
+.excerpt [data-app=headspace] .hs-head h1{font-size:31px;margin:0 auto 5px;line-height:37px}
+.excerpt [data-app=headspace] .hs-play{top:197px;gap:5px;width:auto}
+.excerpt .eco-card[data-app=headspace][data-level] .hs-play .trial-art{width:158px;height:118px;translate:0}
+.excerpt [data-app=headspace] .hs-disc{width:56px;height:56px}
+.excerpt [data-app=headspace][data-level=minimal] .hs-disc{width:90px;height:90px}
+.excerpt .hs-track{top:295px}
+
+.excerpt [data-app=todoist] .td-top{height:66px;padding:18px 22px 0;text-align:left;font-size:31px}
+.excerpt [data-app=todoist] .td-list{height:auto;padding:0 18px;overflow:visible;position:static}
+.excerpt [data-app=todoist] .td-list h2{margin:0 4px 17px}
+.excerpt .eco-card[data-app=todoist][data-level] .td-list .trial-art{position:absolute;top:9px;right:22px;width:120px;height:90px;margin:0;background:none}
+.excerpt .trial-sheet{max-height:92%}
+@media(prefers-reduced-motion:no-preference){
+ html:has(.excerpt)::view-transition-old(root){animation:none;mix-blend-mode:normal}
+ html:has(.excerpt)::view-transition-new(root){animation:unveil-app .52s cubic-bezier(.25,.8,.3,1) both;mix-blend-mode:normal}
+}
+@keyframes unveil-app{from{clip-path:circle(0% at 55% 55%)}to{clip-path:circle(82% at 55% 55%)}}

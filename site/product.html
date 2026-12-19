@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everything Christmas Skill</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="product.css">
+<script>
+  if(new URLSearchParams(location.search).get('hero')!=='classic')document.documentElement.className='demo';
+</script>
+</head>
+<body id="top">
+<header aria-label="Everything Christmas">
+  <nav class="wrap" aria-label="Main">
+    <a href="#top" aria-label="Everything Christmas, back to top" class="mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 1 10 19h6L5 31h8L1 44h46L35 31h8L32 19h6Z"/><path fill="#fff9ef" d="M24 13q0 13 12 13-12 0-12 13 0-13-12-13 12 0 12-13"/></svg></a>
+    <a href="#features">Features</a><a href="#how">How it works</a>
+    <a class="cta" href="#install">Try the skill <span>↓</span></a>
+    <button id="motion" aria-label="Pause motion"></button>
+  </nav>
+  <div class="intro wrap">
+    <div class="headline">
+      <h1>Everything <em>Christmas</em></h1>
+      <p>Turn a screenshot into a working Christmas widget or app with one AI skill.</p>
+      <a href="#features" class="cta" id="try">Try it <span>↓</span></a>
+    </div>
+    <div id="live"></div>
+  </div>
+  <div id="valley" aria-hidden="true"></div>
+  <div id="sky" aria-hidden="true"></div>
+</header>
+<main>
+  <section id="features">
+    <div class="wrap split" id="levels">
+      <div class="copy">
+        <h2>Three levels <br>of Christmas</h2>
+        <p>Start with the original layout, add a seasonal touch, or go fully festive. Switch styles while the music plays.</p>
+      </div>
+      <div id="instrument">
+        <div id="player" data-level="2">
+          <div id="cover"></div>
+          <div class="track"><strong>Jingle Bells</strong><small>Music box</small></div>
+          <input aria-label="Song position" type="range" min="0" max="100" value="0" step=".1">
+          <div class="playback">
+            <button id="back" aria-label="Back five seconds"></button>
+            <button id="play" aria-label="Play Jingle Bells"></button>
+            <button id="forward" aria-label="Forward five seconds"></button>
+          </div>
+        </div>
+        <div id="styles" class="choices" role="group" aria-label="Christmas level">
+          <button>Original</button><button>Medium</button><button aria-pressed="true">Festive</button>
+        </div>
+      </div>
+    </div>
+    <section id="widgets" aria-labelledby="widgets-title" hidden>
+      <h2 id="widgets-title">Interactive <strong>widgets</strong></h2>
+    </section>
+    <div id="library">
+      <div class="wrap">
+        <h2><span id="count"></span> illustrations in motion</h2>
+        <p>Each drawing has its own animation. Tap one to play it.</p>
+      </div>
+      <div id="shelf"></div>
+      <a class="cta" href="../examples/motion.html">Browse illustrations <span>↗</span></a>
+    </div>
+  </section>
+  <section id="how" class="wrap split">
+    <div class="copy">
+      <h2>How it <strong>works</strong></h2>
+      <ol>
+        <li>Attach an app screenshot in a chat with the skill enabled.</li>
+        <li>Tell your agent what to keep and how festive to make it.
+          <button id="prompt"><span></span><b>Copy prompt</b></button>
+        </li>
+        <li>Open the HTML preview and try the controls. <span id="hint"></span></li>
+      </ol>
+    </div>
+    <div id="example">
+      <div class="picker"><button aria-label="Previous app">←</button><strong aria-live="polite">Wealthfront</strong><button aria-label="Next app">→</button></div>
+      <div class="phone"><iframe loading="lazy" title="Interactive Wealthfront example" data-src="../examples/apps/index.html?app=wealthfront&amp;embed&amp;animate"></iframe></div>
+    </div>
+  </section>
+  <section id="install">
+    <div class="wrap">
+      <div id="presents" hidden></div>
+      <h2>Tell your agent to turn <br><strong>everything <em>Christmas</em></strong></h2>
+      <div id="agents" class="choices" role="group" aria-label="Agent">
+        <button aria-pressed="true"><i></i>Claude</button><button><i></i>ChatGPT</button><button>Other agents</button>
+      </div>
+      <div id="agent-guide" class="guide" aria-live="polite">
+        <p>Paste into Claude with your screenshot.</p>
+        <p hidden>Paste into ChatGPT with your screenshot.</p>
+        <p hidden>Paste into your agent with your screenshot.</p>
+      </div>
+      <button class="cta copy-skill" id="copy-skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">Copy prompt</span></button>
+      <div class="prompt-links">
+        <button id="see-prompt" aria-haspopup="dialog">View prompt</button>
+        <a href="../everything-christmas.zip" download>Download ZIP ↓</a>
+      </div>
+      <dialog id="agent-prompt" aria-labelledby="agent-title">
+        <form method="dialog"><h3 id="agent-title">Claude prompt</h3><button aria-label="Close prompt">×</button></form>
+        <textarea aria-label="Prompt" readonly></textarea>
+        <button class="cta copy-skill" id="dialog-copy"><span aria-live="polite">Copy prompt</span></button>
+        <a class="help" href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Claude setup guide ↗</a>
+      </dialog>
+    </div>
+    <div class="trimmings" aria-hidden="true"></div>
+  </section>
+</main>
+<script src="../skills/everything-christmas/assets/optical/art.js"></script>
+<script src="../skills/everything-christmas/assets/optical/library.js"></script>
+<script src="../skills/everything-christmas/assets/optical/extra.js"></script>
+<script src="../skills/everything-christmas/assets/optical/prints.js"></script>
+<script src="../skills/everything-christmas/assets/optical/catalog.js"></script>
+<script src="../skills/everything-christmas/assets/optical/performance.js"></script>
+<script src="../skills/everything-christmas/assets/optical/motion.js"></script>
+<script src="product.js"></script>
+</body></html>

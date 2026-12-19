@@ -80,15 +80,15 @@
 <h2 id="ec-title"></h2>
 <div id="ec-claude" hidden>
 <p>Download the ZIP. In Claude, turn on code execution in Settings → Capabilities. Open Customize → Skills and upload the ZIP.</p>
-<details><summary>Claude Code</summary><p>Unzip the download into <code>.claude/skills/</code> in your project and start a new session.</p></details>
+<details><summary>Claude Code</summary><p>Run in your project folder<code>npx skills add tantanlikesyou/everything-christmas -a claude-code</code></p></details>
 </div>
 <div id="ec-chatgpt" hidden>
 <p>In ChatGPT, open Skills → Add → Upload from your computer. Select the ZIP and wait for the scan to finish.</p>
 <p><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">Skills availability</a> depends on your plan and workspace settings.</p>
 </div>
 <div id="ec-other" hidden>
-<p>Unzip the download. Place the <strong>everything-christmas</strong> folder in your agent’s skills directory, then start a new session.</p>
-<p>For Codex, use <code>.agents/skills/</code> in your project. For GitHub Copilot, use <code>.github/skills/</code>.</p>
+<p>For Codex, GitHub Copilot, or another supported agent, run this in your project folder.<code>npx skills add tantanlikesyou/everything-christmas</code></p>
+<p>For manual installation, unzip the download into your agent’s skills directory.</p>
 <p>Visual tests require Node, Playwright and Chromium.</p>
 </div>
 <a class="ec-download" href="../everything-christmas.zip" download="everything-christmas.zip">Download v1.8.19 (.zip)</a>

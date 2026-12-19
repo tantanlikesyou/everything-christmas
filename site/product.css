@@ -94,9 +94,6 @@ input{width:94%;accent-color:var(--red);cursor:pointer;height:24px}
 .phone{height:min(695px,161vw);position:relative}
 .phone iframe{height:996px;width:440px;border:0;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--zoom,.6))}
 #install{text-align:center;padding:112px 0 132px}
-#agents{margin:36px auto 24px}
-#agents i{mask:url(claude.svg) center/contain no-repeat;background:currentColor;width:22px;height:22px}
-#agents button:nth-child(2) i{mask-image:url(openai.svg)}
 .guide{max-width:535px;margin:auto;min-height:110px}
 .guide p{font-size:20px;text-wrap:balance}
 .trimmings{position:absolute;inset:0;overflow:hidden;z-index:-1}
@@ -153,17 +150,12 @@ html.paused #instrument::before{transition:none}
   #how .copy{max-width:490px}
   #example{width:100%}
   #install{padding:74px 0 90px}
-  #agents{margin:25px auto}
-  #agents button{font-size:15px;padding:0 11px;gap:5px}
-  #agents i{width:18px;height:18px}
   .guide p{font-size:17px}
   .guide{max-width:390px}
   .trimmings{display:none}
 }
 @media(max-width:380px){
   nav.wrap{gap:8px}
-  #agents button{font-size:14px;padding:0 8px}
-  #agents i{display:none}
   .choices button{padding:0 11px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -293,9 +285,6 @@ html.paused #instrument::before{transition:none}
 [data-gifts=wrapped] .cta{background:var(--cream);color:var(--ink)}
 [data-gifts=wrapped] .cta:hover{background:#ffe733}
 [data-gifts=wrapped] :focus-visible{outline-color:#ffe733}
-[data-gifts] #agents{background:var(--cream);color:var(--ink);margin:26px auto 22px}
-[data-gifts] #agents i{display:none}
-[data-gifts] #agents button:hover:not([aria-pressed=true]){background:#ffe1d6}
 /* Reserve space for the longest setup step so switching apps keeps both gifts still. */
 [data-gifts] .guide{display:grid;min-height:0;margin-bottom:24px}
 [data-gifts] .guide p{grid-area:1/1;max-width:26em;margin:auto}
@@ -356,8 +345,6 @@ html.paused #instrument::before{transition:none}
   .demo [data-gifts] .trimmings svg{width:min(34vw,150px);left:-6%}
   .demo [data-gifts] .trimmings svg+svg{left:auto;right:-6%}
   #presents{width:min(94%,420px,52svh);margin-bottom:30px}
-  [data-gifts] #agents{margin:24px auto 20px}
-  [data-gifts] #agents button{padding:0 clamp(9px,3vw,16px)}
   [data-gifts] .guide{margin-bottom:24px;max-width:22em}
   .gift-stars i{max-width:20px}
   .gift-stars i:nth-child(n+3){display:none}
@@ -514,25 +501,73 @@ html.paused #instrument::before{transition:none}
 
 /* Skill setup */
 #install h2{font-size:clamp(36px,min(6vw,8svh),84px);line-height:1.04;letter-spacing:0;text-wrap:balance}
+.terminal{
+  --mint:#79f4bd;
+  width:min(100%,520px);margin:clamp(18px,3svh,30px) auto 18px;
+  color:#fff9ed;background:#1d1724;border-radius:18px;
+  box-shadow:0 5px 0 #41132040,0 12px 28px #4113201f
+}
+#agents{
+  display:flex;align-items:center;justify-content:space-evenly;
+  background:#ffffff0d;border-radius:18px 18px 0 0;padding:0 10px
+}
+#agents::before{
+  content:"";width:10px;height:10px;border-radius:50%;background:#ff7067;
+  box-shadow:16px 0 #ffce54,32px 0 var(--mint);margin:0 42px 0 6px
+}
+#agents button{
+  min-height:46px;padding:0 10px;color:#c7c1cd;white-space:nowrap;
+  font-size:16px;font-weight:550;letter-spacing:0
+}
+#agents button:hover,#agents [aria-pressed=true]{color:#fff9ed}
+#agents [aria-pressed=true]{box-shadow:inset 0 -2px var(--mint)}
+.terminal button:focus-visible{outline-offset:-3px}
+.command{
+  display:flex;align-items:center;gap:12px;min-height:78px;padding:12px 16px 12px 24px;
+  text-align:left;font:500 21px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0
+}
+.command>span{color:var(--mint);user-select:none}
+#skill-command{font:inherit;user-select:all;overflow-wrap:anywhere}
+#skill-command.setup{font-size:clamp(13px,3.6vw,16px);line-height:1.5;text-wrap:balance}
+#skill-command::after{
+  content:"";display:inline-block;width:.5em;height:1.08em;margin-left:.18em;
+  vertical-align:-.16em;background:var(--mint)
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.paused) #skill-command::after{animation:terminal-blink 1.15s step-end infinite}
+}
+@keyframes terminal-blink{55%{opacity:0}}
+#copy-command{
+  position:relative;display:grid;place-items:center;margin-left:auto;flex:none;
+  width:44px;height:44px;border-radius:10px;color:#fff9ed
+}
+#copy-command:hover{background:#ffffff18}
+#copy-command svg{width:21px}
+#copy-command:not([data-copied=true]) svg>path,#copy-command[data-copied=true] g{display:none}
+#copy-command[data-copied=true]{color:var(--mint)}
+#copy-command span{position:absolute;right:0;bottom:100%}
+#copy-command span:not(:empty){
+  padding:5px 10px;white-space:nowrap;
+  background:#fff9ed;color:#1d1724;border-radius:8px;font:600 14px/1.3 Allo,system-ui
+}
+#install .guide code{font-size:.9em;letter-spacing:0}
+@media(max-width:580px){
+  #agents::before{display:none}
+  #agents{padding:0 4px}
+  #agents button{padding:0 3px;font-size:clamp(12px,3.8vw,16px)}
+  .command{padding:8px 6px 8px 14px;gap:7px;min-height:68px;font-size:clamp(14px,4.45vw,21px)}
+  #install .prompt-links{flex-wrap:wrap}
+}
 #install .guide{min-height:0;margin-bottom:20px}
 #install .guide p{font-size:clamp(16px,1.3vw,20px)}
 #install .prompt-links{display:flex;gap:22px;justify-content:center;align-items:center;margin-top:10px;font-size:16px}
 .prompt-links>*{padding:12px 0;text-decoration:underline;text-underline-offset:4px}
-#agent-prompt{margin:auto;width:min(92vw,580px);max-height:90svh;border:0;border-radius:28px;padding:24px;background:var(--cream);color:#3f1222;text-align:center}
-#agent-prompt::backdrop{background:#0c1924a8}
-#agent-prompt form{display:flex;align-items:center;justify-content:space-between}
-#agent-prompt h3{margin:0;font-size:25px;line-height:1.1}
-#agent-prompt form button{font:26px/44px system-ui;width:44px}
-#agent-prompt textarea{width:100%;height:clamp(140px,24svh,210px);resize:vertical;border-radius:14px;border:1px solid #3f122224;background:white;color:inherit;padding:16px;font:450 16px/1.46 Allo,system-ui;margin:16px auto;display:block}
-#dialog-copy.cta{background:#3f1222;color:var(--cream)}
-#dialog-copy span{font-family:inherit;transform:none}
 .demo #install[data-gifts=wrapped] #presents{width:min(84%,45svh,444px);margin-bottom:clamp(18px,3.5svh,40px)}
 .demo #install[data-gifts]{padding-block:clamp(54px,9svh,124px)}
 @media(max-width:760px){
  .demo #install[data-gifts]{padding-block:min(26vw,120px) max(25vw,96px)}
  #install h2{font-size:clamp(24px,8.15vw,50px)}
  #install .prompt-links{font-size:15px}
- #agent-prompt{padding:16px}
 }
 
 

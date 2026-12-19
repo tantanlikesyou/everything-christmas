@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Everything Christmas Skill</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="product.css">
+<link rel="stylesheet" href="product.css?v=d8c137bc8d">
 <link rel="stylesheet" href="hero.css">
 <link rel="stylesheet" href="world.css">
 <script>
@@ -80,24 +80,36 @@
     <div class="wrap">
       <div id="presents" hidden></div>
       <h2>Get the <strong>skill</strong></h2>
-      <div id="agents" class="choices" role="group" aria-label="Agent">
-        <button aria-pressed="true"><i></i>Claude</button><button><i></i>ChatGPT</button><button>Other agents</button>
+      <div class="terminal">
+        <div id="agents" role="group" aria-label="Agent">
+          <button aria-pressed="true" data-cli="claude-code" data-prompt="/everything-christmas" data-guide="https://code.claude.com/docs/en/skills">Claude Code</button>
+          <button aria-pressed="false" data-prompt="@everything-christmas" data-guide="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">ChatGPT</button>
+          <button aria-pressed="false" data-cli="codex" data-prompt="$everything-christmas" data-guide="https://developers.openai.com/codex/skills/">Codex</button>
+          <button aria-pressed="false" data-prompt="Use Everything Christmas." data-guide="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude.ai</button>
+        </div>
+        <div class="command">
+          <span aria-hidden="true">❯</span>
+          <code id="skill-command" aria-live="polite">/everything-christmas</code>
+          <button id="copy-command" aria-label="Copy skill prompt" title="Copy skill prompt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></g>
+              <path d="m4 12 5 5 11-11"/>
+            </svg>
+            <span role="status"></span>
+          </button>
+        </div>
       </div>
       <div id="agent-guide" class="guide" aria-live="polite">
-        <p>Upload the ZIP to Claude under Customize → Skills.</p>
-        <p hidden>Upload the ZIP to ChatGPT under Skills → Add.</p>
-        <p hidden>Unzip the folder into your agent’s skills directory.</p>
+        <p>Run in your project folder to install for Claude Code.</p>
+        <p hidden>Upload the ZIP in ChatGPT under Skills → Add.</p>
+        <p hidden>Run in your project folder to install for Codex.</p>
+        <p hidden>Upload the ZIP in Claude under Customize → Skills.</p>
       </div>
       <a class="cta" href="../everything-christmas.zip" download>Download ZIP <span>↓</span></a>
       <div class="prompt-links">
-        <a class="help" href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Claude setup guide ↗</a>
-        <button id="see-prompt" aria-haspopup="dialog">Setup prompt</button>
+        <a class="help" href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Claude Code setup guide ↗</a>
+        <button id="see-prompt" aria-controls="skill-command">Setup prompt</button>
       </div>
-      <dialog id="agent-prompt" aria-labelledby="agent-title">
-        <form method="dialog"><h3 id="agent-title">Claude setup</h3><button aria-label="Close prompt">×</button></form>
-        <textarea aria-label="Setup prompt" readonly></textarea>
-        <button class="cta" id="dialog-copy"><span aria-live="polite">Copy prompt</span></button>
-      </dialog>
     </div>
     <div class="trimmings" aria-hidden="true"></div>
   </section>
@@ -110,5 +122,5 @@
 <script src="../skills/everything-christmas/assets/optical/performance.js"></script>
 <script src="../skills/everything-christmas/assets/optical/motion.js"></script>
 <script src="world.js"></script>
-<script src="product.js?v=33c8501084"></script>
+<script src="product.js?v=b22abb6ce8"></script>
 </body></html>

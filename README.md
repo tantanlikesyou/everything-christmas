@@ -10,7 +10,15 @@ Turn a screenshot or working interface into an interactive Christmas version. Th
 
 [Interactive demo](site/index.html) · [116 illustrations](skills/everything-christmas/assets/optical/catalog.html) · [Motion gallery](examples/motion.html) · [App redesigns](examples/apps/index.html) · [Interactive samples](site/library.html) · [Showcase template](skills/everything-christmas/assets/showcase.html) · [Optical guide](skills/everything-christmas/references/optical.md) · [Painted and 3D options](skills/everything-christmas/references/storybook-workflow.md)
 
-## Use this build
+## Install
+
+For Claude Code, Codex, or another supported agent, run this in your project and select your agent.
+
+```sh
+npx skills add tantanlikesyou/everything-christmas
+```
+
+### ZIP install
 
 Download [everything-christmas.zip](everything-christmas.zip). For folder installs, keep `SKILL.md` directly inside `everything-christmas/`.
 

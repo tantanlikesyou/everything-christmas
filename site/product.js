@@ -589,7 +589,7 @@ if(demo){
       : '<pattern id="'+id+'" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="30" height="30" fill="#ffb9da"/><rect width="15" height="30" fill="#fff9ed"/></pattern>';
     const button=document.createElement('button');
     button.className='gift';
-    button.setAttribute('aria-label',name+' setup');
+    button.setAttribute('aria-label',$('#agents').children[i].textContent+' setup');
     button.setAttribute('aria-pressed',String(!i));
     button.setAttribute('aria-controls','agent-guide');
     button.innerHTML=`<span class="parcel">
@@ -954,50 +954,67 @@ new ResizeObserver(([entry])=>{
   const {width,height}=entry.contentRect;
   frame.style.setProperty('--zoom',Math.min(width/440,height/(demo?890:996)));
 }).observe(frame.parentNode);
-const docs=['https://support.claude.com/en/articles/12512180-use-skills-in-claude','https://help.openai.com/en/articles/20001066-skills-in-chatgpt','https://developers.openai.com/codex/skills/'];
-const promptDialog=$('#agent-prompt'),promptText=promptDialog.querySelector('textarea');
-const copySetup=$('#dialog-copy');
-let copiedTimer;
-function setupPrompt(){
-  const archive=$('#install a[download]').href;
-  const source=/^https?:/.test(archive)?archive:'everything-christmas.zip next to the site folder in this project';
-  return 'Install the Everything Christmas skill from '+source+'. Keep any existing installation. If you can’t install it, show me how.';
+const command=$('#skill-command'),copyCommand=$('#copy-command');
+const copyStatus=copyCommand.querySelector('[role=status]');
+let commandTimer;
+function resetCommand(){
+  clearTimeout(commandTimer);
+  copyStatus.textContent='';
+  delete copyCommand.dataset.copied;
 }
-function resetCopy(){
-  clearTimeout(copiedTimer);
-  copySetup.querySelector('span').textContent='Copy prompt';
-}
-function showPrompt(){
-  if(!promptDialog.open)promptDialog.showModal();
-  promptText.focus();
-  promptText.select();
-}
-$('#see-prompt').onclick=showPrompt;
-copySetup.onclick=async()=>{
-  try{await navigator.clipboard.writeText(promptText.value)}
-  catch{
-    promptText.focus();
-    promptText.select();
-    let copied=false;
+copyCommand.onclick=async()=>{
+  const text=command.textContent;
+  resetCommand();
+  let copied=false;
+  try{
+    await navigator.clipboard.writeText(text);
+    copied=true;
+  }catch{
+    if(command.textContent!==text)return;
+    const selection=window.getSelection();
+    selection.selectAllChildren(command);
     try{copied=document.execCommand('copy')}catch{}
-    if(!copied){
-      copySetup.querySelector('span').textContent='Select and copy';
-      return;
-    }
+    if(copied)selection.removeAllRanges();
   }
-  resetCopy();
-  copySetup.querySelector('span').textContent='Copied!';
-  copiedTimer=setTimeout(resetCopy,2100);
+  if(command.textContent!==text)return;
+  copyCommand.dataset.copied=String(copied);
+  copyStatus.textContent=copied?'Copied':'Select and copy';
+  commandTimer=setTimeout(resetCommand,2100);
 };
+const togglePrompt=$('#see-prompt');
+function showPrompt(setup){
+  resetCommand();
+  const agent=$('#agents [aria-pressed=true]');
+  const archive=new URL($('#install a[download]').href);
+  // A hosted agent cannot fetch a ZIP from the visitor's own computer.
+  const source=archive.protocol==='https:'?archive.href:'https://tantanlikesyou.github.io/everything-christmas/everything-christmas.zip';
+  const cli=agent.dataset.cli;
+  const setupLabel=cli?'Install command':'Setup prompt';
+  if(setup && cli){
+    // Allow a line break after the owner without changing the copied command.
+    command.replaceChildren('npx skills add tantanlikesyou/',document.createElement('wbr'),'everything-christmas -a '+cli);
+  }else{
+    command.textContent=setup
+      ? 'Help me install Everything Christmas in '+agent.textContent+' from '+source
+      : agent.dataset.prompt;
+  }
+  command.classList.toggle('setup',setup);
+  togglePrompt.textContent=setup?'Skill prompt':setupLabel;
+  copyCommand.title=setup?'Copy '+setupLabel.toLowerCase():'Copy skill prompt';
+  copyCommand.setAttribute('aria-label',copyCommand.title);
+  if(cli)$('#agent-guide p:not([hidden])').textContent=setup
+    ? 'Run in your project folder to install for '+agent.textContent+'.'
+    : 'Attach a screenshot in '+agent.textContent+' and use this prompt.';
+}
+togglePrompt.onclick=()=>showPrompt(!command.classList.contains('setup'));
 function selectAgent(i){
-  resetCopy();
-  $('#agent-title').textContent=i===2?'Agent setup':$('#agents').children[i].textContent+' setup';
+  const agent=$('#agents').children[i];
   [...presents.children].forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
   [...$('.guide').children].forEach((p,j)=>p.hidden=j!==i);
-  $('.help').href=docs[i];
-  $('.help').textContent=['Claude','ChatGPT','Codex'][i]+' setup guide ↗';
+  showPrompt(Boolean(agent.dataset.cli));
+  $('.help').href=agent.dataset.guide;
+  $('.help').textContent=agent.textContent+' setup guide ↗';
 }
-promptText.value=setupPrompt();
 choices('#agents',selectAgent);
 selectAgent(0);
 

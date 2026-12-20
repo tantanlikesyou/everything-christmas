@@ -15,7 +15,7 @@ For a screenshot or showcase, open on **Original**. Show one version at a time w
 
 - **Original** preserves the source layout, type, colors, content, controls and initial state. Add no Christmas styling or motion. When designing from scratch, use the plain working design as the source.
 - **Medium** illustrates one functional element in place. Keep the source palette and typography around it.
-- **Festive** extends that idea with the Optical palette, Allo and responsive artwork. Keep the information, footprint and control hierarchy.
+- **Festive** keeps the interaction and adds the Optical palette, Allo and [layered Christmas artwork](references/optical.md#festive-decorations). Use `assets/optical/decor.js` to hang patterned ornaments from a header or an edge. Add a supporting illustration in a separate free area when space permits. Keep the information, footprint and control hierarchy.
 
 Keep the preview page quiet. Use a neutral background, generous space and only the selector and working interface. Omit page titles, instructions, captions, decorative frames and review notes. Keep the interface's own text. Switching levels must preserve edits, timers, focus and scroll position. Returning to Original removes seasonal changes without resetting user data.
 
@@ -29,7 +29,9 @@ Preserve the whole app viewport, including top and bottom navigation. Separate a
 
 For full phone screens, use `class="eco-board eco-phones"` on the body with the template's direct #vs and .eco-grid children. The selector has a separate row. Let the grid scroll. Keep the source width as a maximum and reflow the contents at 320 px. Never shrink a whole phone with zoom or scale. Inspect computed backgrounds against the source in Original, including patterns, system bars and gradients. A fallback color belongs on the last layer of a multi-layer CSS background.
 
-Read the “Full phone screens”, “Reusable interactive parts” and “Choosing an illustration for an app” sections of references/optical.md. Use a recognizable subject large enough to read at phone size. For tiny controls consider parts.parcels, parts.delivery or parts.airmail. Prefer the catalog for larger slots. Choose a silhouette first, then a pattern that describes its surface. Read “Art direction” in references/optical.md before drawing. Choose a meaningful object for the control or draw a new one. Use a single lead illustration per dense screen. Keep successful scenes restrained when refining them.
+Read the “Full phone screens”, “Festive decorations”, “Reusable interactive parts” and “Choosing an illustration for an app” sections of references/optical.md. Use a recognizable subject large enough to read at phone size. For tiny controls consider parts.parcels, parts.delivery or parts.airmail. Prefer the catalog for larger slots. Choose a silhouette first, then a pattern that describes its surface. Read “Art direction” in references/optical.md before drawing. Choose a meaningful object for the control or draw a new one.
+
+In Festive, vary the placement and objects across a set. Check the whole screen at rest. Christmas should be obvious before the first tap, even with motion disabled. Leave the status icons, input values, faces, event labels and data plots clear at every width. Recheck after adding a long value or opening a panel. Move or hide individual accents when new content needs their space.
 
 Choose a primary interaction per screen and implement its state change. Give the varied screens their own composition. The illustration should be identifiable at a glance, respond to that interaction, and leave the content legible. In Festive, use Allo with the spacing in the theme and a strong contrast in type sizes. Show the result in a browser, check for overlapping and clipped text, then test again after switching levels with edited state.
 

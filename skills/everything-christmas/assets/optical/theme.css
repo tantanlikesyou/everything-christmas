@@ -59,3 +59,7 @@
   .eco-phones .eco-levels {margin:7px auto}
   .eco-phones .eco-levels button {min-width:80px}
 }
+/* Decoration lives in measured spaces within the Festive interface. */
+.eco-card:not([data-level=festive]) .eco-decor{display:none!important}
+.eco-decor,.eco-decor *{pointer-events:none}
+.eco-decor>svg.eco-art{overflow:visible}

@@ -6,7 +6,7 @@ Turn a screenshot or working interface into an interactive Christmas version. Th
 | --- | --- |
 | Original | Preserve the source layout, type, colors, values and behavior. |
 | Medium | Illustrate one working control. |
-| Festive | Extend the illustration, color and type across the screen. |
+| Festive | Frame the main illustration with swinging ornaments, greenery and small winter scenes where space allows. |
 
 [Interactive demo](https://everythingchristmas.vercel.app/) · [116 illustrations](https://everythingchristmas.vercel.app/skills/everything-christmas/assets/optical/catalog.html) · [Motion gallery](https://everythingchristmas.vercel.app/examples/motion.html) · [App redesigns](https://everythingchristmas.vercel.app/examples/apps/index.html) · [Interactive samples](https://everythingchristmas.vercel.app/site/library.html) · [Showcase template](https://everythingchristmas.vercel.app/skills/everything-christmas/assets/showcase.html) · [Optical guide](skills/everything-christmas/references/optical.md) · [Painted and 3D options](skills/everything-christmas/references/storybook-workflow.md)
 

@@ -13,9 +13,41 @@ Start with the information. Mark the rectangles occupied by the longest value, l
 
 Use `<body class="eco-board eco-phones">` with the level selector followed by `<main class="eco-grid">`. Each article is an inline-size container. Set `--eco-source-width` on the card if the source differs from 393px. Set the card height, then use container queries on its descendants for shorter lines, smaller gutters and reflow. Scale the map or illustration inside its own viewport. Keep controls at least 44 × 44 CSS px. Use a real scrolling region for long content. Check the last row, longest names and open sheets on a 320px screen. Preserve a route or chart's coordinate system by drawing the data and art in the same viewBox.
 
-In Original compare the full screen side by side, including the top bar. Confirm the browser actually draws each layer with getComputedStyle. Put a solid fallback underneath gradients with a separate background-color, or in the final layer. In Medium change one control. In Festive use one main character and one small related detail. On a dense screen reserve a 110–150px wide corner or a 60–80px high strip for the subject. Leave a clear gap between it and the longest label. A mascot can react to a value or action even when it lives in a different part of the screen. Keep the original state legible while the art moves. Avoid repeating the same gift on every control.
+In Original compare the full screen side by side, including the top bar. Confirm the browser actually draws each layer with getComputedStyle. Put a solid fallback underneath gradients with a separate background-color, or in the final layer. In Medium change one control. In Festive build a scene around that control with ornaments and supporting artwork. On a dense screen reserve a 110–150px wide corner or a 60–80px high strip for the subject. Leave a clear gap between it and the longest label. A mascot can react to a value or action even when it lives in a different part of the screen. Keep the original state legible while the art moves. Avoid repeating the same gift on every control.
 
 Run the visual test with `--phone` and inspect both widths and every level. Compare taps against the final rendered bounds, including any invisible padding. Check that the primary action changes both the data and the illustration. Keep the illustration's resting state meaningful when motion is reduced.
+
+## Festive decorations
+
+Use the existing header, a shelf beneath the content or a free side of a panel. Try three to seven ornaments of different lengths and sizes, a few sprigs and a second scene such as cottages in the snow. On a tiny control, a pair of pendants may be all that fits. If the status bar is crowded, hang the ornaments from the content below it. Keep decorations within the interface and off the level selector.
+
+Load `decor.js` after `art.js` and `motion.js`, with `theme.css`. Place the slot in a positioned host. Set its width and offsets in the host stylesheet. With the showcase, mount once inside the card, outside the element that redraws the main illustration. The theme hides it in Original and Medium. Call `swing` once from the control's action when Festive is active.
+
+| Free space | Starting composition | Protect |
+| --- | --- | --- |
+| Header or shelf | Drape a garland between the controls. Stagger the thread lengths. | Clock, battery, camera cutout and action buttons |
+| Tall margin beside a menu | Call `decor.cluster(host)` for four pendants under a pine bow, 96 × 168. | Longest menu item and badges |
+| Footer or lower edge of a landscape | Call `decor.village(host)` for snowy cottages and firs, 240 × 64. | Chart lines, axis labels and navigation |
+| Space that can fill with data | Place a parcel in a free date cell or a small illustration beside a keypad. | Hide the parcel when the cell gains an event. Leave room for the delete key when digits appear. |
+
+The two scene helpers return separate slots. Pick the ones that fit. Position each relative to the panel it belongs to so it follows the panel when it scrolls. For example, a menu with an empty right margin can use `.eco-cluster { width: min(24%, 96px); top: 0; right: 8px }`. A reserved footer can use `.eco-village { width: min(100%, 240px); bottom: 0; left: 0 }`. Check these dimensions against the actual content at 320 px. For a custom header, set `.my-holly { width: 160px; top: 0; right: 8px }` and draw the garland below.
+
+```js
+const {decor, palette: ink} = ChristmasOptical;
+const swag = decor.garland(160, 12, [
+  [25, 18, 9, 'star', ink.gold, ink.red],
+  [77, 30, 15, 3, ink.red, ink.milk],
+  [130, 22, 12, 'flake', ink.pine, ink.milk]
+], {cord: ink.pine, beads: [ink.red, ink.green, ink.gold]});
+const slot = decor.mount(card, 'my-holly', swag, 160, 60);
+button.addEventListener('click', () => {
+  if (card.dataset.level === 'festive') decor.swing(slot, 8);
+});
+```
+
+Each garland item supplies the horizontal position, thread length to the center, radius, shape and two inks. Shapes 0–5 match `globe`. Other options are `star`, `bell`, `flake`, `drop` and `finial`. For a single ornament use `decor.pendant(x, y, length, radius, kind, a, b, thread)`. Leave space for the full swing on both sides. With an eight-degree swing, allow an extra 14% of the thread length.
+
+For a scene, combine SVG fragments before passing them to `decor.mount`. Use `branch(x,y,scale,angle)` or `spray(x,y,scale,angle)` for evergreen, `parcel(x,y,width,height,paper,tape)` and `cottage(x,y,scale,wall,roof)` for gifts and buildings anchored at the bottom center. Use `ribbon(color,light)` at a knot and `flake(x,y,radius,color)` in the sky. Decorative slots ignore pointer events and stay out of the accessibility tree. Place them beside live text and keep them out of labels, keyboard focus rings and open dialogs.
 
 ## Files and coordinates
 

@@ -5,9 +5,9 @@ Use [the catalog](../assets/optical/catalog.html) locally. It provides 116 disti
 ## Selection
 
 1. Name the action, available width and background. Search one or two words, e.g. `voice recording`, `favorite`, `lap`, `billing`, `delivery`, `reading` or `time`. Try a shorter term if needed. Check both object and character choices. Pick a subject the interaction explains.
-2. Use one subject per dense screen. At 64–95 CSS px start with a compact mark such as a receipt, battery, mic, heart tag or magnifier. Reserve about 120–180 px for characters and narrative art. For a smaller slot simplify to part of the silhouette or keep the native control. Never cover faces, product photos, prices, map labels or charts. Preserve native buttons, focus, labels and tap bounds.
+2. Choose one lead subject per dense screen. At 64–95 CSS px start with a compact mark such as a receipt, battery, mic, heart tag or magnifier. Reserve about 120–180 px for characters and narrative art. For a smaller slot simplify to part of the silhouette or keep the native control. Never cover faces, product photos, prices, map labels or charts. Preserve native buttons, focus, labels and tap bounds.
 3. Give the silhouette two dominant inks and a smaller accent. Keep a strong light/dark boundary against its surroundings. Use peppermint spirals for a reel, checks for knit or paper, straight bands on edges and curved bands on round forms. Let some areas stay solid. Start with saturated ink on light paper, or milk and gold on deep blue. For a set vary silhouette and pattern, even when two actions are similar.
-4. Keep Original faithful. In Medium use one compact cue. In Festive expand the same visual idea and add at most one related detail. Pair static pieces with the host's existing feedback. Use an interactive piece for stateful illustration. Keep numbers, selected status and errors visible in the UI. Never imply delivery, payment, recording or success until the host reports that state.
+4. Keep Original faithful. In Medium use one compact cue. In Festive expand that idea with [hanging ornaments and supporting illustrations](optical.md#festive-decorations). Pick details that belong together, like a pair of bells over the song list and a garland above the cassette. Pair static pieces with the host's existing feedback. Use an interactive piece for stateful illustration. Keep numbers, selected status and errors visible in the UI. Never imply delivery, payment, recording or success until the host reports that state.
 
 ## Use cases
 
@@ -30,6 +30,7 @@ Load classic scripts from `assets/optical/` in this order.
 
 - `art.js` supplies the geometry. `theme.css` sizes decorative SVGs and provides Allo. If you skip the theme, size the SVG to the host yourself.
 - `motion.js` is optional for action feedback. Load it before the interactive modules. Include `extra.css` for playback.
+- `decor.js` builds Festive garlands, pendants, greenery, parcels and cottages. Load it after `art.js` and include `motion.js` for the pendulum response. Keep the decoration separate from the slot that redraws the main subject.
 - `library.js` provides 19 interactive drawings described in [Optical](optical.md). `extra.js` provides the ten below. `prints.js` provides 87 decorative illustrations. All three modules support optional motion.
 - `catalog.js` follows all three drawing modules for discovery. In production copy just the base and the selected module plus any motion support needed. No network calls are required.
 

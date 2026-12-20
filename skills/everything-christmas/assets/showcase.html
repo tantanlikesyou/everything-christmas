@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Everything Christmas</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="optical/theme.css?v=5d4b4efe6c">
+<link rel="stylesheet" href="optical/theme.css?v=98974a6197">
 <style>
 .eco-sample{height:200px;width:200px;--eco-paper:white}
 .eco-sample:not([data-level=festive]){font:500 15px/1.15 system-ui,sans-serif;letter-spacing:normal}
@@ -15,12 +15,14 @@
 .eco-sample[data-level=festive] .eco-number{font-size:45px}
 .eco-sample[data-level=original] .eco-place{width:64px;height:64px;bottom:16px;right:16px}
 .eco-sample .eco-place>svg{height:100%;width:100%}
+.eco-sample .eco-corner{width:66px;top:0;right:6px}
 </style>
 <body class="eco-board">
 <nav id="vs" class="eco-levels" role="radiogroup" aria-label="Version"></nav>
 <main class="eco-grid"></main>
 <script src="optical/art.js?v=a6ee657183"></script>
 <script src="optical/motion.js?v=c6bcc8ff61"></script>
+<script src="optical/decor.js?v=f842316af3"></script>
 <script src="optical/components.js?v=554d834a25"></script>
 <script src="optical/library.js?v=88a6c3da9a"></script>
 <script src="optical/levels.js?v=f4fc86551c"></script>
@@ -34,6 +36,13 @@ function sample(title, stock, ink, key, read, draw, symbol) {
     card.style.setProperty('--ink',ink);
     card.innerHTML = '<button type="button"><span></span><strong class="eco-number"></strong><small></small><span class="eco-place"></span></button>';
     const [button, label, number, detail, slot] = card.querySelectorAll('button,span,strong,small');
+    const {pendant,garland,spray,mount,swing}=O.decor;
+    const corner = key === 'reading'
+      ? pendant(12,0,21,8,'star',C.gold,C.red)+pendant(39,0,37,13,3,C.red,C.milk)
+      : key === 'advent'
+      ? spray(42,5,.54,165)+pendant(40,5,30,12,'flake',C.red,C.milk,C.pine)
+      : garland(66,10,[[12,18,7,'bell',C.gold,C.red],[33,25,11,1,C.green,C.pine],[53,12,6,3,C.red,C.milk]]);
+    const trim=mount(card,'eco-corner',corner,66,54);
     label.textContent = title;
     let step = 0;
     function paint(level){
@@ -50,6 +59,7 @@ function sample(title, stock, ink, key, read, draw, symbol) {
       step++;
       paint(card.dataset.level);
       if(card.dataset.level !== 'original') O.motion.respond(slot,key, key === 'lights' ? step % 2 === 0 : step);
+      if(card.dataset.level === 'festive') swing(trim);
     };
     return paint;
   };
